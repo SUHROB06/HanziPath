@@ -989,7 +989,9 @@ export default function App() {
   const [authPassword, setAuthPassword] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
   const [authFeedback, setAuthFeedback] = useState<Notice | null>(null)
-  const [authUser, setAuthUser] = useState<{ id: string; email: string } | null>(null)
+  const [authUser, setAuthUser] = useState<{ id: string; email: string; displayName?: string } | null>(null)
+  const [profileNameDraft, setProfileNameDraft] = useState('')
+  const [profileNameBusy, setProfileNameBusy] = useState(false)
   const [progressSyncReadyFor, setProgressSyncReadyFor] = useState<string | null>(null)
   const [selectedVolume, setSelectedVolume] = useState(1)
 
@@ -1381,13 +1383,15 @@ export default function App() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!mounted) return
       const user = session?.user
-      setAuthUser(user ? { id: user.id, email: user.email ?? '' } : null)
+      setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
+      setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     })
     void supabase.auth.getSession().then(({ data, error }) => {
       if (!mounted) return
       if (error) setAuthFeedback({ text: error.message, kind: 'error' })
       const user = data.session?.user
-      setAuthUser(user ? { id: user.id, email: user.email ?? '' } : null)
+      setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
+      setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     }).catch(error => {
       if (mounted) setAuthFeedback({ text: error instanceof Error ? error.message : String(error), kind: 'error' })
     })
@@ -1584,6 +1588,28 @@ export default function App() {
       setAuthFeedback({ text: message || 'Authentication request failed. Please try again.', kind: 'error' })
     } finally {
       setAuthBusy(false)
+    }
+  }
+
+  const saveProfileName = async () => {
+    if (!supabase || !authUser) return
+    const fullName = profileNameDraft.trim()
+    if (fullName.length > 60) {
+      setNotice({ text: lang === 'ru' ? 'Имя должно быть не длиннее 60 символов.' : lang === 'uz' ? 'Ism 60 belgidan oshmasligi kerak.' : 'Name must be 60 characters or fewer.', kind: 'error' })
+      return
+    }
+    setProfileNameBusy(true)
+    try {
+      const { data, error } = await supabase.auth.updateUser({ data: { full_name: fullName } })
+      if (error) throw error
+      const user = data.user
+      setAuthUser(user ? { id: user.id, email: user.email ?? authUser.email, displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : authUser)
+      setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
+      setNotice({ text: lang === 'ru' ? 'Имя профиля сохранено.' : lang === 'uz' ? 'Profil nomi saqlandi.' : 'Profile name saved.', kind: 'success' })
+    } catch (error) {
+      setNotice({ text: error instanceof Error ? error.message : (lang === 'ru' ? 'Не удалось сохранить имя.' : 'Could not save profile name.'), kind: 'error' })
+    } finally {
+      setProfileNameBusy(false)
     }
   }
 
@@ -2061,7 +2087,7 @@ export default function App() {
         <div className="profile">
           <div className="avatar">H</div>
           <div className="profile-name">
-            <b>{authUser?.email || t('profile.guest')}</b>
+            <b>{authUser?.displayName || authUser?.email || t('profile.guest')}</b>
             <small>{authUser
               ? (progressSyncReadyFor === authUser.id
                 ? (lang === 'ru' ? 'Прогресс синхронизируется' : lang === 'uz' ? 'Natijalar sinxronlanadi' : 'Progress sync enabled')
@@ -2917,7 +2943,7 @@ export default function App() {
           <section className="profile-account-card">
             <div className="profile-account-copy">
               <span className="kicker">{lang === 'ru' ? 'АККАУНТ' : lang === 'uz' ? 'HISOB' : 'ACCOUNT'}</span>
-              <h3>{authUser?.email ?? (lang === 'ru' ? 'Гостевой режим' : lang === 'uz' ? 'Mehmon rejimi' : 'Guest mode')}</h3>
+              <h3>{authUser?.displayName || authUser?.email ?? (lang === 'ru' ? 'Гостевой режим' : lang === 'uz' ? 'Mehmon rejimi' : 'Guest mode')}</h3>
               <p>{authUser
                 ? progressSyncReadyFor === authUser.id
                   ? (lang === 'ru' ? 'Облачная синхронизация активна' : lang === 'uz' ? 'Bulutli sinxronlash faol' : 'Cloud sync is active')
@@ -2938,6 +2964,16 @@ export default function App() {
                   <button className="outline" type="button" disabled={!supabase} onClick={() => { setAuthMode('signup'); setAuthOpen(true) }}>{lang === 'ru' ? 'Создать аккаунт' : lang === 'uz' ? 'Hisob yaratish' : 'Create account'}</button>
                 </div>}
           </section>
+
+          {authUser && <section className="profile-preferences profile-identity">
+            <div className="profile-section-heading"><div><span className="kicker">{lang === 'ru' ? 'ЛИЧНЫЕ ДАННЫЕ' : lang === 'uz' ? 'SHAXSIY MA’LUMOTLAR' : 'PERSONAL DETAILS'}</span><h3>{lang === 'ru' ? 'Имя профиля' : lang === 'uz' ? 'Profil nomi' : 'Profile name'}</h3></div></div>
+            <label className="setting-row">
+              <span>{lang === 'ru' ? 'Отображаемое имя' : lang === 'uz' ? 'Ko‘rinadigan ism' : 'Display name'}</span>
+              <input type="text" maxLength={60} autoComplete="name" value={profileNameDraft} onChange={event => setProfileNameDraft(event.target.value)} placeholder={lang === 'ru' ? 'Как к тебе обращаться' : lang === 'uz' ? 'Ismingiz' : 'Your name'} />
+            </label>
+            <button className="primary" type="button" disabled={profileNameBusy || profileNameDraft.trim() === (authUser.displayName ?? '')} onClick={() => void saveProfileName()}>{profileNameBusy ? (lang === 'ru' ? 'Сохраняем…' : lang === 'uz' ? 'Saqlanmoqda…' : 'Saving…') : (lang === 'ru' ? 'Сохранить имя' : lang === 'uz' ? 'Ismni saqlash' : 'Save name')}</button>
+            <p>{lang === 'ru' ? 'Имя сохраняется в данных аккаунта Supabase и будет доступно после повторного входа.' : lang === 'uz' ? 'Ism Supabase hisobida saqlanadi va qayta kirganda mavjud bo‘ladi.' : 'Your name is saved in your Supabase account and will be available after you sign in again.'}</p>
+          </section>}
 
           <section className="profile-stats-grid" aria-label={lang === 'ru' ? 'Статистика обучения' : lang === 'uz' ? 'O‘qish statistikasi' : 'Learning statistics'}>
             <article className="profile-stat-card"><span>{lang === 'ru' ? 'Изучено слов' : lang === 'uz' ? 'O‘rganilgan so‘zlar' : 'Learned words'}</span><strong>{profileKnownCount.toLocaleString(lang)}</strong></article>
