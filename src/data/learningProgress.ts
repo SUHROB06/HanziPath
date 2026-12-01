@@ -106,10 +106,17 @@ export function mergeLearningProgress(
   const localAttempts = Array.isArray(local.examHistory) ? local.examHistory : []
   const attempts = [...localAttempts, ...remoteAttempts]
     .filter(item => item && validDate(item.date))
-  const uniqueAttempts = [...new Map(attempts.map(item => [
-    [item.system, item.level, item.score, item.total, item.date].join('|'),
-    item,
-  ])).values()]
+  const uniqueAttemptMap = new Map<string, typeof attempts[number]>()
+  for (const item of attempts) {
+    const key = [item.system, item.level, item.score, item.total, item.date].join('|')
+    const existing = uniqueAttemptMap.get(key)
+    // Prefer the richer record when an older local summary and a newer cloud
+    // snapshot describe the same attempt.
+    if (!existing || (item.answers?.length ?? 0) > (existing.answers?.length ?? 0)) {
+      uniqueAttemptMap.set(key, item)
+    }
+  }
+  const uniqueAttempts = [...uniqueAttemptMap.values()]
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
     .slice(0, 50)
 
