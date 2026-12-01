@@ -2943,7 +2943,7 @@ export default function App() {
           <section className="profile-account-card">
             <div className="profile-account-copy">
               <span className="kicker">{lang === 'ru' ? 'АККАУНТ' : lang === 'uz' ? 'HISOB' : 'ACCOUNT'}</span>
-              <h3>{authUser?.displayName || authUser?.email ?? (lang === 'ru' ? 'Гостевой режим' : lang === 'uz' ? 'Mehmon rejimi' : 'Guest mode')}</h3>
+              <h3>{authUser?.displayName || authUser?.email || (lang === 'ru' ? 'Гостевой режим' : lang === 'uz' ? 'Mehmon rejimi' : 'Guest mode')}</h3>
               <p>{authUser
                 ? progressSyncReadyFor === authUser.id
                   ? (lang === 'ru' ? 'Облачная синхронизация активна' : lang === 'uz' ? 'Bulutli sinxronlash faol' : 'Cloud sync is active')
