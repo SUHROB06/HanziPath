@@ -6,6 +6,9 @@ export type ExamAttemptSummary = {
   score: number
   total: number
   date: string
+  manualAnswered?: number
+  manualTotal?: number
+  durationSeconds?: number
 }
 
 export type LearningProgressSnapshot = {
