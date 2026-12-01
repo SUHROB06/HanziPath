@@ -2830,6 +2830,27 @@ export default function App() {
               <h3>{lang === 'ru' ? 'История экзаменов' : lang === 'uz' ? 'Imtihonlar tarixi' : 'Exam history'}</h3>
               <span>{examHistory.length} {lang === 'ru' ? 'попыток' : lang === 'uz' ? 'urinish' : 'attempts'}</span>
             </div>
+            <div className="exam-level-progress">
+              {(['2.0', '3.0'] as const).map(standard => {
+                const levels = standard === '2.0' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6, 7]
+                const entries = levels.map(level => {
+                  const attempts = examHistory.filter(item => item.system === standard && item.level === level)
+                  if (!attempts.length) return null
+                  const average = Math.round(attempts.reduce((sum, item) => sum + (item.total ? item.score / item.total * 100 : 0), 0) / attempts.length)
+                  const latest = attempts[0]
+                  return <div className="exam-level-progress-item" key={level}>
+                    <span>{standard === '3.0' && level === 7 ? 'HSK 7–9' : `HSK ${level}`}</span>
+                    <div className="exam-level-progress-track"><i style={{ width: `${average}%` }}/></div>
+                    <b>{average}%</b>
+                    <small>{attempts.length} {lang === 'ru' ? 'поп.' : lang === 'uz' ? 'ur.' : 'tries'} · {lang === 'ru' ? 'посл.' : lang === 'uz' ? 'oxirgi' : 'latest'} {latest.total ? Math.round(latest.score / latest.total * 100) : 0}%</small>
+                  </div>
+                })
+                return entries.some(Boolean) ? <div className="exam-standard-progress" key={standard}>
+                  <h4>HSK {standard}</h4>
+                  {entries}
+                </div> : null
+              })}
+            </div>
             {examHistory.slice(0, showAllExamHistory ? 30 : 5).map((attempt, index) => <button className={`exam-history-row exam-history-button ${selectedExamAttemptDate === attempt.date ? 'selected' : ''}`} type="button" key={`${attempt.date}-${attempt.system}-${attempt.level}-${index}`} onClick={() => setSelectedExamAttemptDate(value => value === attempt.date ? null : attempt.date)} aria-expanded={selectedExamAttemptDate === attempt.date}>
               <span>HSK {attempt.system} · {attempt.system === '3.0' && attempt.level === 7 ? '7–9' : attempt.level}</span>
               <b>{attempt.score}/{attempt.total} · {attempt.total ? Math.round(attempt.score / attempt.total * 100) : 0}%</b>
