@@ -567,7 +567,6 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
             prompt: locale === 'ru' ? 'Прослушай слово и выбери правильные иероглифы.' : locale === 'uz' ? 'So‘zni tinglang va to‘g‘ri ierogliflarni tanlang.' : 'Listen and choose the matching Chinese characters.',
             options: makeOptions(word.hanzi, safeWords.filter(item => wordId(item) !== wordId(word)).map(item => item.hanzi), seed),
             answer: word.hanzi,
-            answer,
             audio: word.hanzi,
             pinyin: word.pinyin,
             explanation: `${word.hanzi} · ${word.pinyin} · ${meaningOf(word)}`,
@@ -578,7 +577,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
     }
     if (index < format.listening + format.reading) {
       const offset = index - format.listening
-      if (offset % 2 === 0 || readingLessonIndex >= lessons.length) {
+      if (offset % 2 === 0 || !lessons.some(lesson => !usedLessonIds.has(lesson.id) && !usedLessonPhrases.has(lesson.grammar.example.trim()))) {
         const word = takeWord()
         if (!word) return []
         const answer = meaningOf(word)
@@ -593,6 +592,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
         })
       } else {
         const lesson = takeLesson()
+        if (!lesson) return []
         const answer = lesson.grammar.meaning
         questions.push({
           section: 'reading',
@@ -2046,6 +2046,7 @@ export default function App() {
   }
 
   const moveExamForward = () => {
+    if (!(examAnswers[examIndex] ?? '').trim()) return
     if (examIndex + 1 >= examQuestionsState.length) setExamFinished(true)
     else setExamIndex(index => index + 1)
   }
@@ -2975,13 +2976,12 @@ export default function App() {
               {selectedExamQuestion.options.length === 0 ? <textarea className="exam-writing-answer" rows={selectedExamQuestion.manualReview ? 5 : 1} value={examAnswers[examIndex] ?? ''} onChange={event => selectExamAnswer(event.target.value)} placeholder={t('exam.answerPlaceholder')}/> : <div className="answer-options">
                 {selectedExamQuestion.options.map((option, index) => {
                   const selected = (examAnswers[examIndex] ?? '') === option
-                  const answered = Boolean(examAnswers[examIndex])
-                  return <button key={`${option}-${index}`} className={`answer-option ${selected ? 'selected' : ''}`} disabled={answered} onClick={() => selectExamAnswer(option)}><span>{option}</span></button>
+                  return <button key={`${option}-${index}`} className={`answer-option ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={() => selectExamAnswer(option)}><span>{option}</span></button>
                 })}
               </div>}
               {selectedExamQuestion.section === 'listening' && examAnswers[examIndex] && <p className="exam-reveal">{selectedExamQuestion.audio} · {selectedExamQuestion.pinyin}</p>}
             </div>
-            <div className="study-footer"><span>{examCorrectCount} {t('exam.correct')}</span><button className="primary" onClick={moveExamForward}>{examIndex + 1 === examQuestionsState.length ? t('exam.finish') : t('exam.next')}<ChevronRight size={16}/></button></div>
+            <div className="study-footer"><span>{examCorrectCount} {t('exam.correct')}</span><button className="primary" onClick={moveExamForward} disabled={!(examAnswers[examIndex] ?? '').trim()}>{examIndex + 1 === examQuestionsState.length ? t('exam.finish') : t('exam.next')}<ChevronRight size={16}/></button></div>
           </div>}
         </section>
       )}
