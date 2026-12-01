@@ -607,8 +607,6 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
     }
     if (index < writingEnd) {
       const writingIndex = index - format.listening - format.reading
-      const lesson = takeLesson()
-      if (!lesson) return []
       if (system === '3.0' && level === 2 && writingIndex < 5) {
         const word = takeWord()
         if (!word) return []
@@ -625,7 +623,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
         ? (level === 2 && writingIndex >= 5) || (level === 3 && writingIndex < 5)
         : level === 3 && writingIndex < 5
       if (characterWriting) {
-        const word = safeWords[writingWordIndex++]
+        const word = takeWord()
         if (!word) return []
         if (word) {
           const meaning = meaningOf(word)
@@ -638,8 +636,10 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
         }
         continue
       }
+      const lesson = takeLesson()
+      if (!lesson) return []
       if (system === '3.0' && level === 3) {
-        const word = safeWords[writingWordIndex++]
+        const word = takeWord()
         const cue = word ? word.hanzi + ' (' + word.pinyin + ')' : lesson.grammar.example
         questions.push({
           section: 'writing', part: partNumber(writingIndex, format.writingParts),
@@ -651,7 +651,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
         continue
       }
       if (system === '3.0' && level === 4) {
-        const word = writingIndex < 5 ? safeWords[writingWordIndex++] : undefined
+        const word = writingIndex < 5 ? takeWord() : undefined
         const cue = word ? word.hanzi + ' (' + word.pinyin + ') · ' + meaningOf(word) : lesson.grammar.example
         const prompt = writingIndex < 5
           ? (locale === 'ru' ? 'Составь естественное предложение, используя слово: ' + cue : locale === 'uz' ? 'Quyidagi so‘zdan foydalanib tabiiy gap tuzing: ' + cue : 'Write a natural Chinese sentence using: ' + cue)
@@ -680,7 +680,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
         continue
       }
       if (system === '2.0' && level === 4 && writingIndex >= 10) {
-        const word = safeWords[writingWordIndex++]
+        const word = takeWord()
         const cue = word ? word.hanzi + ' (' + word.pinyin + ')' : lesson.grammar.example
         questions.push({
           section: 'writing', part: partNumber(writingIndex, format.writingParts),
