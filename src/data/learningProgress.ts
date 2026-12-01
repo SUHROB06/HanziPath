@@ -9,6 +9,24 @@ export type ExamAttemptSummary = {
   manualAnswered?: number
   manualTotal?: number
   durationSeconds?: number
+  sectionStats?: Array<{
+    section: 'listening' | 'reading' | 'writing' | 'translation' | 'speaking'
+    total: number
+    scored: number
+    correct: number
+    manual: number
+    manualAnswered: number
+  }>
+  answers?: Array<{
+    section: 'listening' | 'reading' | 'writing' | 'translation' | 'speaking'
+    part?: number
+    prompt: string
+    response: string
+    expectedAnswer?: string
+    manualReview: boolean
+    correct?: boolean
+    explanation?: string
+  }>
 }
 
 export type LearningProgressSnapshot = {
