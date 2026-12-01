@@ -2135,7 +2135,7 @@ export default function App() {
             </select>
           </label>
 
-          <button className="signin" onClick={() => setNotice({ text: t('profile.signInUnavailable'), kind: 'info' })}>
+          <button className="signin" onClick={() => authUser ? void signOut() : (setAuthMode('signin'), setAuthOpen(true))}>
             <LockKeyhole size={16}/>
             <span>{authUser ? (lang === 'ru' ? 'Выйти' : 'Sign out') : t('profile.signIn')}</span>
           </button>
