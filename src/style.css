@@ -2453,3 +2453,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
   color: var(--text-secondary, inherit);
   font-size: 0.78rem;
 }
+
+
+/* Exam answer selection and required response state. */
+.app .exam-question .answer-option.selected,
+.app .exam-question .answer-option[aria-pressed="true"] {
+  border: 2px solid #a51f2e;
+  background: #f6e3df;
+  color: #7f1729;
+  box-shadow: inset 0 0 0 1px rgba(165, 31, 46, .12);
+}
+.app .study-footer .primary:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
