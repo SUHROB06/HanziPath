@@ -501,7 +501,8 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
   ))
   const uniqueLessons = [...new Map(lessonPool
     .filter(lesson => lesson.grammar.example && lesson.grammar.meaning)
-    .map(lesson => [lesson.grammar.example + '|' + lesson.grammar.meaning, lesson] as const)).values()]
+    // Keep each topic lesson: several lessons intentionally reuse the same grammar pattern.
+    .map(lesson => [lesson.id, lesson] as const)).values()]
   const lessons = shuffleWithSeed(uniqueLessons, attemptSeed + 71)
   const dialogueItems = examListeningBank
     .filter(item => system === '3.0' && level >= 7 ? true : item.level <= level)
