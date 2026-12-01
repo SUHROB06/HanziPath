@@ -982,6 +982,7 @@ export default function App() {
     durationSeconds?: number
   }>>('hanzipath.exam.history', []))
   const [showAllExamHistory, setShowAllExamHistory] = useState(false)
+  const [selectedExamAttemptDate, setSelectedExamAttemptDate] = useState<string | null>(null)
   const examSavedRef = useRef(false)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [authOpen, setAuthOpen] = useState(false)
@@ -1997,6 +1998,32 @@ export default function App() {
       manualAnswered: examManualCount,
       manualTotal: examManualTotal,
       durationSeconds: examElapsedSeconds,
+      sectionStats: examSectionStats.map(stat => ({
+        section: stat.section,
+        total: stat.total,
+        scored: stat.scored,
+        correct: stat.correct,
+        manual: stat.manual,
+        manualAnswered: stat.manualAnswered,
+      })),
+      answers: examQuestionsState.map((question, index) => {
+        const response = examAnswers[index] ?? ''
+        const correct = !question.manualReview && (
+          question.section === 'writing'
+            ? normalizeWrittenAnswer(response) === normalizeWrittenAnswer(question.answer)
+            : response === question.answer
+        )
+        return {
+          section: question.section,
+          part: question.part,
+          prompt: question.prompt,
+          response,
+          expectedAnswer: question.manualReview ? undefined : question.answer,
+          manualReview: Boolean(question.manualReview),
+          correct: question.manualReview ? undefined : correct,
+          explanation: question.explanation,
+        }
+      }),
     }, ...items].slice(0, 30))
   }, [examStarted, examFinished, examSystem, examLevel, examCorrectCount, examScoredCount, examManualCount, examManualTotal, examElapsedSeconds])
 
@@ -2821,15 +2848,38 @@ export default function App() {
               <h3>{lang === 'ru' ? 'История экзаменов' : lang === 'uz' ? 'Imtihonlar tarixi' : 'Exam history'}</h3>
               <span>{examHistory.length} {lang === 'ru' ? 'попыток' : lang === 'uz' ? 'urinish' : 'attempts'}</span>
             </div>
-            {examHistory.slice(0, showAllExamHistory ? 30 : 5).map((attempt, index) => <div className="exam-history-row" key={`${attempt.date}-${attempt.system}-${attempt.level}-${index}`}>
+            {examHistory.slice(0, showAllExamHistory ? 30 : 5).map((attempt, index) => <button className={`exam-history-row exam-history-button ${selectedExamAttemptDate === attempt.date ? 'selected' : ''}`} type="button" key={`${attempt.date}-${attempt.system}-${attempt.level}-${index}`} onClick={() => setSelectedExamAttemptDate(value => value === attempt.date ? null : attempt.date)} aria-expanded={selectedExamAttemptDate === attempt.date}>
               <span>HSK {attempt.system} · {attempt.system === '3.0' && attempt.level === 7 ? '7–9' : attempt.level}</span>
               <b>{attempt.score}/{attempt.total} · {attempt.total ? Math.round(attempt.score / attempt.total * 100) : 0}%</b>
               <small>
                 {new Date(attempt.date).toLocaleDateString(lang)}
                 {attempt.durationSeconds != null && ` · ${formatExamTime(attempt.durationSeconds)}`}
                 {attempt.manualTotal ? ` · ${attempt.manualAnswered ?? 0}/${attempt.manualTotal} ${lang === 'ru' ? 'ручных' : lang === 'uz' ? 'qo‘lda' : 'manual'}` : ''}
+                {attempt.answers?.length ? (lang === 'ru' ? ' · открыть разбор' : lang === 'uz' ? ' · tahlilni ochish' : ' · view review') : ''}
               </small>
-            </div>)}
+            </button>)}
+            {(() => {
+              const attempt = examHistory.find(item => item.date === selectedExamAttemptDate)
+              if (!attempt) return null
+              return <div className="exam-history-detail">
+                <h4>{lang === 'ru' ? 'Результаты по разделам' : lang === 'uz' ? 'Bo‘limlar bo‘yicha natija' : 'Section breakdown'}</h4>
+                {attempt.sectionStats?.length ? attempt.sectionStats.map(stat => <div className="exam-history-section" key={stat.section}>
+                  <span>{t(`exam.${stat.section}` as TranslationKey)}</span>
+                  <b>{stat.scored ? `${stat.correct}/${stat.scored}` : `${stat.manualAnswered}/${stat.manual}`}</b>
+                  {stat.manual > 0 && <small>{lang === 'ru' ? ' · ручная проверка' : lang === 'uz' ? ' · qo‘lda tekshirish' : ' · manual review'}</small>}
+                </div>) : <p>{lang === 'ru' ? 'Подробные данные для этой старой попытки не сохранены.' : lang === 'uz' ? 'Bu eski urinish uchun batafsil ma’lumot saqlanmagan.' : 'Detailed review was not saved for this older attempt.'}</p>}
+                {attempt.answers?.length ? <div className="exam-history-answers">
+                  {attempt.answers.map((answer, answerIndex) => <article className={answer.manualReview ? 'manual' : answer.correct ? 'correct' : 'incorrect'} key={answerIndex}>
+                    <b>{answerIndex + 1}. {t(`exam.${answer.section}` as TranslationKey)}{answer.part ? ` · ${t('exam.part')} ${answer.part}` : ''}</b>
+                    <p>{answer.prompt}</p>
+                    <small>{lang === 'ru' ? 'Твой ответ' : lang === 'uz' ? 'Javobingiz' : 'Your answer'}: {answer.response || '—'}</small>
+                    {answer.expectedAnswer != null && <small>{lang === 'ru' ? 'Правильный ответ' : lang === 'uz' ? 'To‘g‘ri javob' : 'Expected answer'}: {answer.expectedAnswer}</small>}
+                    {answer.explanation && <small>{answer.explanation}</small>}
+                    {answer.manualReview && <small>{lang === 'ru' ? 'Требуется ручная проверка' : lang === 'uz' ? 'Qo‘lda tekshirish kerak' : 'Requires manual review'}</small>}
+                  </article>)}
+                </div> : null}
+              </div>
+            })()}
             {examHistory.length > 5 && <button className="outline" type="button" onClick={() => setShowAllExamHistory(value => !value)}>{showAllExamHistory ? (lang === 'ru' ? 'Показать последние 5' : lang === 'uz' ? 'Oxirgi 5 tasini ko‘rsatish' : 'Show latest 5') : (lang === 'ru' ? 'Показать все попытки' : lang === 'uz' ? 'Barcha urinishlarni ko‘rsatish' : 'Show all attempts')}</button>}
           </section>}
 
