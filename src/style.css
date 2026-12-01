@@ -1961,6 +1961,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
 .app .progress i,
 .app .exam-progress i { background: linear-gradient(90deg, #a51f35, #d34a43); }
 .app .answer-option:hover:not(:disabled) { border-color: #b32638; background: #fbefea; }
+.app .answer-option.selected,
+.app .answer-option[aria-pressed="true"] { border: 2px solid #a51f2e; background: #f6e3df; color: #7f1729; box-shadow: inset 0 0 0 1px rgba(165,31,46,.12); }
+.app .study-footer .primary:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
 .app .answer-option.correct { border-color: #82a17c; background: #eef4e8; color: #426a45; }
 .app .answer-option.incorrect { border-color: #c34a4b; background: #fff0ed; color: #9e2637; }
 .app .notice.info,
