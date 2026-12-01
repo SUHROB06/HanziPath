@@ -26,7 +26,7 @@ import {
   getVocabularyCatalogStatus,
 } from './data/vocabularyRepository'
 import type { StandardLevel } from './types/vocabulary'
-import { mergeLearningProgress, type LearningProgressSnapshot } from './data/learningProgress'
+import { mergeLearningProgress, type ExamAttemptSummary, type LearningProgressSnapshot } from './data/learningProgress'
 import { adaptiveDifficulty, dueReviewIds, scheduleReview, type ReviewQuality, type ReviewState } from './data/spacedRepetition'
 import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictionaryQuality'
 import { uniqueLessonCards } from './data/lessonCards'
@@ -962,25 +962,7 @@ export default function App() {
   const [examSecondsLeft, setExamSecondsLeft] = useState(0)
   const [examStarted, setExamStarted] = useState(false)
   const [examFinished, setExamFinished] = useState(false)
-  const [examHistory, setExamHistory] = useState<Array<{
-    system: CourseSystem
-    level: number
-    score: number
-    total: number
-    date: string
-    manualAnswered?: number
-    manualTotal?: number
-    durationSeconds?: number
-  }>>(() => readStored<Array<{
-    system: CourseSystem
-    level: number
-    score: number
-    total: number
-    date: string
-    manualAnswered?: number
-    manualTotal?: number
-    durationSeconds?: number
-  }>>('hanzipath.exam.history', []))
+  const [examHistory, setExamHistory] = useState<ExamAttemptSummary[]>(() => readStored<ExamAttemptSummary[]>('hanzipath.exam.history', []))
   const [showAllExamHistory, setShowAllExamHistory] = useState(false)
   const [selectedExamAttemptDate, setSelectedExamAttemptDate] = useState<string | null>(null)
   const examSavedRef = useRef(false)
