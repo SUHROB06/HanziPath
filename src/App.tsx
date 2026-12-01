@@ -510,15 +510,9 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
       text: item.audio, pinyin: item.pinyin, meaning: item.answer,
       prompt: item.prompt[locale], options: item.options, explanation: item.explanation[locale],
     }))
-  const sentenceItems = [...new Map(lessons.flatMap(lesson => [
-    { text: lesson.grammar.example, pinyin: lesson.grammar.pinyin, meaning: lesson.grammar.meaning, prompt: undefined as string | undefined, options: undefined as string[] | undefined, explanation: undefined as string | undefined },
-    ...(lesson.grammar.extraExamples ?? []).map(example => ({
-      text: example.hanzi, pinyin: example.pinyin, meaning: example.meaning,
-      prompt: undefined as string | undefined, options: undefined as string[] | undefined, explanation: undefined as string | undefined,
-    })),
-  ]).filter(item => item.text?.trim() && item.pinyin?.trim() && item.meaning?.trim())
-    .map(item => [item.text.trim() + '|' + item.pinyin.trim().toLocaleLowerCase(), item] as const)).values()]
-  const listeningItems = shuffleWithSeed([...dialogueItems, ...sentenceItems], attemptSeed + 17)
+  // Listening comprehension uses the authored dialogue bank only. Its answer
+  // choices stay in Chinese instead of mixing Chinese choices with translations.
+  const listeningItems = shuffleWithSeed(dialogueItems, attemptSeed + 17)
   const questions: ExamQuestion[] = []
   if (!lessons.length || !safeWords.length) return questions
   const writingEnd = format.listening + format.reading + format.writing
@@ -528,13 +522,23 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
   const makeOptions = (answer: string, distractors: string[], seed: number) =>
     shuffleWithSeed([answer, ...[...new Set(distractors.filter(value => value && value !== answer))].slice(0, 3)], seed)
   let listeningIndex = 0
-  let listeningWordIndex = 0
-  let readingWordIndex = 0
-  let readingLessonIndex = 0
-  let writingWordIndex = 0
-  let writingLessonIndex = 0
-  let translationIndex = 0
-  let speakingIndex = 0
+  let nextWordIndex = 0
+  const usedLessonIds = new Set<string>()
+  const usedLessonPhrases = new Set<string>()
+  const takeWord = () => safeWords[nextWordIndex++]
+  const takeLesson = () => {
+    const lesson = lessons.find(candidate =>
+      !usedLessonIds.has(candidate.id) &&
+      !usedLessonPhrases.has(candidate.grammar.example.trim()),
+    )
+    if (!lesson) return undefined
+    usedLessonIds.add(lesson.id)
+    usedLessonPhrases.add(lesson.grammar.example.trim())
+    for (const example of lesson.grammar.extraExamples ?? []) {
+      usedLessonPhrases.add(example.hanzi.trim())
+    }
+    return lesson
+  }
 
   for (let index = 0; index < total; index += 1) {
     const seed = (attemptSeed + (level + 1) * 1009 + index * 97) >>> 0
@@ -543,30 +547,26 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
       if (item) {
         listeningIndex += 1
         const answer = item.meaning
-        const distractors = [
-          ...listeningItems.filter(candidate => candidate.text !== item.text).map(candidate => candidate.meaning),
-          ...safeWords.map(meaningOf),
-        ]
         questions.push({
           section: 'listening',
           part: partNumber(index, format.listeningParts),
           prompt: item.prompt ?? (locale === 'ru' ? 'Прослушай фразу и выбери её значение.' : locale === 'uz' ? 'Gapni tinglang va uning ma’nosini tanlang.' : 'Listen to the sentence and choose its meaning.'),
-          options: item.options ?? makeOptions(answer, distractors, seed),
+          options: item.options,
           answer,
           audio: item.text,
           pinyin: item.pinyin,
           explanation: item.explanation ?? `${item.text} · ${item.pinyin} · ${item.meaning}`,
         })
       } else {
-        const word = safeWords[listeningWordIndex++]
+        const word = takeWord()
         if (!word) return []
         if (word) {
-          const answer = meaningOf(word)
           questions.push({
             section: 'listening',
             part: partNumber(index, format.listeningParts),
-            prompt: locale === 'ru' ? 'Прослушай слово и выбери его перевод.' : locale === 'uz' ? 'So‘zni tinglang va tarjimasini tanlang.' : 'Listen to the word and choose its meaning.',
-            options: makeOptions(answer, safeWords.filter(item => wordId(item) !== wordId(word)).map(meaningOf), seed),
+            prompt: locale === 'ru' ? 'Прослушай слово и выбери правильные иероглифы.' : locale === 'uz' ? 'So‘zni tinglang va to‘g‘ri ierogliflarni tanlang.' : 'Listen and choose the matching Chinese characters.',
+            options: makeOptions(word.hanzi, safeWords.filter(item => wordId(item) !== wordId(word)).map(item => item.hanzi), seed),
+            answer: word.hanzi,
             answer,
             audio: word.hanzi,
             pinyin: word.pinyin,
@@ -579,8 +579,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
     if (index < format.listening + format.reading) {
       const offset = index - format.listening
       if (offset % 2 === 0 || readingLessonIndex >= lessons.length) {
-        const word = safeWords[readingWordIndex]
-        readingWordIndex += 1
+        const word = takeWord()
         if (!word) return []
         const answer = meaningOf(word)
         questions.push({
@@ -593,7 +592,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
           explanation: `${word.hanzi} · ${word.pinyin} · ${answer}`,
         })
       } else {
-        const lesson = lessons[readingLessonIndex++]
+        const lesson = takeLesson()
         const answer = lesson.grammar.meaning
         questions.push({
           section: 'reading',
@@ -608,10 +607,10 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
     }
     if (index < writingEnd) {
       const writingIndex = index - format.listening - format.reading
-      const lesson = lessons[writingLessonIndex++]
+      const lesson = takeLesson()
       if (!lesson) return []
       if (system === '3.0' && level === 2 && writingIndex < 5) {
-        const word = safeWords[writingWordIndex++]
+        const word = takeWord()
         if (!word) return []
         questions.push({
           section: 'writing', part: partNumber(writingIndex, format.writingParts),
@@ -718,9 +717,9 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
       continue
     }
     if (index < translationEnd) {
-      const lesson = lessons[translationIndex++]
+      const lesson = takeLesson()
       if (!lesson) return []
-      const translateToChinese = (translationIndex - 1) % 2 === 1
+      const translateToChinese = questions.filter(question => question.section === 'translation').length % 2 === 0
       questions.push({
         section: 'translation',
         part: partNumber(index - writingEnd, format.translationParts),
@@ -736,7 +735,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
       })
       continue
     }
-    const lesson = lessons[speakingIndex++]
+    const lesson = takeLesson()
     if (!lesson) return []
     questions.push({
       section: 'speaking',
