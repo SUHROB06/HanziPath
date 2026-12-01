@@ -981,6 +981,7 @@ export default function App() {
     manualTotal?: number
     durationSeconds?: number
   }>>('hanzipath.exam.history', []))
+  const [showAllExamHistory, setShowAllExamHistory] = useState(false)
   const examSavedRef = useRef(false)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [authOpen, setAuthOpen] = useState(false)
@@ -2820,7 +2821,7 @@ export default function App() {
               <h3>{lang === 'ru' ? 'История экзаменов' : lang === 'uz' ? 'Imtihonlar tarixi' : 'Exam history'}</h3>
               <span>{examHistory.length} {lang === 'ru' ? 'попыток' : lang === 'uz' ? 'urinish' : 'attempts'}</span>
             </div>
-            {examHistory.slice(0, 5).map((attempt, index) => <div className="exam-history-row" key={`${attempt.date}-${attempt.system}-${attempt.level}-${index}`}>
+            {examHistory.slice(0, showAllExamHistory ? 30 : 5).map((attempt, index) => <div className="exam-history-row" key={`${attempt.date}-${attempt.system}-${attempt.level}-${index}`}>
               <span>HSK {attempt.system} · {attempt.system === '3.0' && attempt.level === 7 ? '7–9' : attempt.level}</span>
               <b>{attempt.score}/{attempt.total} · {attempt.total ? Math.round(attempt.score / attempt.total * 100) : 0}%</b>
               <small>
@@ -2829,6 +2830,7 @@ export default function App() {
                 {attempt.manualTotal ? ` · ${attempt.manualAnswered ?? 0}/${attempt.manualTotal} ${lang === 'ru' ? 'ручных' : lang === 'uz' ? 'qo‘lda' : 'manual'}` : ''}
               </small>
             </div>)}
+            {examHistory.length > 5 && <button className="outline" type="button" onClick={() => setShowAllExamHistory(value => !value)}>{showAllExamHistory ? (lang === 'ru' ? 'Показать последние 5' : lang === 'uz' ? 'Oxirgi 5 tasini ko‘rsatish' : 'Show latest 5') : (lang === 'ru' ? 'Показать все попытки' : lang === 'uz' ? 'Barcha urinishlarni ko‘rsatish' : 'Show all attempts')}</button>}
           </section>}
 
           {!examStarted && <>
