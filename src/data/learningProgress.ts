@@ -45,17 +45,37 @@ function validDate(value: unknown): value is string {
   return typeof value === 'string' && Number.isFinite(Date.parse(value))
 }
 
+function isValidReviewState(value: unknown): value is ReviewState {
+  if (!value || typeof value !== 'object') return false
+  const state = value as Partial<ReviewState>
+  const finite = (item: unknown) => typeof item === 'number' && Number.isFinite(item)
+  return finite(state.repetitions)
+    && finite(state.intervalDays)
+    && finite(state.easeFactor)
+    && finite(state.lapses)
+    && finite(state.correctStreak)
+    && finite(state.lastQuality)
+    && validDate(state.dueAt)
+    && validDate(state.lastReviewedAt)
+    && validDate(state.updatedAt)
+    && Array.isArray(state.recentQualities)
+    && state.recentQualities.every(finite)
+}
+
 function mergeReviewSchedule(
   local: Record<string, ReviewState>,
   remote: Record<string, ReviewState>,
 ): Record<string, ReviewState> {
   const result: Record<string, ReviewState> = {}
   for (const id of new Set([...Object.keys(local), ...Object.keys(remote)])) {
-    const a = local[id]
-    const b = remote[id]
-    if (!a) result[id] = b
-    else if (!b) result[id] = a
-    else result[id] = Date.parse(b.updatedAt) > Date.parse(a.updatedAt) ? b : a
+    const localState = isValidReviewState(local[id]) ? local[id] : undefined
+    const remoteState = isValidReviewState(remote[id]) ? remote[id] : undefined
+    if (!localState && !remoteState) continue
+    if (!localState) result[id] = remoteState!
+    else if (!remoteState) result[id] = localState
+    else result[id] = Date.parse(remoteState.updatedAt) > Date.parse(localState.updatedAt)
+      ? remoteState
+      : localState
   }
   return result
 }
