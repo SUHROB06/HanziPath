@@ -55,7 +55,8 @@ function normalizeDailyTasks(value: unknown, today: string): { date: string; don
   if (!isRecord(value) || value.date !== today || !Array.isArray(value.done)) {
     return { date: today, done: [false, false, false] }
   }
-  return { date: today, done: [0, 1, 2].map(index => value.done[index] === true) }
+  const done = value.done
+  return { date: today, done: [0, 1, 2].map(index => done[index] === true) }
 }
 
 function normalizeDailyReviewCount(value: unknown, today: string): number {
