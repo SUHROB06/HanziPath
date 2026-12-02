@@ -22,5 +22,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test learning and dictionary data
         run: npm run test:learning
+      - name: Test vocabulary keyset pagination
+        run: npm run test:pagination
       - name: Build production bundle
         run: npm run build

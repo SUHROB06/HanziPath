@@ -1,5 +1,6 @@
 
 import { supabase } from '../supabase'
+import { fetchAllPages as fetchAllPagesWithKeyset } from './keysetPagination'
 import type {
   Example,
   RepositoryError,
@@ -24,11 +25,6 @@ const EMPTY_CATALOG_ERROR: RepositoryError = {
 const PAGE_SIZE = 500
 const DEFAULT_SEARCH_LIMIT = 50
 const MAX_SEARCH_LIMIT = 100
-
-const INCOMPLETE_PAGE_ERROR: RepositoryError = {
-  code: 'INCOMPLETE_PAGINATED_RESULT',
-  message: 'The vocabulary query returned an incomplete or changing page; results may not be safely represented.',
-}
 
 function asRepositoryError(error: unknown): RepositoryError {
   if (error && typeof error === 'object') {
@@ -70,68 +66,14 @@ function unique<T extends { id: string }>(rows: T[]): T[] {
 }
 
 /**
- * Fetches every page using keyset pagination.
- * PostgREST exact count is the total count on every page,
- * not the number of rows remaining.
+ * Fetches every page while preserving the repository's existing helper API.
+ * The tested implementation lives in keysetPagination.ts.
  */
 async function fetchAllPages<T extends { id: string }>(
   queryPage: (cursor: string | null, limit: number) => any,
   pageSize = PAGE_SIZE,
 ): Promise<RepositoryResult<T[]>> {
-  const rows: T[] = []
-  let cursor: string | null = null
-  let expectedTotal: number | null = null
-
-  try {
-    while (true) {
-      const { data, error, count } = await queryPage(cursor, pageSize)
-
-      if (error) return failed([], error)
-
-      if (typeof count !== 'number') {
-        return failed([], {
-          code: 'MISSING_EXACT_COUNT',
-          message: 'The database did not return an exact row count.',
-        })
-      }
-
-      if (expectedTotal === null) {
-        expectedTotal = count
-      } else if (count !== expectedTotal) {
-        return failed([], INCOMPLETE_PAGE_ERROR)
-      }
-
-      const page = (data ?? []) as T[]
-      const expectedPageSize = Math.min(
-        pageSize,
-        Math.max(0, expectedTotal - rows.length),
-      )
-
-      if (page.length !== expectedPageSize) {
-        return failed([], INCOMPLETE_PAGE_ERROR)
-      }
-
-      if (page.length === 0) break
-
-      const pageIds = new Set(page.map(row => row.id))
-
-      if (
-        pageIds.size !== page.length ||
-        (cursor !== null && page[0].id <= cursor)
-      ) {
-        return failed([], INCOMPLETE_PAGE_ERROR)
-      }
-
-      rows.push(...page)
-      cursor = page[page.length - 1].id
-
-      if (rows.length >= expectedTotal) break
-    }
-
-    return { data: rows, error: null }
-  } catch (error) {
-    return failed([], error)
-  }
+  return fetchAllPagesWithKeyset<T>(queryPage, pageSize)
 }
 
 function keysetPage(

@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "test:learning": "node scripts/test-learning.mjs",
     "build:vocabulary": "python scripts/build-vocabulary-catalog.py",
-    "test:vocabulary": "python scripts/test-vocabulary-data.py"
+    "test:vocabulary": "python scripts/test-vocabulary-data.py",
+    "test:pagination": "node scripts/test-vocabulary-pagination.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",
