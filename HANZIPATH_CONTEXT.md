@@ -103,6 +103,12 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 - Important data-readiness finding: all 11,000 membership rows observed in this HSK 3.0 status query had `verification_status = 'unverified'`. Therefore the UI correctly does not load them into the approved vocabulary catalog; this runtime test validates complete membership-status pagination, not a 11,000-row verified vocabulary-details download. Verified item detail pagination is covered by the same helper and automated boundary tests, but a live verified-membership details run is not possible with the observed dataset until approved memberships exist.
 - No Supabase schema or data changes, no PR #19 changes, no main merge, and no Production deployment. PR #20 remains draft/open pending user review.
 
+- Final follow-up commit `3dbbbfba2d5138626d8a9895a4a34c3e91925ff4` preserves the original private `fetchAllPages` helper in `vocabularyRepository.ts` as a wrapper around the tested implementation; existing repository function signatures and exports remain unchanged.
+- Final head CI run #115: https://github.com/SUHROB06/HanziPath/actions/runs/46856339108 — SUCCESS for learning/dictionary tests, pagination regression tests, TypeScript, and Vite build.
+- Final Preview deployment for that head: `dpl_3X8Zb5hnaXxydWn62VjgqkhnkqtQ`, READY; branch alias https://hanzi-path-git-fix-vocabulary-keyset-pagination-hanzi-path.vercel.app.
+- Repeated browser smoke test on the final branch alias confirmed the same 22-page, 11,000-row HSK 3.0 membership status query, 11,000 unique IDs, zero duplicates, zero browser Console errors, zero failed requests, zero HTTP errors, and no catalog error banner.
+
+
 ## Context restoration and backup
 - `HANZIPATH_CONTEXT.md` was absent from root on `main` and active PR branch at initial inspection (404).
 - Restored on branch `docs/restore-hanzipath-context`; initial restoration commit: `7f6f32c50979af95658028f31e2cd2cf46e95915`.
