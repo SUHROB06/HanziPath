@@ -1036,6 +1036,7 @@ export default function App() {
   }, [listeningSystem, listeningLevel, listeningLessonId, listeningIndex, listeningCompletedIds, guestProgressReady, authUser?.id])
 
   useEffect(() => {
+    if (!guestProgressReady) return
     try {
       const key = authUser
         ? `hanzipath.account.${authUser.id}.listening.completed`
@@ -1044,7 +1045,7 @@ export default function App() {
     } catch {
       // Listening completion remains available for this session.
     }
-  }, [listeningCompletedIds, authUser?.id])
+  }, [listeningCompletedIds, authUser?.id, guestProgressReady])
 
   useEffect(() => {
     if (!guestProgressReady || authUser) return
@@ -1404,6 +1405,7 @@ export default function App() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!mounted) return
       const user = session?.user
+      if (user) setGuestProgressReady(false)
       setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
       setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     })
@@ -1411,6 +1413,7 @@ export default function App() {
       if (!mounted) return
       if (error) setAuthFeedback({ text: error.message, kind: 'error' })
       const user = data.session?.user
+      if (user) setGuestProgressReady(false)
       setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
       setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     }).catch(error => {
@@ -1426,10 +1429,10 @@ export default function App() {
   // load exclusively from their own cloud row and never overwrite guest storage.
   useEffect(() => {
     if (authUser) {
-      setGuestProgressReady(false)
       const accountListeningKey = `hanzipath.account.${authUser.id}.listening.completed`
       const savedListening = readStored<unknown>(accountListeningKey, [])
       setListeningCompletedIds(Array.isArray(savedListening) ? savedListening as string[] : [])
+      setGuestProgressReady(true)
       return
     }
 
