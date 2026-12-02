@@ -136,6 +136,24 @@ assert.deepEqual(merged.dailyTasks.done, [true, true, false])
 assert.equal(merged.dailyReviewCount.count, 5)
 assert.equal(merged.examHistory.length, 1)
 
+// Invalid or incomplete review records can arrive from stale local storage or
+// older remote JSON. Keep the valid copy and discard records that would crash
+// the review scheduler.
+const validReview = spaced.scheduleReview(undefined, 'good', new Date('2026-11-17T10:00:00.000Z'))
+const hardenedMerge = progress.mergeLearningProgress({
+  ...progress.emptyLearningProgress(today),
+  reviewSchedule: { keepLocal: validReview, invalidLocal: { dueAt: 'not-a-date' } },
+}, {
+  reviewSchedule: {
+    keepLocal: { ...validReview, updatedAt: 'not-a-date' },
+    keepRemote: validReview,
+    invalidRemote: { ...validReview, recentQualities: null },
+  },
+}, today)
+assert.deepEqual(Object.keys(hardenedMerge.reviewSchedule).sort(), ['keepLocal', 'keepRemote'])
+assert.equal(hardenedMerge.reviewSchedule.keepLocal.updatedAt, validReview.updatedAt)
+assert.deepEqual(spaced.dueReviewIds(hardenedMerge.reviewSchedule, new Date('2026-11-20T10:00:00.000Z')), ['keepLocal', 'keepRemote'])
+
 const quality = await loadTypeScriptModule('../src/data/dictionaryQuality.ts')
 const dataset = JSON.parse(await readFile(new URL('../public/vocabulary-review.json', import.meta.url), 'utf8'))
 const entries = Array.isArray(dataset.entries) ? dataset.entries : []
