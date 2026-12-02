@@ -65,4 +65,4 @@ User operating rules:
 PR #19 has passed the observed GitHub Actions checks and its matching Vercel Preview is READY. The remaining step for this task is human review of the Preview and PR diff, followed by explicit authorization before merging if merge would trigger Production deployment. Do not merge automatically.
 
 ## Context restoration note
-At the start of this review, `HANZIPATH_CONTEXT.md` was not present at the repository root on `main` or on the active PR branch (GitHub returned 404). This file is being restored on a dedicated documentation branch. The code in PR #19 is not being changed by this context restoration.
+At the start of this review, `HANZIPATH_CONTEXT.md` was not present at the repository root on `main` or on the active PR branch (GitHub returned 404). It has now been restored on dedicated branch `docs/restore-hanzipath-context` in commit `7f6f32c50979af95658028f31e2cd2cf46e95915`. A pre-change backup reference was created as branch `backup/pre-context-sync-2026-12-02`. The active PR #19 code was not changed by this context restoration. The documentation branch has not been merged into `main`.
