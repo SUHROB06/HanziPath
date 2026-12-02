@@ -68,6 +68,10 @@ assert.equal(lessonCards.uniqueLessonCards([
 ]).length, 2, 'syllable boundaries must not be collapsed')
 
 const lessonUnits = await loadTypeScriptModule('../src/data/lessonUnits.ts')
+assert.equal(lessonUnits.isCourseMembershipEligible('unverified'), false)
+assert.equal(lessonUnits.isCourseMembershipEligible('source_verified'), true)
+assert.equal(lessonUnits.isCourseMembershipEligible('verified'), true)
+assert.equal(lessonUnits.isCourseMembershipEligible(undefined), true)
 for (const size of [15, 25, 26, 27, 28, 29, 30, 31, 40, 50, 51, 75, 76, 100, 101, 250, 251]) {
   const words = Array.from({ length: size }, (_, index) => ({ id: index }))
   const chunks = lessonUnits.splitLessonWords(words)
