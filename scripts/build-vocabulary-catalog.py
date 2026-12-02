@@ -48,6 +48,10 @@ def unique_text(values):
             result.append(value.strip())
     return result
 
+def merge_meanings(existing, incoming):
+    """Merge complete source gloss strings without splitting embedded semicolons."""
+    return unique_text(list(existing or []) + list(incoming or []))
+
 def normalize_pos(values):
     result = []
     for value in values or []:
@@ -234,7 +238,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                 "wordKey":f"{word}|{norm_pinyin_num(pinyin_num)}",
                 "hanzi":word,"traditional":row.get("traditional",word),
                 "pinyin":pinyin,"pinyinNum":pinyin_num,
-                "en":"; ".join(meanings),"enStatus":"source_verified" if meanings else "missing_translation",
+                "en":"; ".join(meanings),"_meanings":meanings,"enStatus":"source_verified" if meanings else "missing_translation",
                 "membershipStatus":"source_verified",
                 "level20":None,"level30":band,"level20Memberships":[],
                 "level30Memberships":[band] if band is not None else [],
@@ -253,7 +257,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
             }
         else:
             current=hsk30[key]
-            current["en"]="; ".join(unique_text(current["en"].split("; ")+meanings))
+            current["_meanings"]=merge_meanings(current.get("_meanings", []),meanings)
             current["partOfSpeech"]=sorted(set(current["partOfSpeech"])|set(pos))
             current["sourceIds"]=unique_text(current["sourceIds"]+list(row.get("sourceIds",[])))
             current["definitionAttribution"]=merge_attribution(current["definitionAttribution"],attribution)
@@ -312,6 +316,11 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                     if level is not None:
                         current["level20Memberships"]=sorted(set(current["level20Memberships"]+[level]))
                         current["level20"]=min(current["level20Memberships"])
+
+    # Finalize complete HSK 2.0 gloss strings after merging source definitions.
+    # A gloss can contain semicolons, so never split rendered text to deduplicate it.
+    for entry in hsk20.values():
+        entry["en"]="; ".join(entry.pop("_meanings", []))
 
     # HSK 2.0 examples are a separate CC BY-SA overlay. Keeping them separate
     # prevents the HSK 2.0 CC BY 4.0 word-list asset from inheriting CC BY-SA.
