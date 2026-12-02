@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Structural and attribution checks for generated HanziPath dictionary assets."""
 import json
+import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
+
+_spec = importlib.util.spec_from_file_location("vocabulary_builder", ROOT / "scripts" / "build-vocabulary-catalog.py")
+_builder = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_builder)
+assert _builder.merge_meanings(["identical; unanimous"], ["identical; unanimous"]) == ["identical; unanimous"]
+assert _builder.merge_meanings(["first"], ["second", "first"]) == ["first", "second"]
 
 def load(name):
     path = PUBLIC / name
@@ -77,6 +84,15 @@ for entry in hsk30_entries:
 for entry in hsk20_entries:
     if entry.get("en"):
         assert entry.get("definitionAttribution"), f"HSK 2.0 gloss missing attribution: {entry['hanzi']}"
+        parts = entry["en"].split("; ")
+        half = len(parts) // 2
+        assert not (len(parts) % 2 == 0 and parts[:half] == parts[half:]), (
+            f"HSK 2.0 gloss is duplicated as a whole block: {entry['hanzi']}"
+        )
+
+hsk20_source_ids = [source_id for entry in hsk20_entries for source_id in entry.get("sourceIds", [])]
+assert all(hsk20_source_ids), "HSK 2.0 entry has an empty source ID"
+assert len(hsk20_source_ids) == len(set(hsk20_source_ids)), "Duplicate HSK 2.0 source ID"
 
 hsk20_keys = {entry["wordKey"] for entry in hsk20_entries}
 hsk30_keys = {entry["wordKey"] for entry in hsk30_entries}
