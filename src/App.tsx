@@ -30,7 +30,7 @@ import { emptyLearningProgress, mergeLearningProgress, type LearningProgressSnap
 import { adaptiveDifficulty, dueReviewIds, scheduleReview, type ReviewQuality, type ReviewState } from './data/spacedRepetition'
 import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictionaryQuality'
 import { uniqueLessonCards } from './data/lessonCards'
-import { splitLessonWords } from './data/lessonUnits'
+import { isCourseMembershipEligible, splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
 import { examListeningBank } from './data/examListeningBank'
 import PersonalFlashCards from './components/PersonalFlashCards'
@@ -333,7 +333,7 @@ function localeMeaning(word: Word, locale: Locale): string {
 function wordsForCourseLevel(entries: Word[], system: CourseSystem, level: CourseLevel): Word[] {
   const membership = (word: Word) => system === '2.0' ? word.level20 : word.level30
   const category = system === '3.0' && level >= 7 ? '7-9' : String(level)
-  const pool = entries.filter(word => !word.courseStage && String(membership(word) ?? '') === category)
+  const pool = entries.filter(word => !word.courseStage && isCourseMembershipEligible(word.membershipStatus) && String(membership(word) ?? '') === category)
   const authoredPool = entries.filter(word => word.courseStage === level && word.courseSystems?.includes(system))
 
   if (system !== '3.0' || level < 7) return [...pool, ...authoredPool]
