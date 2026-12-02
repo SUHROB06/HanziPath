@@ -1003,6 +1003,7 @@ export default function App() {
   const [catalogLoading, setCatalogLoading] = useState(false)
   const [catalogError, setCatalogError] = useState(false)
 
+  const authUserIdRef = useRef<string | null>(null)
   const localeChangeRef = useRef(0)
   const dictionaryLegacyIdsRef = useRef<Map<string, string>>(new Map())
   const wordDialogRef = useRef<HTMLDialogElement>(null)
@@ -1405,7 +1406,9 @@ export default function App() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!mounted) return
       const user = session?.user
-      if (user) setGuestProgressReady(false)
+      const nextUserId = user?.id ?? null
+      if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
+      authUserIdRef.current = nextUserId
       setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
       setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     })
@@ -1413,7 +1416,9 @@ export default function App() {
       if (!mounted) return
       if (error) setAuthFeedback({ text: error.message, kind: 'error' })
       const user = data.session?.user
-      if (user) setGuestProgressReady(false)
+      const nextUserId = user?.id ?? null
+      if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
+      authUserIdRef.current = nextUserId
       setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
       setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     }).catch(error => {
