@@ -65,7 +65,7 @@ export async function fetchAllPages<T extends { id: string }>(
         })
       }
 
-      const expectedRemaining = expectedTotal === null
+      const expectedRemaining: number = expectedTotal === null
         ? count
         : expectedTotal - rows.length
 
