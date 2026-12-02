@@ -994,6 +994,8 @@ export default function App() {
   const [profileNameDraft, setProfileNameDraft] = useState('')
   const [profileNameBusy, setProfileNameBusy] = useState(false)
   const [progressSyncReadyFor, setProgressSyncReadyFor] = useState<string | null>(null)
+  // Guest/device progress is preserved separately from signed-in cloud accounts.
+  const [guestProgressReady, setGuestProgressReady] = useState(false)
   const [selectedVolume, setSelectedVolume] = useState(1)
 
   const [databaseWords, setDatabaseWords] = useState<Word[] | null>(null)
@@ -1001,6 +1003,7 @@ export default function App() {
   const [catalogLoading, setCatalogLoading] = useState(false)
   const [catalogError, setCatalogError] = useState(false)
 
+  const authUserIdRef = useRef<string | null>(null)
   const localeChangeRef = useRef(0)
   const dictionaryLegacyIdsRef = useRef<Map<string, string>>(new Map())
   const wordDialogRef = useRef<HTMLDialogElement>(null)
@@ -1024,18 +1027,31 @@ export default function App() {
   }, [cardsSystem, cardsLevel, cardsLessonId, cardIndex])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem('hanzipath.listening.system', JSON.stringify(listeningSystem))
       window.localStorage.setItem('hanzipath.listening.level', JSON.stringify(listeningLevel))
       window.localStorage.setItem('hanzipath.listening.lesson', JSON.stringify(listeningLessonId))
       window.localStorage.setItem('hanzipath.listening.index', JSON.stringify(listeningIndex))
-      window.localStorage.setItem('hanzipath.listening.completed', JSON.stringify(listeningCompletedIds))
     } catch { /* Listening progress remains available for this session. */ }
-  }, [listeningSystem, listeningLevel, listeningLessonId, listeningIndex, listeningCompletedIds])
+  }, [listeningSystem, listeningLevel, listeningLessonId, listeningIndex, listeningCompletedIds, guestProgressReady, authUser?.id])
 
   useEffect(() => {
+    if (!guestProgressReady) return
+    try {
+      const key = authUser
+        ? `hanzipath.account.${authUser.id}.listening.completed`
+        : 'hanzipath.listening.completed'
+      window.localStorage.setItem(key, JSON.stringify(listeningCompletedIds))
+    } catch {
+      // Listening completion remains available for this session.
+    }
+  }, [listeningCompletedIds, authUser?.id, guestProgressReady])
+
+  useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try { window.localStorage.setItem('hanzipath.exam.history', JSON.stringify(examHistory)) } catch { /* Exam history remains available for this session. */ }
-  }, [examHistory])
+  }, [examHistory, guestProgressReady, authUser?.id])
 
   useEffect(() => {
     let cancelled = false
@@ -1116,28 +1132,31 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem(DAILY_TASKS_KEY, JSON.stringify({ date: localDateKey(), done }))
     } catch {
       // Keep the checklist usable when browser storage is unavailable.
     }
-  }, [done])
+  }, [done, guestProgressReady, authUser?.id])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem(KNOWN_WORDS_KEY, JSON.stringify(knownWords))
     } catch {
       // Learning remains available for this session.
     }
-  }, [knownWords])
+  }, [knownWords, guestProgressReady, authUser?.id])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem(FAVORITE_WORDS_KEY, JSON.stringify(favoriteWordIds))
     } catch {
       // Favorites remain available for this session.
     }
-  }, [favoriteWordIds])
+  }, [favoriteWordIds, guestProgressReady, authUser?.id])
 
   useEffect(() => {
     const dialog = wordDialogRef.current
@@ -1148,14 +1167,16 @@ export default function App() {
   }, [selectedDictionaryWord])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem(ACTIVITY_DAYS_KEY, JSON.stringify(activityDays))
     } catch {
       // Streak tracking is optional.
     }
-  }, [activityDays])
+  }, [activityDays, guestProgressReady, authUser?.id])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem(REVIEW_SCHEDULE_KEY, JSON.stringify(reviewSchedule))
       window.localStorage.setItem(DAILY_GOAL_WORDS_KEY, JSON.stringify(dailyGoalWords))
@@ -1163,15 +1184,16 @@ export default function App() {
     } catch {
       // Local review scheduling remains active for this session.
     }
-  }, [reviewSchedule, dailyGoalWords, dailyReviewCount])
+  }, [reviewSchedule, dailyGoalWords, dailyReviewCount, guestProgressReady, authUser?.id])
 
   useEffect(() => {
+    if (!guestProgressReady || authUser) return
     try {
       window.localStorage.setItem(COMPLETED_LESSONS_KEY, JSON.stringify(completedLessonIds))
     } catch {
       // Course completion remains available for this session.
     }
-  }, [completedLessonIds])
+  }, [completedLessonIds, guestProgressReady, authUser?.id])
 
   useEffect(() => {
     if (!examStarted || examFinished || examSecondsLeft <= 0) return
@@ -1384,6 +1406,9 @@ export default function App() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!mounted) return
       const user = session?.user
+      const nextUserId = user?.id ?? null
+      if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
+      authUserIdRef.current = nextUserId
       setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
       setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     })
@@ -1391,6 +1416,9 @@ export default function App() {
       if (!mounted) return
       if (error) setAuthFeedback({ text: error.message, kind: 'error' })
       const user = data.session?.user
+      const nextUserId = user?.id ?? null
+      if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
+      authUserIdRef.current = nextUserId
       setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
       setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
     }).catch(error => {
@@ -1401,6 +1429,41 @@ export default function App() {
       listener.subscription.unsubscribe()
     }
   }, [])
+
+  // Restore the device's guest snapshot only while signed out. Signed-in users
+  // load exclusively from their own cloud row and never overwrite guest storage.
+  useEffect(() => {
+    if (authUser) {
+      const accountListeningKey = `hanzipath.account.${authUser.id}.listening.completed`
+      const savedListening = readStored<unknown>(accountListeningKey, [])
+      setListeningCompletedIds(Array.isArray(savedListening) ? savedListening as string[] : [])
+      setGuestProgressReady(true)
+      return
+    }
+
+    const savedTasks = readStored<{ date: string; done: boolean[] } | null>(DAILY_TASKS_KEY, null)
+    setDone(savedTasks?.date === localDateKey() && Array.isArray(savedTasks.done) && savedTasks.done.length === 3
+      ? savedTasks.done.map(value => value === true)
+      : [false, false, false])
+    const readArray = <T,>(key: string): T[] => {
+      const value = readStored<unknown>(key, [])
+      return Array.isArray(value) ? value as T[] : []
+    }
+    setKnownWords(readArray<string>(KNOWN_WORDS_KEY))
+    setFavoriteWordIds(readArray<string>(FAVORITE_WORDS_KEY))
+    setActivityDays(readArray<string>(ACTIVITY_DAYS_KEY))
+    const savedSchedule = readStored<unknown>(REVIEW_SCHEDULE_KEY, {})
+    setReviewSchedule(savedSchedule && typeof savedSchedule === 'object' && !Array.isArray(savedSchedule)
+      ? savedSchedule as Record<string, ReviewState>
+      : {})
+    setCompletedLessonIds(readArray<string>(COMPLETED_LESSONS_KEY))
+    setDailyGoalWords(readStored<number>(DAILY_GOAL_WORDS_KEY, 15))
+    const savedReviewCount = readStored<{ date: string; count: number }>(DAILY_REVIEW_COUNT_KEY, { date: '', count: 0 })
+    setDailyReviewCount(savedReviewCount.date === localDateKey() ? savedReviewCount : { date: localDateKey(), count: 0 })
+    setExamHistory(readArray('hanzipath.exam.history'))
+    setListeningCompletedIds(readArray<string>('hanzipath.listening.completed'))
+    setGuestProgressReady(true)
+  }, [authUser?.id])
 
   // Load and merge the local learning history with the signed-in account.
   // The merge is additive for completed work and timestamp-based for card schedules.
