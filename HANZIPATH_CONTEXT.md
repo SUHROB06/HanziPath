@@ -52,7 +52,7 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 - `npm run build` runs `tsc -b && vite build`; completed successfully, so TypeScript project build and Vite production bundle passed.
 - Non-blocking warnings: Node.js 20 deprecation from Actions runner/action compatibility; `punycode` deprecation. No failures observed.
 
-### Vercel Preview validation
+### Vercel Preview build validation
 - Deployment: https://hanzi-path-dhb5e80qf-hanzi-path.vercel.app
 - Stable branch alias: https://hanzi-path-git-quality-lesson-word-chunking-hanzi-path.vercel.app
 - Inspector: https://vercel.com/hanzi-path/hanzi-path/DarAhRpzuAGwgMj2fVFkPPA1ekgA
@@ -60,12 +60,32 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 - Build logs: Vite transformed 1,636 modules; completed in 3.00 seconds; deployment completed.
 - Non-blocking bundle warning: `dist/assets/index-BzA7p4xS.js` is 746.31 kB minified (234.22 kB gzip), above Vite's 500 kB advisory threshold. No evidence this warning was introduced by this small PR. Keep code-splitting investigation separate.
 - Other non-blocking notices: npm `cache-dir` unknown environment config and esbuild install-script approval notice.
-- Runtime-log query for the last 30 minutes returned no logs. A wider query failed due to Hobby plan retention. Absence of logs is not proof of no runtime errors.
-- Automated web reader could not access the Preview URL. Deployment readiness and build output are verified, but a full interactive browser/UI smoke test (navigation, login, lesson interaction, responsive layout, and real Supabase catalog behavior) has NOT been completed and still requires human review.
+
+### Manual browser testing of Vercel Preview (2026-12-02)
+- Tested the stable Preview branch alias with Chromium/Playwright at desktop viewport 1365×900 and mobile viewport 390×844 (iPhone-sized viewport). No repository files, PR code, Supabase data, Vercel settings, aliases, or Production deployments were changed.
+- Both HSK 2.0 and HSK 3.0 course selectors responded. The lessons section opened, and the first visible lesson in each course opened:
+  - HSK 2.0: **Первое знакомство**.
+  - HSK 3.0: **Знакомство в новой группе · часть 1**.
+- The rendered lesson cards exposed 22 visible “new words” blocks in the tested lesson views: 4 blocks with 24 words and 18 blocks with 25 words. All those observed blocks are within the requested 15–25 range.
+- The manual browser pass did not establish a complete, cross-catalog word-by-word duplicate/missing-word audit. Existing CI tests do pass lesson-card uniqueness, order/count preservation, and dictionary integrity checks; the live catalog warning below prevents certifying the entire runtime dataset.
+- Lesson open controls and course switching worked. A complete sequential next/previous navigation audit across every lesson was not completed.
+- Progress persistence was verified in isolated anonymous browser contexts: marking one HSK 2.0 lesson and one HSK 3.0 lesson complete persisted across a page reload and re-opening the lessons view. UI counters showed `1/7 пройдено` for the tested HSK 2.0 group and `1/21 пройдено` for the tested HSK 3.0 group. The guest completion IDs remained in localStorage (`hanzipath.completedLessons`). This did not touch a signed-in user's account or production data.
+- At mobile width 390 px, `document.documentElement.scrollWidth` and `document.body.scrollWidth` both measured 390 px; no horizontal overflow was observed. This was a responsive-width smoke test, not a full physical-device/touch QA pass.
+- Browser Console reported a client-side error on both course views:
+  `Vocabulary catalog loading failed: The vocabulary query returned an incomplete or changing page; results may not be safely represented.`
+  The error points into the deployed bundle at `assets/index-BzA7p4xS.js:742:70268`.
+- During the same browser runs, no failed network requests and no HTTP responses >=400 were recorded. Vercel Preview runtime logs queried for the 30 minutes covering the test returned no warning/error/fatal records. The browser-side Console error is therefore not represented in those server runtime logs.
+- This is a real Preview defect and leaves complete catalog coverage and live duplicate/missing-word validation unverified. Recommended investigation: inspect the Supabase vocabulary query's deterministic ordering and pagination boundaries/cursor handling, and whether the source set can change while pages are fetched. Preserve the completeness guard; do not disable it merely to suppress the error. Add a regression test that reproduces incomplete/changing pagination and verifies safe recovery or a clear error state.
+- Progress was tested only in isolated guest browser storage. Signed-in cross-device/account synchronization was not tested.
+
+### Current decision
+- PR #19 remains OPEN, unmerged, mergeable=true. No merge was performed.
+- Preview deployment remains READY on the PR head commit. No Production deployment or promotion was performed.
+- Manual QA is **partially passed but not release-ready** because of the browser Console catalog pagination error and incomplete full-catalog word audit.
 
 ## Immediate next action
-1. Open the stable Preview alias in a browser and manually test HSK 2.0/3.0 lesson lists, especially pools around 26–31 words, lesson navigation, progress continuity, and mobile layout.
-2. Confirm unverified catalog memberships do not appear in official lessons and authored curriculum lessons remain intact.
+1. Diagnose and fix the Preview vocabulary pagination error on a dedicated branch after user approval; inspect stable sort keys, cursor/page boundaries, and source-set consistency without weakening the completeness guard.
+2. After a fix, deploy a new Preview and repeat both course flows, the full 15–25 word distribution check, cross-lesson duplicate/missing-word audit, sequential lesson navigation, refresh persistence, mobile interaction, and Console/Network checks.
 3. Review the 746.31 kB JS chunk warning separately; do not broaden PR #19 without approval.
 4. Only after user review and explicit authorization may PR #19 be merged. Do not merge automatically or promote any deployment to Production.
 
