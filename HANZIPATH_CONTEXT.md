@@ -134,3 +134,5 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 
 - Final PR #21 head after removing the temporary one-time repair workflow/helper: `2fe9ead1db1ffa90fff13e0f41687b2fca956e04`. Final head CI run #118: https://github.com/SUHROB06/HanziPath/actions/runs/46862702771 — SUCCESS for learning/dictionary tests, TypeScript, and Vite build. Vercel Preview status for the final head: SUCCESS (deployment inspector: https://vercel.com/hanzi-path/hanzi-path/7oniNWWDnELD2RQHJGXHtWmQGKiN).
 - Final catalog check on PR #21 branch: 4,850 entries; 0 repeated-whole-gloss blocks.
+
+- Follow-up review on 2026-12-02 confirmed the builder correction is scoped to HSK 2.0: the temporary whole-gloss accumulator is used only for HSK 2.0; HSK 3.0 merge behavior remains unchanged. Final PR #21 head: `c0270153afbc69beb0bac640c1f42f691aa7197c`; CI run #119 SUCCESS; Preview alias https://hanzi-path-git-fix-hsk20-gloss-dedup-audit-hanzi-path.vercel.app. A direct Preview fetch returned HTTP 200, 4,850 entries, 4,850 unique word keys, 4,855 unique source IDs, and zero repeated whole-gloss blocks.
