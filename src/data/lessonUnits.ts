@@ -25,3 +25,8 @@ export function splitLessonWords<T>(words: T[]): T[][] {
     return words.slice(start, start + size)
   })
 }
+
+/** Unverified fallback labels must never be treated as official HSK course membership. */
+export function isCourseMembershipEligible(status?: string): boolean {
+  return status !== 'unverified'
+}
