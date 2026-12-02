@@ -1,6 +1,6 @@
 
 import { supabase } from '../supabase'
-import { fetchAllPages } from './keysetPagination'
+import { fetchAllPages as fetchAllPagesWithKeyset } from './keysetPagination'
 import type {
   Example,
   RepositoryError,
@@ -63,6 +63,17 @@ function normalizePinyin(value: string): string {
 
 function unique<T extends { id: string }>(rows: T[]): T[] {
   return [...new Map(rows.map(row => [row.id, row])).values()]
+}
+
+/**
+ * Fetches every page while preserving the repository's existing helper API.
+ * The tested implementation lives in keysetPagination.ts.
+ */
+async function fetchAllPages<T extends { id: string }>(
+  queryPage: (cursor: string | null, limit: number) => any,
+  pageSize = PAGE_SIZE,
+): Promise<RepositoryResult<T[]>> {
+  return fetchAllPagesWithKeyset<T>(queryPage, pageSize)
 }
 
 function keysetPage(
