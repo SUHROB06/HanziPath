@@ -89,6 +89,20 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 3. Review the 746.31 kB JS chunk warning separately; do not broaden PR #19 without approval.
 4. Only after user review and explicit authorization may PR #19 be merged. Do not merge automatically or promote any deployment to Production.
 
+
+## Vocabulary pagination fix — PR #20 (2026-12-02)
+- Root cause reproduced against the live Preview Supabase endpoint: PostgREST exact count is evaluated after all filters, including the keyset cursor. The first page reported `Content-Range: 0-499/11000`; the next request with `id > cursor` correctly reported `0-499/10500`. The old paginator incorrectly expected the first count to remain constant and raised `INCOMPLETE_PAGINATED_RESULT`.
+- Backup branch created from main before repair: `backup/pre-pagination-fix-2026-12-02`.
+- Dedicated repair branch: `fix/vocabulary-keyset-pagination`, based directly on main SHA `0f26ff999ac8bc79c95e0a929a09b219435b63d6`. PR #19 was not modified.
+- New draft PR: https://github.com/SUHROB06/HanziPath/pull/20 — **Fix Supabase vocabulary keyset pagination counts**.
+- Implementation: isolated pure pagination helper in `src/data/keysetPagination.ts`; it compares each cursor-filtered count against the expected remaining row count, preserves the incomplete-page guard, validates exact page sizes, duplicate IDs and strictly advancing IDs, and propagates backend/network failures as errors. Existing repository exports, app UI and schema are unchanged.
+- Regression tests added in `scripts/test-vocabulary-pagination.mjs` and wired into package script `test:pagination` and GitHub Actions. Cases cover multi-page data, 500-row exact boundary, short final page, empty results, count drift, short/incomplete pages, duplicate IDs within/across pages, out-of-order IDs, missing exact count, backend errors, network exceptions and invalid page size.
+- GitHub Actions run #114: https://github.com/SUHROB06/HanziPath/actions/runs/46854764027 — SUCCESS. Install, existing learning/dictionary tests, new pagination tests, and `npm run build` (TypeScript + Vite) all passed.
+- Vercel Preview for branch commit `4dfc476e56b6621692e1aa5b08316df641dbed35`: READY. URL: https://hanzi-path-git-fix-vocabulary-keyset-pagination-hanzi-path.vercel.app. Alias: https://hanzi-path-git-fix-vocabulary-keyset-pagination-hanzi-path.vercel.app.
+- Browser runtime check on the Preview loaded 22 sequential pages of the HSK 3.0 standard-membership status query: 11,000 rows, 11,000 unique IDs, 0 duplicates; remaining counts decreased correctly from 11,000 to 500. Browser Console errors: 0; failed requests: 0; HTTP errors: 0; catalog error banner absent.
+- Important data-readiness finding: all 11,000 membership rows observed in this HSK 3.0 status query had `verification_status = 'unverified'`. Therefore the UI correctly does not load them into the approved vocabulary catalog; this runtime test validates complete membership-status pagination, not a 11,000-row verified vocabulary-details download. Verified item detail pagination is covered by the same helper and automated boundary tests, but a live verified-membership details run is not possible with the observed dataset until approved memberships exist.
+- No Supabase schema or data changes, no PR #19 changes, no main merge, and no Production deployment. PR #20 remains draft/open pending user review.
+
 ## Context restoration and backup
 - `HANZIPATH_CONTEXT.md` was absent from root on `main` and active PR branch at initial inspection (404).
 - Restored on branch `docs/restore-hanzipath-context`; initial restoration commit: `7f6f32c50979af95658028f31e2cd2cf46e95915`.
