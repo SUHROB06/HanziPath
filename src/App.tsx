@@ -30,6 +30,7 @@ import { emptyLearningProgress, mergeLearningProgress, type LearningProgressSnap
 import { adaptiveDifficulty, dueReviewIds, scheduleReview, type ReviewQuality, type ReviewState } from './data/spacedRepetition'
 import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictionaryQuality'
 import { uniqueLessonCards } from './data/lessonCards'
+import { splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
 import { examListeningBank } from './data/examListeningBank'
 import PersonalFlashCards from './components/PersonalFlashCards'
@@ -1713,15 +1714,13 @@ export default function App() {
         `${word.hanzi}|${normalizeDictionaryPinyin(word.pinyin)}`, word,
       ])).values()].filter(word => poolKeys.has(`${word.hanzi}|${normalizeDictionaryPinyin(word.pinyin)}`))
 
-      // Choose the smallest number of lessons that keeps every lesson at 15–25 words.
-      const unitCount = Math.ceil(orderedWords.length / 25)
-      const baseSize = Math.floor(orderedWords.length / unitCount)
-      const remainder = orderedWords.length % unitCount
+      // Keep blocks balanced: normally 15–25 words, with a single 26–30
+      // word block when splitting would create two underfilled lessons.
+      const lessonChunks = splitLessonWords(orderedWords)
+      const unitCount = lessonChunks.length
 
       for (let index = 0; index < unitCount; index += 1) {
-        const wordCount = baseSize + (index < remainder ? 1 : 0)
-        const start = index * baseSize + Math.min(index, remainder)
-        const chunk = orderedWords.slice(start, start + wordCount)
+        const chunk = lessonChunks[index]
         const firstTemplateIndex = Math.floor(index * baseLessons.length / unitCount)
         const lastTemplateIndex = Math.floor((index + 1) * baseLessons.length / unitCount)
         const groupedTemplates = unitCount <= baseLessons.length
