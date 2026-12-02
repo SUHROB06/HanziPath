@@ -26,6 +26,51 @@ const PAGE_SIZE = 500
 const DEFAULT_SEARCH_LIMIT = 50
 const MAX_SEARCH_LIMIT = 100
 
+function asRepositoryError(error: unknown): RepositoryError {
+  if (error && typeof error === 'object') {
+    const candidate = error as { code?: unknown; message?: unknown }
+
+    return {
+      code: typeof candidate.code === 'string'
+        ? candidate.code
+        : 'VOCABULARY_QUERY_FAILED',
+      message: typeof candidate.message === 'string'
+        ? candidate.message
+        : 'The vocabulary request failed.',
+    }
+  }
+
+  return {
+    code: 'VOCABULARY_QUERY_FAILED',
+    message: 'The vocabulary request failed.',
+  }
+}
+
+function failed<T>(data: T, error: unknown): RepositoryResult<T> {
+  return { data, error: asRepositoryError(error) }
+}
+
+function escapeLike(value: string): string {
+  return value.replace(/[\\%_(),.]/g, character => `\\${character}`)
+}
+
+function normalizePinyin(value: string): string {
+  return value.toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[1-5\s]/g, '')
+}
+
+function unique<T extends { id: string }>(rows: T[]): T[] {
+  return [...new Map(rows.map(row => [row.id, row])).values()]
+}
+
+/**
+ * Fetches every page using keyset pagination.
+ * PostgREST exact count is the total count on every page,
+ * not the number of rows remaining.
+ */
+async
 
 function keysetPage(
   query: any,
