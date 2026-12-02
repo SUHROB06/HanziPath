@@ -131,6 +131,20 @@ const remote = {
 }
 const merged = progress.mergeLearningProgress(local, remote, today)
 assert.deepEqual(merged.knownWords.sort(), ['a', 'b'])
+
+// A newly registered account must start from its own cloud snapshot, not
+// inherit the previous account's browser-local progress.
+const secondAccount = progress.mergeLearningProgress(
+  progress.emptyLearningProgress(today),
+  null,
+  today,
+)
+assert.deepEqual(secondAccount.knownWords, [])
+assert.deepEqual(secondAccount.favoriteWordIds, [])
+assert.deepEqual(secondAccount.completedLessonIds, [])
+assert.deepEqual(secondAccount.examHistory, [])
+assert.deepEqual(secondAccount.reviewSchedule, {})
+assert.deepEqual(merged.knownWords.sort(), ['a', 'b'])
 assert.deepEqual(merged.completedLessonIds.sort(), ['lesson-a', 'lesson-b'])
 assert.deepEqual(merged.dailyTasks.done, [true, true, false])
 assert.equal(merged.dailyReviewCount.count, 5)
