@@ -154,6 +154,50 @@ assert.deepEqual(Object.keys(hardenedMerge.reviewSchedule).sort(), ['keepLocal',
 assert.equal(hardenedMerge.reviewSchedule.keepLocal.updatedAt, validReview.updatedAt)
 assert.deepEqual(spaced.dueReviewIds(hardenedMerge.reviewSchedule, new Date('2026-11-20T10:00:00.000Z')), ['keepLocal', 'keepRemote'])
 
+
+// A successfully parsed localStorage/remote JSON value can still have the
+// wrong shape. The merge must recover safely and keep only valid progress.
+const malformedSnapshot = progress.mergeLearningProgress({
+  ...progress.emptyLearningProgress(today),
+  knownWords: ['local-word', 7, null],
+  dailyTasks: null,
+  dailyGoalWords: Number.NaN,
+  dailyReviewCount: { date: today, count: Number.POSITIVE_INFINITY },
+  examHistory: [
+    { system: '2.0', level: 1, score: 8, total: 10, date: today },
+    { system: 'unexpected', level: 1, score: 8, total: 10, date: today },
+    { system: '2.0', level: 1, score: 80, total: 10, date: today },
+    { system: '2.0', level: 1, score: 8, total: 10, date: 'bad-date' },
+  ],
+  reviewSchedule: [],
+}, {
+  knownWords: ['remote-word', {}, ''],
+  dailyTasks: { date: today, done: ['yes', true] },
+  dailyGoalWords: 1000,
+  dailyReviewCount: { date: today, count: -4 },
+  examHistory: [
+    { system: '3.0', level: 2, score: 15, total: 20, date: '2026-11-16T10:00:00.000Z' },
+    { system: '3.0', level: 2, score: 21, total: 20, date: today },
+  ],
+  reviewSchedule: 'not-an-object',
+}, today)
+assert.deepEqual(malformedSnapshot.knownWords.sort(), ['local-word', 'remote-word'])
+assert.deepEqual(malformedSnapshot.dailyTasks.done, [false, true, false])
+assert.equal(malformedSnapshot.dailyGoalWords, 100)
+assert.equal(malformedSnapshot.dailyReviewCount.count, 0)
+assert.equal(malformedSnapshot.examHistory.length, 2)
+assert.deepEqual(malformedSnapshot.examHistory.map(item => item.system), ['2.0', '3.0'])
+assert.deepEqual(malformedSnapshot.reviewSchedule, {})
+const malformedLocalOnly = progress.mergeLearningProgress({
+  ...progress.emptyLearningProgress(today),
+  dailyTasks: null,
+  examHistory: null,
+  knownWords: null,
+}, null, today)
+assert.deepEqual(malformedLocalOnly.dailyTasks.done, [false, false, false])
+assert.deepEqual(malformedLocalOnly.examHistory, [])
+assert.deepEqual(malformedLocalOnly.knownWords, [])
+
 const quality = await loadTypeScriptModule('../src/data/dictionaryQuality.ts')
 const dataset = JSON.parse(await readFile(new URL('../public/vocabulary-review.json', import.meta.url), 'utf8'))
 const entries = Array.isArray(dataset.entries) ? dataset.entries : []
