@@ -84,6 +84,11 @@ for entry in hsk30_entries:
 for entry in hsk20_entries:
     if entry.get("en"):
         assert entry.get("definitionAttribution"), f"HSK 2.0 gloss missing attribution: {entry['hanzi']}"
+        parts = entry["en"].split("; ")
+        half = len(parts) // 2
+        assert not (len(parts) % 2 == 0 and parts[:half] == parts[half:]), (
+            f"HSK 2.0 gloss is duplicated as a whole block: {entry['hanzi']}"
+        )
 
 hsk20_source_ids = [source_id for entry in hsk20_entries for source_id in entry.get("sourceIds", [])]
 assert all(hsk20_source_ids), "HSK 2.0 entry has an empty source ID"
