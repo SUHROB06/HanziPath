@@ -67,6 +67,23 @@ assert.equal(lessonCards.uniqueLessonCards([
   { hanzi: '西安', pinyin: 'xī' + String.fromCharCode(39) + 'ān' },
 ]).length, 2, 'syllable boundaries must not be collapsed')
 
+const lessonUnits = await loadTypeScriptModule('../src/data/lessonUnits.ts')
+for (const size of [15, 25, 26, 27, 28, 29, 30, 31, 40, 50, 51, 75, 76, 100, 101, 250, 251]) {
+  const words = Array.from({ length: size }, (_, index) => ({ id: index }))
+  const chunks = lessonUnits.splitLessonWords(words)
+  assert.deepEqual(chunks.flat().map(word => word.id), words.map(word => word.id), `all ${size} words must be preserved in order`)
+  assert.equal(new Set(chunks.flat().map(word => word.id)).size, size, `no word may be duplicated for pool size ${size}`)
+  assert.ok(chunks.every(chunk => chunk.length <= 30), `no lesson may exceed 30 words for pool size ${size}`)
+  if (size >= 31) {
+    assert.ok(chunks.every(chunk => chunk.length >= 15 && chunk.length <= 25), `lesson blocks should contain 15–25 words for pool size ${size}`)
+  }
+}
+assert.deepEqual(lessonUnits.splitLessonWords([]), [])
+assert.equal(lessonUnits.splitLessonWords(Array.from({ length: 14 }, (_, index) => index)).length, 1)
+assert.deepEqual(lessonUnits.splitLessonWords(Array.from({ length: 26 }, (_, index) => index)).map(chunk => chunk.length), [26])
+assert.deepEqual(lessonUnits.splitLessonWords(Array.from({ length: 30 }, (_, index) => index)).map(chunk => chunk.length), [30])
+assert.deepEqual(lessonUnits.splitLessonWords(Array.from({ length: 31 }, (_, index) => index)).map(chunk => chunk.length), [16, 15])
+
 const personalQueue = await loadTypeScriptModule('../src/data/personalFlashcardQueue.ts')
 const queueCards = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
 assert.deepEqual(personalQueue.buildPersonalFlashcardQueue(queueCards, [], []).map(card => card.id), ['a', 'b', 'c'])
