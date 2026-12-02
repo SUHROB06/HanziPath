@@ -26,7 +26,7 @@ import {
   getVocabularyCatalogStatus,
 } from './data/vocabularyRepository'
 import type { StandardLevel } from './types/vocabulary'
-import { mergeLearningProgress, type LearningProgressSnapshot } from './data/learningProgress'
+import { emptyLearningProgress, mergeLearningProgress, type LearningProgressSnapshot } from './data/learningProgress'
 import { adaptiveDifficulty, dueReviewIds, scheduleReview, type ReviewQuality, type ReviewState } from './data/spacedRepetition'
 import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictionaryQuality'
 import { uniqueLessonCards } from './data/lessonCards'
@@ -1426,22 +1426,14 @@ export default function App() {
         if (error) throw error
         if (cancelled) return
 
-        const localSnapshot: LearningProgressSnapshot = {
-          version: 1,
-          knownWords,
-          favoriteWordIds,
-          activityDays,
-          completedLessonIds,
-          examHistory,
-          reviewSchedule,
-          dailyTasks: { date: localDateKey(), done },
-          dailyGoalWords,
-          dailyReviewCount,
-        }
+        // Authenticated progress is account-scoped: never merge the shared
+        // guest/device cache into a signed-in account. Otherwise a second
+        // account on the same browser inherits the previous account's data.
+        const today = localDateKey()
         const merged = mergeLearningProgress(
-          localSnapshot,
+          emptyLearningProgress(today),
           (data?.progress ?? null) as Partial<LearningProgressSnapshot> | null,
-          localDateKey(),
+          today,
         )
 
         const migrateIds = (ids: string[]) => [...new Set(

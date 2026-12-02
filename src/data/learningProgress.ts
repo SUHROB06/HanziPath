@@ -37,29 +37,61 @@ export const emptyLearningProgress = (today: string): LearningProgressSnapshot =
   dailyReviewCount: { date: today, count: 0 },
 })
 
-function union<T>(...lists: T[][]): T[] {
-  return [...new Set(lists.flat())]
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+}
+
+function stringArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string' && item.length > 0)
+    : []
 }
 
 function validDate(value: unknown): value is string {
   return typeof value === 'string' && Number.isFinite(Date.parse(value))
 }
 
+function normalizeDailyTasks(value: unknown, today: string): { date: string; done: boolean[] } {
+  if (!isRecord(value) || value.date !== today || !Array.isArray(value.done)) {
+    return { date: today, done: [false, false, false] }
+  }
+  const done = value.done
+  return { date: today, done: [0, 1, 2].map(index => done[index] === true) }
+}
+
+function normalizeDailyReviewCount(value: unknown, today: string): number {
+  if (!isRecord(value) || value.date !== today) return 0
+  const count = value.count
+  return typeof count === 'number' && Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0
+}
+
+function normalizeGoal(value: unknown, fallback = 15): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(5, Math.min(100, Math.floor(value)))
+    : fallback
+}
+
 function isValidReviewState(value: unknown): value is ReviewState {
-  if (!value || typeof value !== 'object') return false
-  const state = value as Partial<ReviewState>
+  if (!isRecord(value)) return false
   const finite = (item: unknown) => typeof item === 'number' && Number.isFinite(item)
-  return finite(state.repetitions)
-    && finite(state.intervalDays)
-    && finite(state.easeFactor)
-    && finite(state.lapses)
-    && finite(state.correctStreak)
-    && finite(state.lastQuality)
-    && validDate(state.dueAt)
-    && validDate(state.lastReviewedAt)
-    && validDate(state.updatedAt)
-    && Array.isArray(state.recentQualities)
-    && state.recentQualities.every(finite)
+  return finite(value.repetitions)
+    && finite(value.intervalDays)
+    && finite(value.easeFactor)
+    && finite(value.lapses)
+    && finite(value.correctStreak)
+    && finite(value.lastQuality)
+    && validDate(value.dueAt)
+    && validDate(value.lastReviewedAt)
+    && validDate(value.updatedAt)
+    && Array.isArray(value.recentQualities)
+    && value.recentQualities.every(finite)
+}
+
+function normalizeReviewSchedule(value: unknown): Record<string, ReviewState> {
+  if (!isRecord(value)) return {}
+  return Object.fromEntries(
+    Object.entries(value).filter((entry): entry is [string, ReviewState] => isValidReviewState(entry[1])),
+  )
 }
 
 function mergeReviewSchedule(
@@ -68,10 +100,9 @@ function mergeReviewSchedule(
 ): Record<string, ReviewState> {
   const result: Record<string, ReviewState> = {}
   for (const id of new Set([...Object.keys(local), ...Object.keys(remote)])) {
-    const localState = isValidReviewState(local[id]) ? local[id] : undefined
-    const remoteState = isValidReviewState(remote[id]) ? remote[id] : undefined
-    if (!localState && !remoteState) continue
-    if (!localState) result[id] = remoteState!
+    const localState = local[id]
+    const remoteState = remote[id]
+    if (!localState) result[id] = remoteState
     else if (!remoteState) result[id] = localState
     else result[id] = Date.parse(remoteState.updatedAt) > Date.parse(localState.updatedAt)
       ? remoteState
@@ -80,34 +111,36 @@ function mergeReviewSchedule(
   return result
 }
 
+function validExamAttempt(value: unknown): value is ExamAttemptSummary {
+  if (!isRecord(value)) return false
+  return (value.system === '2.0' || value.system === '3.0')
+    && typeof value.level === 'number' && Number.isFinite(value.level) && value.level >= 1 && value.level <= 9
+    && typeof value.score === 'number' && Number.isFinite(value.score) && value.score >= 0
+    && typeof value.total === 'number' && Number.isFinite(value.total) && value.total > 0
+    && value.score <= value.total
+    && validDate(value.date)
+}
+
+function normalizeExamHistory(value: unknown): ExamAttemptSummary[] {
+  return Array.isArray(value) ? value.filter(validExamAttempt) : []
+}
+
 export function mergeLearningProgress(
   local: LearningProgressSnapshot,
   remote: Partial<LearningProgressSnapshot> | null | undefined,
   today: string,
 ): LearningProgressSnapshot {
-  if (!remote) return {
-    ...local,
-    dailyTasks: local.dailyTasks.date === today
-      ? local.dailyTasks
-      : { date: today, done: [false, false, false] },
+  const localTasks = normalizeDailyTasks(local?.dailyTasks, today)
+  const remoteTasks = normalizeDailyTasks(remote?.dailyTasks, today)
+  const dailyTasks = {
+    date: today,
+    done: [0, 1, 2].map(index => localTasks.done[index] || remoteTasks.done[index]),
   }
 
-  const remoteTasks = remote.dailyTasks && typeof remote.dailyTasks === 'object'
-    ? remote.dailyTasks
-    : null
-  const localTasks = local.dailyTasks
-  const dailyTasks = remoteTasks?.date === today && localTasks.date === today
-    ? { date: today, done: [0, 1, 2].map(index => Boolean(remoteTasks.done?.[index] || localTasks.done[index])) }
-    : remoteTasks?.date === today
-      ? { date: today, done: [0, 1, 2].map(index => Boolean(remoteTasks.done?.[index])) }
-      : localTasks.date === today
-        ? localTasks
-        : { date: today, done: [false, false, false] }
-
-  const remoteAttempts = Array.isArray(remote.examHistory) ? remote.examHistory : []
-  const localAttempts = Array.isArray(local.examHistory) ? local.examHistory : []
-  const attempts = [...localAttempts, ...remoteAttempts]
-    .filter(item => item && validDate(item.date))
+  const attempts = [
+    ...normalizeExamHistory(local?.examHistory),
+    ...normalizeExamHistory(remote?.examHistory),
+  ]
   const uniqueAttempts = [...new Map(attempts.map(item => [
     [item.system, item.level, item.score, item.total, item.date].join('|'),
     item,
@@ -115,38 +148,27 @@ export function mergeLearningProgress(
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
     .slice(0, 50)
 
+  const localGoal = normalizeGoal(local?.dailyGoalWords)
+  const remoteGoal = normalizeGoal(remote?.dailyGoalWords, localGoal)
+
   return {
     version: 1,
-    knownWords: union(
-      Array.isArray(local.knownWords) ? local.knownWords : [],
-      Array.isArray(remote.knownWords) ? remote.knownWords : [],
-    ),
-    favoriteWordIds: union(
-      Array.isArray(local.favoriteWordIds) ? local.favoriteWordIds : [],
-      Array.isArray(remote.favoriteWordIds) ? remote.favoriteWordIds : [],
-    ),
-    activityDays: union(
-      Array.isArray(local.activityDays) ? local.activityDays : [],
-      Array.isArray(remote.activityDays) ? remote.activityDays : [],
-    ).sort().slice(-730),
-    completedLessonIds: union(
-      Array.isArray(local.completedLessonIds) ? local.completedLessonIds : [],
-      Array.isArray(remote.completedLessonIds) ? remote.completedLessonIds : [],
-    ),
+    knownWords: [...new Set([...stringArray(local?.knownWords), ...stringArray(remote?.knownWords)])],
+    favoriteWordIds: [...new Set([...stringArray(local?.favoriteWordIds), ...stringArray(remote?.favoriteWordIds)])],
+    activityDays: [...new Set([...stringArray(local?.activityDays), ...stringArray(remote?.activityDays)])].sort().slice(-730),
+    completedLessonIds: [...new Set([...stringArray(local?.completedLessonIds), ...stringArray(remote?.completedLessonIds)])],
     examHistory: uniqueAttempts,
     reviewSchedule: mergeReviewSchedule(
-      local.reviewSchedule && typeof local.reviewSchedule === 'object' ? local.reviewSchedule : {},
-      remote.reviewSchedule && typeof remote.reviewSchedule === 'object' ? remote.reviewSchedule : {},
+      normalizeReviewSchedule(local?.reviewSchedule),
+      normalizeReviewSchedule(remote?.reviewSchedule),
     ),
     dailyTasks,
-    dailyGoalWords: Number.isFinite(remote.dailyGoalWords)
-      ? Math.max(5, Math.min(100, Number(remote.dailyGoalWords)))
-      : local.dailyGoalWords,
+    dailyGoalWords: remoteGoal,
     dailyReviewCount: {
       date: today,
       count: Math.max(
-        remote.dailyReviewCount?.date === today ? Math.max(0, Number(remote.dailyReviewCount.count) || 0) : 0,
-        local.dailyReviewCount?.date === today ? Math.max(0, Number(local.dailyReviewCount.count) || 0) : 0,
+        normalizeDailyReviewCount(local?.dailyReviewCount, today),
+        normalizeDailyReviewCount(remote?.dailyReviewCount, today),
       ),
     },
   }
