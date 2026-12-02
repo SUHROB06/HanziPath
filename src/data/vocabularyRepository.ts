@@ -65,13 +65,6 @@ function unique<T extends { id: string }>(rows: T[]): T[] {
   return [...new Map(rows.map(row => [row.id, row])).values()]
 }
 
-/**
- * Fetches every page using keyset pagination.
- * PostgREST exact count is the total count on every page,
- * not the number of rows remaining.
- */
-async
-
 function keysetPage(
   query: any,
   cursor: string | null,
