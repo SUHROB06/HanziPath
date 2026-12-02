@@ -115,3 +115,19 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 - Review findings recorded in documentation commit: `a7f91a034a994763659c4fde3cc93f01eacefb82`.
 - Pre-change backup reference: `backup/pre-context-sync-2026-12-02`.
 - PR #19 code was not changed during this review. Documentation branch has not been merged into `main`.
+
+
+## HSK 2.0 source audit and gloss correction (2026-12-02)
+
+- A separate branch was created: `fix/hsk20-gloss-dedup-audit`; draft PR #21: https://github.com/SUHROB06/HanziPath/pull/21. It is based on `main` and does not change PR #19 or PR #20.
+- Root cause in `scripts/build-vocabulary-catalog.py`: the HSK 2.0 merge logic split already-rendered gloss text on `; `. Some official gloss entries themselves contain semicolons, so a repeated complete gloss could be split into fragments and appended again. The builder now retains the original meaning strings as a temporary list, deduplicates whole strings, and serializes only after all definitions are merged.
+- Corrected 103 exact repeated-whole-gloss blocks in `public/vocabulary-catalog-hsk20.json`; source audit after correction reports 0 gloss mismatches.
+- Pinned Marpalo source audit: 5,000 source rows; 4,855 unique source IDs; 4,850 unique word-reading catalog entries; all 4,855 source IDs match exactly; 0 missing IDs; 0 extra IDs; 0 level mismatches; 0 pinyin mismatches; 0 gloss mismatches after correction. The 153 repeated appearances of source IDs in definition rows are expected multiple definitions for the same source item; catalog source IDs remain unique.
+- HSK 2.0 examples: 4,305 / 4,850 (88.8%); 545 entries have no example in the separate example asset. This is coverage, not a claim that the remaining entries are incorrect.
+- RU/UZ translation assets cover all 4,850 HSK 2.0 entries, but the existing statuses remain unverified/AI-assisted; no automatic verification-status promotion was performed.
+- Added `scripts/audit-hsk20-source.py` for repeatable comparison against a local Marpalo checkout. Local command `python scripts/audit-hsk20-source.py /path/to/marpalo-hsk20` passed after the correction.
+- PR #21 CI run #116: https://github.com/SUHROB06/HanziPath/actions/runs/46862515151 — SUCCESS. Learning/dictionary tests, TypeScript, and Vite build passed. Vite retains its existing advisory large-chunk warning; no application TypeScript or UI changes were made.
+- Vercel reported a successful Preview status for PR #21 commit `bdfbfffe7454a2171271bbdc04521a9425a09377`; no Production deployment was made.
+- Live Supabase HSK 2.0 membership audit on the PR #20 Preview: 5,000 membership rows, all 5,000 `source_entry_key` values use legacy `review-row-*` identifiers (0 canonical catalog keys), all 5,000 have `verification_status = unverified`. Level counts: 150 / 150 / 300 / 600 / 1,300 / 2,500. This is a separate data-reconciliation issue; no Supabase data or schema was changed. Do not equate complete pagination with verified catalog membership.
+- A preliminary pair-normalization comparison produced inconsistent 12-missing / 157-extra counts because the legacy key mapping and pinyin normalization need a stronger canonical crosswalk. Do not repeat those counts as definitive until an ID/word/reading reconciliation is completed.
+- PR #21 remains draft/open and unmerged. PR #19 and PR #20 remain open/unmerged. No Production deployment or Supabase write occurred.
