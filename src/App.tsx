@@ -1032,9 +1032,19 @@ export default function App() {
       window.localStorage.setItem('hanzipath.listening.level', JSON.stringify(listeningLevel))
       window.localStorage.setItem('hanzipath.listening.lesson', JSON.stringify(listeningLessonId))
       window.localStorage.setItem('hanzipath.listening.index', JSON.stringify(listeningIndex))
-      window.localStorage.setItem('hanzipath.listening.completed', JSON.stringify(listeningCompletedIds))
     } catch { /* Listening progress remains available for this session. */ }
   }, [listeningSystem, listeningLevel, listeningLessonId, listeningIndex, listeningCompletedIds, guestProgressReady, authUser?.id])
+
+  useEffect(() => {
+    try {
+      const key = authUser
+        ? `hanzipath.account.${authUser.id}.listening.completed`
+        : 'hanzipath.listening.completed'
+      window.localStorage.setItem(key, JSON.stringify(listeningCompletedIds))
+    } catch {
+      // Listening completion remains available for this session.
+    }
+  }, [listeningCompletedIds, authUser?.id])
 
   useEffect(() => {
     if (!guestProgressReady || authUser) return
@@ -1417,6 +1427,9 @@ export default function App() {
   useEffect(() => {
     if (authUser) {
       setGuestProgressReady(false)
+      const accountListeningKey = `hanzipath.account.${authUser.id}.listening.completed`
+      const savedListening = readStored<unknown>(accountListeningKey, [])
+      setListeningCompletedIds(Array.isArray(savedListening) ? savedListening as string[] : [])
       return
     }
 
