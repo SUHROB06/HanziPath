@@ -296,7 +296,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                         "sourceEntryKey":f"hsk20:{word}:{norm_pinyin_num(pinyin_num)}",
                         "wordKey":f"{word}|{norm_pinyin_num(pinyin_num)}",
                         "hanzi":word,"traditional":word,"pinyin":pinyin,"pinyinNum":pinyin_num,
-                        "en":"; ".join(meanings),"enStatus":"source_verified" if meanings else "missing_translation",
+                        "en":"; ".join(meanings),"_meanings":meanings,"enStatus":"source_verified" if meanings else "missing_translation",
                         "membershipStatus":"source_verified","level20":level,"level30":None,
                         "level20Memberships":[level] if level is not None else [],"level30Memberships":[],
                         "partOfSpeech":pos,"example":"","examplePinyin":"","exampleRu":"",
@@ -309,7 +309,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                     }
                 else:
                     current=hsk20[key]
-                    current["en"]="; ".join(unique_text(current["en"].split("; ")+meanings))
+                    current["_meanings"]=merge_meanings(current.get("_meanings", []),meanings)
                     current["partOfSpeech"]=sorted(set(current["partOfSpeech"])|set(pos))
                     current["sourceIds"]=unique_text(current["sourceIds"]+[str(item.get("id",""))])
                     current["definitionAttribution"]=merge_attribution(current["definitionAttribution"],attribution)
