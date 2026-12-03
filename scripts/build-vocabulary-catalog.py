@@ -12,6 +12,18 @@ ZHONGDEX_SHA = "8ee771fd915b2821a1302ff50c79d8932f80b0a8"
 ZITOU_REPO = "Maqsudjonpolatov/hsk-chinese-uzbek-russian"
 ZITOU_SHA = "759f6b2735774ace66ca277be65a20370b8a8b56"
 
+HSK20_CEDICT_PINYIN_CORRECTIONS = {
+    "越": ("è", "yuè"),
+    "忽略": ("hūluè", "hūlüè"),
+    "乐器": ("èqì", "yuèqì"),
+    "拨": ("bá", "bō"),
+    "巢穴": ("cháoé", "cháoxué"),
+    "倔强": ("éjiàng", "juéjiàng"),
+    "掠夺": ("luèduó", "lüèduó"),
+    "岳母": ("èmǔ", "yuèmǔ"),
+    "战略": ("zhànluè", "zhànlüè"),
+}
+
 POS_MAP = {
     "n":"noun","N":"noun","noun":"noun","v":"verb","V":"verb","verb":"verb",
     "adj":"adjective","Adj":"adjective","adjective":"adjective","adv":"adverb","Adv":"adverb","adverb":"adverb",
@@ -313,7 +325,191 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                         current["level20Memberships"]=sorted(set(current["level20Memberships"]+[level]))
                         current["level20"]=min(current["level20Memberships"])
 
-    # HSK 2.0 examples are a separate CC BY-SA overlay. Keeping them separate
+    
+    # HSK 2.0 CC-CEDICT definitions and source-backed reading corrections are
+    # kept in a separate CC BY-SA 4.0 asset; the official-gloss asset stays CC BY 4.0.
+    def matching_catalog_reading(word, pinyin):
+        wanted = base_pinyin(pinyin)
+        for catalog in (hsk30, hsk20):
+            for candidate in catalog.values():
+                if candidate["hanzi"] == word and base_pinyin(candidate.get("pinyin", "")) == wanted:
+                    return candidate
+        return None
+
+    hsk20_source_items = []
+    for file in hsk20_files:
+        hsk20_source_items.extend(json.loads(file.read_text(encoding="utf-8")).get("items", []))
+
+    hsk20_cedict_entries = {}
+    hsk20_cedict_overrides = []
+    hsk20_cedict_pinyin_corrections = []
+    hsk20_missing_official_rows = 0
+    hsk20_missing_with_cedict_rows = 0
+    hsk20_missing_without_definitions = []
+
+    for item in hsk20_source_items:
+        if item.get("official_definitions", []):
+            continue
+        hsk20_missing_official_rows += 1
+        full_definitions = item.get("full_definitions", [])
+        if full_definitions:
+            hsk20_missing_with_cedict_rows += 1
+        else:
+            hsk20_missing_without_definitions.append({
+                "sourceId": str(item.get("id", "")),
+                "hanzi": item.get("word", ""),
+                "level20": (item.get("hsk20") or {}).get("level"),
+                "reason": "No official_definitions and no CC-CEDICT full_definitions in the pinned source snapshot.",
+            })
+        word = clean_word(item.get("word", ""))
+        level = (item.get("hsk20") or {}).get("level")
+        for definition in full_definitions:
+            pinyin = definition.get("pinyin", "")
+            source_num = definition.get("pinyin_num", "")
+            meanings = unique_text(definition.get("meanings", []))
+            if not word or not pinyin or not source_num or not meanings:
+                continue
+            matching = matching_catalog_reading(word, pinyin)
+            canonical_num = matching.get("pinyinNum") if matching else source_num
+            word_key = matching.get("wordKey") if matching else f"{word}|{norm_pinyin_num(canonical_num)}"
+            source_key = f"hsk20-cedict:{item.get('id', '')}:{norm_pinyin_num(source_num)}"
+            entry = {
+                "sourceEntryKey": source_key,
+                "wordKey": word_key,
+                "hanzi": word,
+                "traditional": item.get("traditional", word),
+                "pinyin": pinyin,
+                "pinyinNum": canonical_num,
+                "en": "; ".join(meanings),
+                "enStatus": "source_verified",
+                "membershipStatus": "source_verified",
+                "level20": level,
+                "level30": None,
+                "level20Memberships": [level] if level is not None else [],
+                "level30Memberships": [],
+                "partOfSpeech": normalize_pos([definition.get("pos", "")]),
+                "ru": "",
+                "uz": None,
+                "ruStatus": "missing_translation",
+                "uzStatus": "missing_translation",
+                "translationSource": "",
+                "translationLicense": "",
+                "frequencyRank": None,
+                "legacyIds": [],
+                "sourceIds": [str(item.get("id", ""))] if item.get("id") else [],
+                "definitionAttribution": [{
+                    "source": "CC-CEDICT",
+                    "sourceKey": f"{word}|{norm_pinyin_num(source_num)}",
+                    "license": "CC BY-SA 4.0",
+                }],
+                "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+                "definitionSource": "CC-CEDICT",
+                "dataLicense": "CC BY-SA 4.0",
+            }
+            if word_key in hsk20_cedict_entries:
+                raise ValueError(f"Duplicate HSK 2.0 CC-CEDICT overlay wordKey: {word_key}")
+            hsk20_cedict_entries[word_key] = entry
+
+    for word, (old_pinyin, corrected_pinyin) in HSK20_CEDICT_PINYIN_CORRECTIONS.items():
+        base_entry = next((entry for entry in hsk20.values()
+                           if entry["hanzi"] == word and entry["pinyin"] == old_pinyin), None)
+        source_item = next((item for item in hsk20_source_items
+                            if clean_word(item.get("word", "")) == word), None)
+        if not base_entry or not source_item:
+            raise ValueError(f"Missing HSK 2.0 source row for pinyin correction: {word}")
+        definition = next((d for d in source_item.get("full_definitions", [])
+                           if norm_pinyin(d.get("pinyin", "")) == norm_pinyin(corrected_pinyin)), None)
+        if not definition:
+            raise ValueError(f"Missing CC-CEDICT confirmation for pinyin correction: {word}")
+        matching = matching_catalog_reading(word, definition["pinyin"])
+        canonical_num = matching.get("pinyinNum") if matching else definition.get("pinyin_num", "")
+        source_num = definition.get("pinyin_num", "")
+        entry = {
+            "sourceEntryKey": base_entry["sourceEntryKey"],
+            "wordKey": base_entry["wordKey"],
+            "hanzi": word,
+            "traditional": base_entry.get("traditional", word),
+            "pinyin": definition["pinyin"],
+            "pinyinNum": canonical_num,
+            "en": "; ".join(unique_text(definition.get("meanings", []))),
+            "enStatus": "source_verified",
+            "membershipStatus": base_entry.get("membershipStatus", "source_verified"),
+            "level20": base_entry.get("level20"),
+            "level30": None,
+            "level20Memberships": base_entry.get("level20Memberships", []),
+            "level30Memberships": [],
+            "partOfSpeech": normalize_pos([definition.get("pos", "")]),
+            "ru": "",
+            "uz": None,
+            "ruStatus": "missing_translation",
+            "uzStatus": "missing_translation",
+            "translationSource": "",
+            "translationLicense": "",
+            "frequencyRank": None,
+            "legacyIds": unique_text(list(base_entry.get("legacyIds", [])) + [
+                f"dictionary:{word}|{norm_pinyin(old_pinyin)}"
+            ]),
+            "sourceIds": list(base_entry.get("sourceIds", [])),
+            "definitionAttribution": [{
+                "source": "CC-CEDICT",
+                "sourceKey": f"{word}|{norm_pinyin_num(source_num)}",
+                "license": "CC BY-SA 4.0",
+            }],
+            "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+            "definitionSource": "CC-CEDICT",
+            "dataLicense": "CC BY-SA 4.0",
+        }
+        if base_entry["wordKey"] in hsk20_cedict_entries:
+            raise ValueError(f"Pinyin override collides with HSK 2.0 CC-CEDICT entry: {base_entry['wordKey']}")
+        hsk20_cedict_entries[base_entry["wordKey"]] = entry
+        hsk20_cedict_overrides.append(base_entry["wordKey"])
+        hsk20_cedict_pinyin_corrections.append({
+            "hanzi": word,
+            "from": old_pinyin,
+            "to": definition["pinyin"],
+            "sourceId": str(source_item.get("id", "")),
+            "sourcePinyinNum": source_num,
+            "preservedWordKey": base_entry["wordKey"],
+        })
+
+    hsk20_cedict_entries_list = sorted(
+        hsk20_cedict_entries.values(), key=lambda entry: (entry["hanzi"], norm_pinyin(entry["pinyin"]))
+    )
+    hsk20_cedict_document = {
+        "schema": "hanzipath/hsk20-cedict-overlay/v1",
+        "license": "CC BY-SA 4.0",
+        "sources": {
+            "membership": {
+                "repository": MARPALO_REPO,
+                "commit": MARPALO_SHA,
+                "description": "HSK 2.0 (2009) word-list membership and levels",
+                "license": "CC BY 4.0",
+            },
+            "definitions": {
+                "source": "CC-CEDICT",
+                "home": "https://cc-cedict.org",
+                "license": "CC BY-SA 4.0",
+                "attribution": "This overlay uses the CC-CEDICT full_definitions field distributed by Marpalo. Credit CC-CEDICT and retain CC BY-SA 4.0. The data is re-keyed to HanziPath word-reading IDs and reformatted.",
+            },
+        },
+        "stats": {
+            "sourceRowsWithoutOfficialDefinitions": hsk20_missing_official_rows,
+            "sourceRowsWithCcedictDefinitions": hsk20_missing_with_cedict_rows,
+            "sourceRowsWithoutDefinitions": len(hsk20_missing_without_definitions),
+            "uniqueCcedictWordReadings": sum(
+                1 for entry in hsk20_cedict_entries_list
+                if entry["sourceEntryKey"].startswith("hsk20-cedict:")
+            ),
+            "pinyinCorrectionCount": len(hsk20_cedict_pinyin_corrections),
+            "totalOverlayEntries": len(hsk20_cedict_entries_list),
+        },
+        "overrides": sorted(set(hsk20_cedict_overrides)),
+        "pinyinCorrections": hsk20_cedict_pinyin_corrections,
+        "unresolved": hsk20_missing_without_definitions,
+        "entries": hsk20_cedict_entries_list,
+    }
+
+# HSK 2.0 examples are a separate CC BY-SA overlay. Keeping them separate
     # prevents the HSK 2.0 CC BY 4.0 word-list asset from inheriting CC BY-SA.
     hsk20_examples=[]
     for entry in hsk20.values():
@@ -470,6 +666,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
 
     write_json(hsk30_output,hsk30_document)
     write_json(hsk20_output,hsk20_document)
+    write_json(hsk20_output.parent/"vocabulary-catalog-hsk20-cedict-overlay.json",hsk20_cedict_document)
     write_json(translations_output,translations_document)
     write_json(hsk20_output.parent/"vocabulary-examples-hsk20.json",hsk20_examples_document)
     copy_source_licenses(marpalo_root,zhongdex_root,hsk30_output.parent/"data-licenses")

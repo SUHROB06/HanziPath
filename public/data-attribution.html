@@ -51,6 +51,13 @@
   </section>
 
   <section class="source">
+    <span class="tag">CC BY-SA 4.0</span>
+    <h2>HSK 2.0 CC-CEDICT definitions and pinyin corrections</h2>
+    <p>The separate <code>full_definitions</code> field from the pinned Marpalo source supplies definitions for 140 HSK 2.0 source rows that have no official glosses, yielding 141 unique word/readings (俩 has two readings). Nine pinyin readings that conflict with the CC-CEDICT reading evidence are corrected through this overlay; the original CC BY 4.0 HSK 2.0 asset remains unchanged. Five source rows have neither official nor CC-CEDICT definitions and remain unresolved: 打篮球、踢足球、弹钢琴、系领带、纽扣儿.</p>
+    <p>Asset: <code>/vocabulary-catalog-hsk20-cedict-overlay.json</code>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The overlay adds no RU/UZ translations; the existing translation asset and its unverified quality statuses are unchanged.</p>
+  </section>
+
+  <section class="source">
     <span class="tag">CC BY 4.0</span>
     <h2>Russian and Uzbek translations</h2>
     <p><strong>Maqsudjonpolatov — HSK Chinese–Uzbek–Russian vocabulary</strong> — <a href="https://huggingface.co/datasets/Maqsudjonpolatov/hsk-chinese-uzbek-russian">Hugging Face dataset</a>.</p>
@@ -62,7 +69,7 @@
   <h2>How the data is used</h2>
   <ul>
     <li>The HSK 3.0 corpus and its examples remain a separate CC BY-SA 4.0 asset. HSK 2.0 example sentences are also kept in a separate CC BY-SA 4.0 overlay.</li>
-    <li>The HSK 2.0 word list remains CC BY 4.0. RU/UZ translations and HSK 2.0 example sentences are separate CC BY-SA 4.0 overlays.</li>
+    <li>The HSK 2.0 word list remains CC BY 4.0. CC-CEDICT definitions and corrected readings are kept in a separate CC BY-SA 4.0 overlay; RU/UZ translations and HSK 2.0 example sentences are separate assets.</li>
     <li>The app combines matching word/readings at runtime; it does not publish a single merged downloadable vocabulary database.</li>
     <li>Membership, translation and example quality are tracked separately. RU/UZ glosses and source examples are not silently marked as human-verified.</li>
     <li>These licences apply to the referenced data assets, not to the HanziPath application code.</li>
