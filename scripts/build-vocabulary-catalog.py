@@ -12,6 +12,15 @@ ZHONGDEX_SHA = "8ee771fd915b2821a1302ff50c79d8932f80b0a8"
 ZITOU_REPO = "Maqsudjonpolatov/hsk-chinese-uzbek-russian"
 ZITOU_SHA = "759f6b2735774ace66ca277be65a20370b8a8b56"
 
+# Source-ID-scoped corrections for malformed pinyin in the pinned HSK 2.0 source.
+HSK20_PINYIN_OVERRIDES = {
+    "5682": ("越", "yuè", "yue4"),
+    "5743": ("乐器", "yuèqì", "yue4qi4"),
+    "5755": ("拨", "bō", "bo1"),
+    "5786": ("倔强", "juéjiàng", "jue2jiang4"),
+    "5859": ("岳母", "yuèmǔ", "yue4mu3"),
+}
+
 POS_MAP = {
     "n":"noun","N":"noun","noun":"noun","v":"verb","V":"verb","verb":"verb",
     "adj":"adjective","Adj":"adjective","adjective":"adjective","adv":"adverb","Adv":"adverb","adverb":"adverb",
@@ -281,12 +290,19 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
             for definition in item.get("official_definitions",[]):
                 pinyin=definition.get("pinyin","")
                 pinyin_num=definition.get("pinyin_num","")
+                source_id=str(item.get("id",""))
+                override=HSK20_PINYIN_OVERRIDES.get(source_id)
+                if override:
+                    expected_word, corrected_pinyin, corrected_pinyin_num = override
+                    if word != expected_word:
+                        raise ValueError(f"HSK 2.0 pinyin override source mismatch: {source_id} is {word!r}, expected {expected_word!r}")
+                    pinyin, pinyin_num = corrected_pinyin, corrected_pinyin_num
                 if not word or not pinyin:
                     continue
                 key=(word,norm_pinyin_num(pinyin_num) or norm_pinyin(pinyin))
                 meanings=unique_text(definition.get("meanings",[]))
                 pos=normalize_pos([definition.get("pos","")])
-                attribution=[{"source":"Marpalo HSK Vocabulary Dataset","sourceKey":str(item.get("id","")),"license":"CC BY 4.0"}]
+                attribution=[{"source":"Marpalo HSK Vocabulary Dataset","sourceKey":source_id,"license":"CC BY 4.0"}]
                 if key not in hsk20:
                     hsk20[key]={
                         "sourceEntryKey":f"hsk20:{word}:{norm_pinyin_num(pinyin_num)}",
@@ -298,7 +314,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                         "partOfSpeech":pos,"example":"","examplePinyin":"","exampleRu":"",
                         "exampleEn":"","exampleUz":"","exampleSource":"","exampleSourceId":"",
                         "exampleLicense":"","exampleStatus":"missing","legacyIds":[],
-                        "sourceIds":[str(item.get("id",""))] if item.get("id") else [],
+                        "sourceIds":[source_id] if source_id else [],
                         "definitionAttribution":merge_attribution([],attribution),
                         "membershipSource":"HSK 2.0 (2009) word list, Marpalo",
                         "definitionSource":"Official HSK 2.0 gloss","dataLicense":"CC BY 4.0",
@@ -307,7 +323,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
                     current=hsk20[key]
                     current["en"]="; ".join(unique_text(current["en"].split("; ")+meanings))
                     current["partOfSpeech"]=sorted(set(current["partOfSpeech"])|set(pos))
-                    current["sourceIds"]=unique_text(current["sourceIds"]+[str(item.get("id",""))])
+                    current["sourceIds"]=unique_text(current["sourceIds"]+[source_id])
                     current["definitionAttribution"]=merge_attribution(current["definitionAttribution"],attribution)
                     if level is not None:
                         current["level20Memberships"]=sorted(set(current["level20Memberships"]+[level]))
