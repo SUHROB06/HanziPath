@@ -1058,16 +1058,17 @@ export default function App() {
 
     const loadReviewDataset = async () => {
       try {
-        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse] = await Promise.all([
+        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse, hsk20CedictResponse] = await Promise.all([
           fetch('/vocabulary-catalog-hsk30.json'),
           fetch('/vocabulary-catalog-hsk20.json'),
           fetch('/vocabulary-translations-ru-uz.json'),
           fetch('/vocabulary-examples-hsk20.json'),
+          fetch('/vocabulary-catalog-hsk20-cedict-overlay.json'),
         ])
 
         let entries: unknown[] = []
         if (hsk30Response.ok && hsk20Response.ok) {
-          const [hsk30Payload, hsk20Payload, translationsPayload, hsk20ExamplesPayload] = await Promise.all([
+          const [hsk30Payload, hsk20Payload, translationsPayload, hsk20ExamplesPayload, hsk20CedictPayload] = await Promise.all([
             hsk30Response.json() as Promise<{ entries?: unknown[] }>,
             hsk20Response.json() as Promise<{ entries?: unknown[] }>,
             translationsResponse.ok
@@ -1076,6 +1077,9 @@ export default function App() {
             hsk20ExamplesResponse.ok
               ? hsk20ExamplesResponse.json() as Promise<{ entries?: unknown[] }>
               : Promise.resolve({ entries: [] as unknown[] }),
+            hsk20CedictResponse.ok
+              ? hsk20CedictResponse.json() as Promise<{ entries?: unknown[]; overrides?: string[] }>
+              : Promise.resolve({ entries: [] as unknown[], overrides: [] as string[] }),
           ])
           const translationsByWordKey = new Map(
             (translationsPayload.entries ?? []).map((entry: any) => [entry.wordKey, entry]),
@@ -1083,7 +1087,15 @@ export default function App() {
           const hsk20ExamplesByWordKey = new Map(
             (hsk20ExamplesPayload.entries ?? []).map((entry: any) => [entry.wordKey, entry]),
           )
-          entries = [...(hsk30Payload.entries ?? []), ...(hsk20Payload.entries ?? [])].map((entry: any) => ({
+          const cedictOverrides = new Set(hsk20CedictPayload.overrides ?? [])
+          const hsk20BaseEntries = (hsk20Payload.entries ?? []).filter(
+            (entry: any) => !cedictOverrides.has(entry.wordKey),
+          )
+          entries = [
+            ...(hsk30Payload.entries ?? []),
+            ...hsk20BaseEntries,
+            ...(hsk20CedictPayload.entries ?? []),
+          ].map((entry: any) => ({
             ...(hsk20ExamplesByWordKey.get(entry.wordKey) ?? {}),
             ...entry,
             ...(translationsByWordKey.get(entry.wordKey) ?? {}),

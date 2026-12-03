@@ -15,11 +15,13 @@ hsk30 = load("vocabulary-catalog-hsk30.json")
 hsk20 = load("vocabulary-catalog-hsk20.json")
 translations = load("vocabulary-translations-ru-uz.json")
 hsk20_examples = load("vocabulary-examples-hsk20.json")
+hsk20_cedict = load("vocabulary-catalog-hsk20-cedict-overlay.json")
 
 assert hsk30["license"] == "CC BY-SA 4.0"
 assert hsk20["license"] == "CC BY 4.0"
 assert translations["license"] == "CC BY-SA 4.0"
 assert hsk20_examples["license"] == "CC BY-SA 4.0"
+assert hsk20_cedict["license"] == "CC BY-SA 4.0"
 assert "reviewFallback" in translations["sources"]
 
 def validate_entries(name, entries, required_level):
@@ -39,11 +41,13 @@ def validate_entries(name, entries, required_level):
 
 validate_entries("HSK 3.0", hsk30["entries"], "level30")
 validate_entries("HSK 2.0", hsk20["entries"], "level20")
+validate_entries("HSK 2.0 CC-CEDICT overlay", hsk20_cedict["entries"], "level20")
 
 hsk30_entries = hsk30["entries"]
 hsk20_entries = hsk20["entries"]
 translation_entries = translations["entries"]
 hsk20_example_entries = hsk20_examples["entries"]
+hsk20_cedict_entries = hsk20_cedict["entries"]
 
 assert len(hsk30_entries) == hsk30["stats"]["uniqueWordReadings"]
 assert len(hsk20_entries) == hsk20["stats"]["uniqueWordReadings"]
@@ -56,7 +60,7 @@ assert len({e["wordKey"] for e in hsk30_entries} | {e["wordKey"] for e in hsk20_
 translation_keys = [entry.get("wordKey") for entry in translation_entries]
 assert all(translation_keys), "Translation row is missing wordKey"
 assert len(translation_keys) == len(set(translation_keys)), "Duplicate translation wordKey"
-catalog_keys = {entry["wordKey"] for entry in hsk30_entries} | {entry["wordKey"] for entry in hsk20_entries}
+catalog_keys = {entry["wordKey"] for entry in hsk30_entries} | {entry["wordKey"] for entry in hsk20_entries} | {entry["wordKey"] for entry in hsk20_cedict_entries}
 assert set(translation_keys).issubset(catalog_keys), "Translation points to an unknown wordKey"
 for entry in translation_entries:
     assert entry.get("ru") or entry.get("uz"), "Empty translation row"
@@ -78,7 +82,7 @@ for entry in hsk20_entries:
     if entry.get("en"):
         assert entry.get("definitionAttribution"), f"HSK 2.0 gloss missing attribution: {entry['hanzi']}"
 
-hsk20_keys = {entry["wordKey"] for entry in hsk20_entries}
+hsk20_keys = {entry["wordKey"] for entry in hsk20_entries} | {entry["wordKey"] for entry in hsk20_cedict_entries}
 hsk30_keys = {entry["wordKey"] for entry in hsk30_entries}
 example_keys = [entry.get("wordKey") for entry in hsk20_example_entries]
 assert all(example_keys), "HSK 2.0 example row is missing wordKey"
@@ -87,6 +91,32 @@ assert set(example_keys).issubset(hsk20_keys), "HSK 2.0 example points to an unk
 for entry in hsk20_example_entries:
     assert entry.get("example") and entry.get("examplePinyin") and entry.get("exampleEn")
     assert entry.get("exampleSourceId") and entry.get("exampleLicense") == "CC BY-SA 4.0"
+
+
+assert hsk20_cedict["stats"]["sourceRowsWithoutOfficialDefinitions"] == 145
+assert hsk20_cedict["stats"]["sourceRowsWithCcedictDefinitions"] == 140
+assert hsk20_cedict["stats"]["sourceRowsWithoutDefinitions"] == 5
+assert hsk20_cedict["stats"]["uniqueCcedictWordReadings"] == 141
+assert hsk20_cedict["stats"]["pinyinCorrectionCount"] == 9
+assert len(hsk20_cedict_entries) == 150
+assert len(hsk20_cedict["overrides"]) == 9
+assert len(hsk20_cedict["overrides"]) == len(set(hsk20_cedict["overrides"]))
+assert set(hsk20_cedict["overrides"]).issubset({entry["wordKey"] for entry in hsk20_entries})
+assert len({entry["wordKey"] for entry in hsk20_cedict_entries}) == len(hsk20_cedict_entries)
+assert len({entry["sourceEntryKey"] for entry in hsk20_cedict_entries}) == len(hsk20_cedict_entries)
+expected_corrections = {
+    "越": "yuè", "忽略": "hūlüè", "乐器": "yuèqì", "拨": "bō",
+    "巢穴": "cháoxué", "倔强": "juéjiàng", "掠夺": "lüèduó",
+    "岳母": "yuèmǔ", "战略": "zhànlüè",
+}
+assert {item["hanzi"]: item["to"] for item in hsk20_cedict["pinyinCorrections"]} == expected_corrections
+for entry in hsk20_cedict_entries:
+    assert entry.get("dataLicense") == "CC BY-SA 4.0"
+    assert any(source.get("source") == "CC-CEDICT" and source.get("license") == "CC BY-SA 4.0"
+               for source in entry.get("definitionAttribution", [])), f"CC-CEDICT attribution missing: {entry['hanzi']}"
+assert {item["hanzi"] for item in hsk20_cedict["unresolved"]} == {
+    "打篮球", "踢足球", "弹钢琴", "系领带", "纽扣儿"
+}
 
 translation_key_set = set(translation_keys)
 hsk20_translation_coverage = len(hsk20_keys & translation_key_set) / len(hsk20_keys)
@@ -108,6 +138,7 @@ for relative in [
 
 print("Dictionary asset checks passed.")
 print(f"HSK 3.0: {len(hsk30_entries):,} unique readings; {hsk30['stats']['entriesWithExamples']:,} examples.")
-print(f"HSK 2.0: {len(hsk20_entries):,} unique readings; {len(hsk20_example_entries):,} examples ({len(hsk20_example_entries)/len(hsk20_entries)*100:.1f}%).")
+print(f"HSK 2.0: {len(hsk20_entries):,} official-gloss readings; {len(hsk20_example_entries):,} examples ({len(hsk20_example_entries)/len(hsk20_entries)*100:.1f}%).")
+print(f"HSK 2.0 CC-CEDICT overlay: {len(hsk20_cedict_entries):,} entries; {len(hsk20_cedict['overrides']):,} source-backed pinyin corrections; {len(hsk20_cedict['unresolved']):,} entries still lack definitions.")
 print(f"Combined: {len(catalog_keys):,} unique readings.")
 print(f"RU/UZ translations: {len(translation_entries):,} ({len(translation_entries)/len(catalog_keys)*100:.1f}% overall; {hsk20_translation_coverage*100:.1f}% HSK 2.0; {hsk30_translation_coverage*100:.1f}% HSK 3.0).")
