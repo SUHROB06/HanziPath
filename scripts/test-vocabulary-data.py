@@ -23,6 +23,7 @@ def load(name):
 
 hsk30 = load("vocabulary-catalog-hsk30.json")
 hsk30_gloss_corrections = load("vocabulary-gloss-corrections-hsk30.json")
+hsk30_example_completion = load("vocabulary-examples-hsk30-completion.json")
 hsk20 = load("vocabulary-catalog-hsk20.json")
 translations = load("vocabulary-translations-ru-uz.json")
 hsk20_examples = load("vocabulary-examples-hsk20.json")
@@ -31,9 +32,23 @@ assert hsk30["license"] == "CC BY-SA 4.0"
 correction_entries = hsk30_gloss_corrections["entries"]
 correction_keys = [entry["wordKey"] for entry in correction_entries]
 assert hsk30_gloss_corrections["stats"]["correctedEntries"] == 22
-assert len(correction_entries) == 22 and len(correction_keys) == len(set(correction_keys))
+assert hsk30_gloss_corrections["stats"]["recoveredMissingEntries"] == 5
+assert hsk30_gloss_corrections["stats"]["totalEntries"] == 27
+assert len(correction_entries) == 27 and len(correction_keys) == len(set(correction_keys))
 assert set(correction_keys).issubset({entry["wordKey"] for entry in hsk30["entries"]})
 assert all(entry.get("en") and entry.get("enStatus") == "source_verified" for entry in correction_entries)
+recovered_keys = {entry["wordKey"] for entry in correction_entries if entry.get("definitionSource") == "English Wiktionary contributors"}
+assert len(recovered_keys) == 5
+assert all(entry.get("dataLicense") == "CC BY-SA 4.0" and entry.get("sourceUrl", "").startswith("https://en.wiktionary.org/wiki/") for entry in correction_entries if entry["wordKey"] in recovered_keys)
+assert recovered_keys.issubset({entry["wordKey"] for entry in hsk30["entries"] if not entry.get("en")})
+assert hsk30_example_completion["stats"]["addedExamples"] == 12
+completed_example_rows = hsk30_example_completion["entries"]
+completed_example_keys = [entry["wordKey"] for entry in completed_example_rows]
+assert len(completed_example_keys) == len(set(completed_example_keys)) == 12
+assert set(completed_example_keys).issubset({entry["wordKey"] for entry in hsk30["entries"]})
+assert all(entry.get("example") and entry.get("examplePinyin") and entry.get("exampleEn") and entry.get("exampleSourceId", "").startswith("dex:s:") and entry.get("exampleLicense") == "CC BY-SA 4.0" for entry in completed_example_rows)
+assert len([entry for entry in hsk30["entries"] if not entry.get("example")]) == 20
+assert len([entry for entry in hsk30["entries"] if not entry.get("example")]) - len(completed_example_rows) == 8
 assert hsk20["license"] == "CC BY 4.0"
 assert translations["license"] == "CC BY-SA 4.0"
 assert hsk20_examples["license"] == "CC BY-SA 4.0"
