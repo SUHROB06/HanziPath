@@ -29,12 +29,12 @@ Working branch: `fix/hsk30-content-completion-2026-12-03`
 - `里|li3` — `dex:s:0d885021034c`
 - `飞往|fei1wang3` — `dex:s:64e977f4eb39`
 
-## Validation changes
+## Validation results
 
-- Tests assert five Wiktionary-sourced glosses, source URLs, attribution and licence.
-- Tests assert twelve unique example records, valid target word keys, source sentence IDs, pinyin, English translation and licence.
-- Tests assert 20 missing examples in the base catalog minus 12 overlay additions = 8 remaining.
-- Existing full-catalog uniqueness, level membership, translation schema, source attribution, pinyin presence, HSK 7–9 distribution and learning regression checks remain in the CI suite.
+- **TypeScript + Vite Build: PASS.** The Vercel preview build ran `npm run build` (`tsc -b && vite build`), transformed 1,636 modules and completed successfully. Preview deployment is READY.
+- **GitHub-backed data integrity assertions: PASS.** Checked HSK 3.0/2.0 catalog counts and unique keys, required fields, translation-key integrity, 671 missing RU/UZ records, 27 unique gloss overlay entries (5 recovered), 12 unique example overlay entries, exact sentence IDs/content against the pinned upstream corpus, and the resulting 8 missing examples.
+- **GitHub Actions test scripts: NOT RUN for PR #25.** The existing `.github/workflows/quality-checks.yml` only triggers pull requests whose base branch is `main`; this stacked PR targets PR #24's branch to avoid duplicating or modifying PR #24. Therefore `npm run test:learning` and `npm run test:vocabulary` did not execute on this head. PR #24's earlier run #122 passed, but it is not a test run for this commit.
+- The Vercel build emitted the existing bundle-size warning (main JS chunk about 750 kB after minification); the build itself succeeded.
 
 ## Safety
 
