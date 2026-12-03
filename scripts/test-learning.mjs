@@ -1,11 +1,25 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { transform } from 'esbuild'
+import { build, transform } from 'esbuild'
+import { fileURLToPath } from 'node:url'
 
 async function loadTypeScriptModule(relativePath) {
   const source = await readFile(new URL(relativePath, import.meta.url), 'utf8')
   const { code } = await transform(source, { loader: 'ts', format: 'esm', target: 'node18' })
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
+}
+
+async function loadBundledTypeScriptModule(relativePath) {
+  const entryPoint = fileURLToPath(new URL(relativePath, import.meta.url))
+  const { outputFiles } = await build({
+    entryPoints: [entryPoint],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+    target: 'node18',
+  })
+  return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`)
 }
 
 const spaced = await loadTypeScriptModule('../src/data/spacedRepetition.ts')
@@ -85,6 +99,43 @@ assert.equal(lessonCards.uniqueLessonCards([
   { hanzi: '行', pinyin: 'háng' },
 ]).length, 2, 'different pronunciations must remain distinct')
 assert.equal(lessonCards.uniqueLessonCards(lessonWords).length, 24)
+
+const curriculum = await loadTypeScriptModule('../src/data/curriculum.ts')
+const hsk30Curriculum = await loadBundledTypeScriptModule('../src/data/hsk30Curriculum.ts')
+const hsk30Lessons = hsk30Curriculum.hsk30LessonTemplates
+const allLessonIds = new Set([
+  ...curriculum.lessonTemplates.map(lesson => lesson.id),
+  ...hsk30Lessons.map(lesson => lesson.id),
+])
+assert.equal(hsk30Lessons.length, 270, 'HSK 3.0 must contain 30 lessons for each of nine course stages')
+assert.equal(new Set(hsk30Lessons.map(lesson => lesson.id)).size, 270, 'HSK 3.0 lesson IDs must be unique')
+for (let level = 1; level <= 9; level += 1) {
+  const levelLessons = hsk30Lessons.filter(lesson => lesson.level === level)
+  assert.equal(levelLessons.length, 30, `HSK 3.0 level ${level} must contain 30 lessons`)
+  assert.equal(new Set(levelLessons.map(lesson => lesson.chapter)).size, 10)
+  for (let index = 0; index < levelLessons.length; index += 1) {
+    const lesson = levelLessons[index]
+    const chapter = Math.floor(index / 3) + 1
+    const part = (index % 3) + 1
+    assert.equal(lesson.chapter, chapter, `HSK 3.0 level ${level} chapter sequence must be contiguous`)
+    assert.equal(lesson.part, part, `HSK 3.0 level ${level} parts must follow 1–3 in each chapter`)
+    assert.equal(lesson.id, `hsk30-${level}-${chapter}-${part}`)
+    assert.equal(lesson.officialLevelCategory, level <= 6 ? String(level) : '7-9')
+    assert.ok(lesson.title && lesson.keywords.length > 0 && lesson.grammar?.pattern)
+  }
+}
+const lessonVocabularyModule = await loadTypeScriptModule('../src/data/lessonVocabulary.ts')
+const lessonVocabularyRows = lessonVocabularyModule.lessonVocabulary
+for (let level = 1; level <= 9; level += 1) {
+  const rowsForLevel = lessonVocabularyRows.filter(row => row.stage === level && row.systems.includes('3.0'))
+  assert.ok(rowsForLevel.length > 0, `HSK 3.0 level ${level} must have authored teaching vocabulary`)
+}
+assert.ok(lessonVocabularyRows.every(row => row.hanzi && row.pinyin && row.ru && row.en && row.uz))
+for (const row of lessonVocabularyRows) {
+  for (const lessonId of row.lessonIds ?? []) {
+    assert.ok(allLessonIds.has(lessonId), `lesson vocabulary references missing lesson ${lessonId}`)
+  }
+}
 assert.equal(lessonCards.uniqueLessonCards([
   { hanzi: '西安', pinyin: 'xī ān' },
   { hanzi: '西安', pinyin: 'xī' + String.fromCharCode(39) + 'ān' },

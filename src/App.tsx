@@ -1050,12 +1050,13 @@ export default function App() {
 
     const loadReviewDataset = async () => {
       try {
-        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse, glossCorrectionsResponse] = await Promise.all([
+        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse, glossCorrectionsResponse, hsk30ExamplesResponse] = await Promise.all([
           fetch('/vocabulary-catalog-hsk30.json'),
           fetch('/vocabulary-catalog-hsk20.json'),
           fetch('/vocabulary-translations-ru-uz.json'),
           fetch('/vocabulary-examples-hsk20.json'),
           fetch('/vocabulary-gloss-corrections-hsk30.json'),
+          fetch('/vocabulary-examples-hsk30-completion.json'),
         ])
 
         let entries: unknown[] = []
@@ -1096,6 +1097,17 @@ export default function App() {
           entries = entries.map((entry: any) => ({
             ...entry,
             ...(correctionsByWordKey.get(entry.wordKey) ?? {}),
+          }))
+        }
+
+        if (hsk30ExamplesResponse.ok) {
+          const examplesPayload = await hsk30ExamplesResponse.json() as { entries?: Array<{ wordKey: string }> }
+          const examplesByWordKey = new Map(
+            (examplesPayload.entries ?? []).map(entry => [entry.wordKey, entry]),
+          )
+          entries = entries.map((entry: any) => ({
+            ...entry,
+            ...(examplesByWordKey.get(entry.wordKey) ?? {}),
           }))
         }
 

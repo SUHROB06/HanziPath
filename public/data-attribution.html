@@ -26,8 +26,8 @@
     <h2>HSK 3.0 (2026) vocabulary and example sentences</h2>
     <p><strong>Zhongdex by SayMei</strong> — <a href="https://zhongdex.org">zhongdex.org</a> · <a href="https://github.com/saymei/zhongdex">source repository</a>.</p>
     <p><strong>Required attribution:</strong> Zhongdex by SayMei — https://zhongdex.org — CC BY-SA 4.0. Contains data from CC-CEDICT (CC BY-SA 4.0) and the HSK 3.0 (2026) word list.</p>
-    <p>The HSK 3.0 word list, pinyin, POS information, English glosses and graded example sentences are derived from this dataset. HanziPath merged duplicate word/readings, retained source IDs and per-gloss attribution, normalized the data into HanziPath word keys, and attached the best available level-matched example to each reading.</p>
-    <p>Example sentences are source-curated but have not been individually reviewed by HanziPath. The source corpus reports 29,619 sentence records; 10,999 of 11,019 HSK 3.0 word/readings have an attached example (99.82%). The remaining 20 readings are left without an invented example.</p>
+    <p>The HSK 3.0 word list, pinyin, POS information, English glosses and graded example sentences are derived from this dataset. HanziPath merged duplicate word/readings, retained source IDs and per-gloss attribution, normalized the data into HanziPath word keys, and attached source-matched examples. A separate completion overlay adds 12 more sentences only where the exact target token appears in the source sentence token list.</p>
+    <p>Example sentences are source-curated but have not been individually reviewed by HanziPath. The pinned source corpus contains 29,619 sentence records. The base catalog has 10,999 examples; the completion overlay adds 12 exact-token matches, bringing effective coverage to 11,011 of 11,019 readings (99.93%). Eight readings remain without a source-matched example. No synthetic sentences were created.</p>
     <p><strong>CC-CEDICT attribution:</strong> This work uses data from CC-CEDICT, made available by MDBG under the Creative Commons Attribution-ShareAlike 4.0 International licence (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Changes were made: entries were selected against the HSK 3.0 (2026) word list, merged with band metadata, re-keyed to HanziPath word-reading IDs, and reformatted.</p>
     <p>Asset: <code>/vocabulary-catalog-hsk30.json</code>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     <p>Full source notices: <a href="/data-licenses/zhongdex-data-LICENSE.txt">Zhongdex data licence</a> · <a href="/data-licenses/zhongdex-NOTICE.txt">Zhongdex NOTICE</a>.</p>
@@ -57,6 +57,14 @@
     <p>The dataset provides Russian and Uzbek glosses and is published under CC BY 4.0. The publisher describes the translations as AI-assisted and progressively reviewed. HanziPath keeps these translations marked as unverified; they should not be treated as a substitute for native-speaker review. The pinned CSV snapshot contributes 7,827 matched word/readings. An existing 11,147-entry HanziPath review bundle supplies 3,061 additional fallback matches. Together, available RU/UZ glosses cover 10,888 of 11,559 combined unique HSK word/readings (94.2%): 4,850/4,850 HSK 2.0 readings (100%) and 10,348/11,019 HSK 3.0 readings (93.9%). The remaining 671 HSK 3.0 readings still need translation review. Missing glosses are not silently fabricated.</p>
     <p><strong>Fallback bundle attribution:</strong> <code>public/vocabulary-review.json</code> is published as CC BY-SA 4.0 and attributes HearMandarin (<a href="https://hearmandarin.com/datasets/">CC BY 4.0</a>), Zitou (<a href="https://huggingface.co/datasets/Maqsudjonpolatov/hsk-chinese-uzbek-russian">CC BY 4.0</a>) and HanziBook / CC-CEDICT (<a href="https://hanzibook.com/ru/hsk-3-0">CC BY-SA 4.0</a>). Its source-unverified and AI-draft labels are preserved per translation field. The combined translation asset is therefore CC BY-SA 4.0.</p>
     <p>Asset: <code>/vocabulary-translations-ru-uz.json</code>. Combined asset licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (because it includes the CC BY-SA review fallback). The original Zitou CSV remains CC BY 4.0.</p>
+  </section>
+
+  <section class="source">
+    <span class="tag">CC BY-SA 4.0</span>
+    <h2>Supplementary English definitions</h2>
+    <p><strong>English Wiktionary contributors</strong> — <a href="https://en.wiktionary.org/">en.wiktionary.org</a>.</p>
+    <p>Seven missing HSK 3.0 English glosses were restored from English Wiktionary: 一番, 不一会儿, 不肯, 公益性, 城里, 眼里 and 说起来. Each correction retains its exact source page URL; senses were condensed and reformatted for the HanziPath overlay.</p>
+    <p>Asset: <code>/vocabulary-gloss-corrections-hsk30.json</code>. Attribution: <a href="/data-licenses/wiktionary-NOTICE.txt">Wiktionary NOTICE</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
   </section>
 
   <h2>How the data is used</h2>
