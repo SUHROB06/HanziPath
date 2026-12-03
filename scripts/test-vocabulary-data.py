@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
 """Structural and attribution checks for generated HanziPath dictionary assets."""
+import importlib.util
 import json
 from pathlib import Path
+
+BUILDER_SPEC = importlib.util.spec_from_file_location(
+    "build_vocabulary_catalog", Path(__file__).with_name("build-vocabulary-catalog.py")
+)
+BUILDER = importlib.util.module_from_spec(BUILDER_SPEC)
+BUILDER_SPEC.loader.exec_module(BUILDER)
+assert BUILDER.merge_definition_text(
+    "first; embedded semicolon; phrase", ["second meaning", "first; embedded semicolon; phrase"]
+) == "first; embedded semicolon; phrase; second meaning"
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
