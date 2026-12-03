@@ -59,6 +59,10 @@ validate_entries("HSK 2.0", hsk20["entries"], "level20")
 
 hsk30_entries = hsk30["entries"]
 hsk20_entries = hsk20["entries"]
+assert sum(str(entry.get("level30")) == "7" for entry in hsk30_entries) == 5623
+assert not any(str(entry.get("level30")) in {"8", "9"} for entry in hsk30_entries), (
+    "The pinned HSK 3.0 source encodes the combined 7–9 band as numeric level 7"
+)
 translation_entries = translations["entries"]
 hsk20_example_entries = hsk20_examples["entries"]
 
