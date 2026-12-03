@@ -20,6 +20,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Apply source-verified HSK 2.0 corrections for validation
+        run: python scripts/apply-hsk20-pinyin-corrections.py
       - name: Test learning and dictionary data
         run: npm run test:learning
       - name: Test vocabulary data and source-verified pinyin
