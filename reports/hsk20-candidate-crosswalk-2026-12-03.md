@@ -19,7 +19,7 @@
 | Direct matches with pinyin difference | 10 |
 | Direct matches with level difference | 3 |
 | Unmatched rows sharing Hanzi with a catalog entry | 12 |
-| Of those, same normalized pinyin | 10 |
+| Of those, same tone-stripped base pinyin | 10 |
 | Unmatched rows with no same-Hanzi catalog entry | 145 |
 | Candidate rows still marked unverified | 5,000 |
 
@@ -38,7 +38,7 @@ The 157 rows without a direct legacyIds mapping break down by candidate level:
 
 Categories:
 - **145** rows have no same-Hanzi entry in the canonical HSK 2.0 catalog.
-- **10** rows have the same Hanzi and normalized pinyin as an existing canonical entry, but a different legacy key. These may be duplicate/alternate candidate rows and need identity review.
+- **10** rows have the same Hanzi and tone-stripped base pinyin as an existing canonical entry, but a different legacy key. These may be duplicate/alternate candidate rows and need identity review.
 - **2** rows share Hanzi but have a different pinyin from the catalog entry; do not merge by Hanzi alone.
 
 | Candidate key | Hanzi | Candidate pinyin | Candidate level | Classification | Canonical same-Hanzi candidates |
@@ -46,29 +46,29 @@ Categories:
 | review-row-00014 | 不客气 | bú kèqi | 1 | no_canonical_hanzi | — |
 | review-row-00024 | 打电话 | dǎ diànhuà | 1 | no_canonical_hanzi | — |
 | review-row-00120 | 没关系 | méi guānxi | 1 | no_canonical_hanzi | — |
-| review-row-00351 | 过 | guo | 2 | same_hanzi_pinyin_variant | guò (L2; hsk20:过:guo4) |
+| review-row-00351 | 过 | guo | 2 | same_hanzi_base_pinyin_tone_stripped | guò (L2; hsk20:过:guo4) |
 | review-row-00454 | 为什么 | wèi shénme | 2 | no_canonical_hanzi | — |
-| review-row-00583 | 得 | dé | 4 | same_hanzi_pinyin_variant | de (L2; hsk20:得:de5) |
-| review-row-01020 | 背 | bēi | 5 | same_hanzi_pinyin_variant | bèi (L5; hsk20:背:bei4) |
+| review-row-00583 | 得 | dé | 4 | same_hanzi_base_pinyin_tone_stripped | de (L2; hsk20:得:de5) |
+| review-row-01020 | 背 | bēi | 5 | same_hanzi_base_pinyin_tone_stripped | bèi (L5; hsk20:背:bei4) |
 | review-row-01051 | 不得不 | bùdébù | 4 | no_canonical_hanzi | — |
 | review-row-01086 | 重 | chóng | 4 | same_hanzi_different_pinyin | zhòng (L4; hsk20:重:zhong4) |
 | review-row-01115 | 打招呼 | dǎ zhāohu | 4 | no_canonical_hanzi | — |
 | review-row-01419 | 开玩笑 | kāi wánxiào | 4 | no_canonical_hanzi | — |
 | review-row-01468 | 俩 | liǎ | 4 | no_canonical_hanzi | — |
 | review-row-01684 | 受不了 | shòubuliǎo | 4 | no_canonical_hanzi | — |
-| review-row-01691 | 数 | shù | 5 | same_hanzi_pinyin_variant | shǔ (L5; hsk20:数:shu3) |
-| review-row-02496 | 划 | huá | 5 | same_hanzi_pinyin_variant | huà (L5; hsk20:划:hua4) |
+| review-row-01691 | 数 | shù | 5 | same_hanzi_base_pinyin_tone_stripped | shǔ (L5; hsk20:数:shu3) |
+| review-row-02496 | 划 | huá | 5 | same_hanzi_base_pinyin_tone_stripped | huà (L5; hsk20:划:hua4) |
 | review-row-02539 | 系 | jì | 5 | same_hanzi_different_pinyin | xì (L5; hsk20:系:xi4) |
-| review-row-02623 | 精神 | jīngshen | 5 | same_hanzi_pinyin_variant | jīngshén (L5; hsk20:精神:jing1shen2) |
+| review-row-02623 | 精神 | jīngshen | 5 | same_hanzi_base_pinyin_tone_stripped | jīngshén (L5; hsk20:精神:jing1shen2) |
 | review-row-03075 | 说不定 | shuōbudìng | 5 | no_canonical_hanzi | — |
 | review-row-03667 | 不耐烦 | bú nàifán | 5 | no_canonical_hanzi | — |
 | review-row-03690 | 布置 | bùzhì | 6 | no_canonical_hanzi | — |
 | review-row-03836 | 打交道 | dǎ jiāodao | 5 | no_canonical_hanzi | — |
 | review-row-04129 | 毫无 | háo wú | 6 | no_canonical_hanzi | — |
-| review-row-04933 | 吐 | tǔ | 5 | same_hanzi_pinyin_variant | tù (L5; hsk20:吐:tu4) |
+| review-row-04933 | 吐 | tǔ | 5 | same_hanzi_base_pinyin_tone_stripped | tù (L5; hsk20:吐:tu4) |
 | review-row-05164 | 一帆风顺 | yìfān-fēngshùn | 6 | no_canonical_hanzi | — |
 | review-row-05334 | 众所周知 | zhòngsuǒzhōuzhī | 6 | no_canonical_hanzi | — |
-| review-row-05401 | 挨 | āi | 6 | same_hanzi_pinyin_variant | ái (L6; hsk20:挨:ai2) |
+| review-row-05401 | 挨 | āi | 6 | same_hanzi_base_pinyin_tone_stripped | ái (L6; hsk20:挨:ai2) |
 | review-row-05407 | 爱不释手 | àibúshìshǒu | 6 | no_canonical_hanzi | — |
 | review-row-05488 | 半途而废 | bàntú’érfèi | 6 | no_canonical_hanzi | — |
 | review-row-05506 | 饱经沧桑 | bǎojīng-cāngsāng | 6 | no_canonical_hanzi | — |
@@ -80,7 +80,7 @@ Categories:
 | review-row-05885 | 称心如意 | chènxīn-rúyì | 6 | no_canonical_hanzi | — |
 | review-row-06018 | 川流不息 | chuānliú-bùxī | 6 | no_canonical_hanzi | — |
 | review-row-06115 | 打喷嚏 | dǎ pēntì | 5 | no_canonical_hanzi | — |
-| review-row-06145 | 大意 | dàyi | 6 | same_hanzi_pinyin_variant | dàyì (L6; hsk20:大意:da4yi4) |
+| review-row-06145 | 大意 | dàyi | 6 | same_hanzi_base_pinyin_tone_stripped | dàyì (L6; hsk20:大意:da4yi4) |
 | review-row-06184 | 当务之急 | dāngwùzhījí | 6 | no_canonical_hanzi | — |
 | review-row-06213 | 得不偿失 | débùchángshī | 6 | no_canonical_hanzi | — |
 | review-row-06220 | 得天独厚 | détiāndúhòu | 6 | no_canonical_hanzi | — |
@@ -95,7 +95,7 @@ Categories:
 | review-row-06918 | 归根到底 | guīgēn-dàodǐ | 6 | no_canonical_hanzi | — |
 | review-row-07085 | 后顾之忧 | hòugùzhīyōu | 6 | no_canonical_hanzi | — |
 | review-row-07133 | 画蛇添足 | huàshé-tiānzú | 6 | no_canonical_hanzi | — |
-| review-row-07171 | 晃 | huǎng | 6 | same_hanzi_pinyin_variant | huàng (L6; hsk20:晃:huang4) |
+| review-row-07171 | 晃 | huǎng | 6 | same_hanzi_base_pinyin_tone_stripped | huàng (L6; hsk20:晃:huang4) |
 | review-row-07173 | 恍然大悟 | huǎngrán-dàwù | 6 | no_canonical_hanzi | — |
 | review-row-07266 | 急功近利 | jígōng-jìnlì | 6 | no_canonical_hanzi | — |
 | review-row-07285 | 急于求成 | jíyú-qiúchéng | 6 | no_canonical_hanzi | — |
@@ -224,7 +224,7 @@ Categories:
 - The 3 level differences are candidate-vs-canonical membership discrepancies for 过, 等, and 喂; they are not proof that either source is correct. Resolve against the pinned official source and documented level semantics.
 - Pinyin differences need a separate review of marked pinyin and numeric pinyin. The existing source audit checks numeric pinyin, but this crosswalk surfaced visible marked-pinyin differences between the candidate snapshot and generated catalog. Several catalog spellings appear incomplete or questionable (for example, 越 → è, 乐器 → èqì, 拨 → bá); do not auto-correct from the candidate snapshot alone.
 - The 145 same-Hanzi-absent rows are concentrated in HSK 6 (123 rows) and include idioms and other candidate terms. Their absence from this pinned HSK 2.0 canonical list is not by itself proof of invalidity; preserve them as unverified candidates pending source-level review.
-- The 10 same-Hanzi/pinyin rows with a different legacy key may represent duplicate candidate identities or alternate row IDs. A key-only join misses these; Hanzi-only joining is unsafe.
+- The 10 same-Hanzi/base-pinyin rows with a different legacy key may represent duplicate candidate identities or alternate row IDs. A key-only join misses these; Hanzi-only joining is unsafe.
 
 ## Recommended next action
 
