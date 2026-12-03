@@ -1050,11 +1050,12 @@ export default function App() {
 
     const loadReviewDataset = async () => {
       try {
-        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse] = await Promise.all([
+        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse, glossCorrectionsResponse] = await Promise.all([
           fetch('/vocabulary-catalog-hsk30.json'),
           fetch('/vocabulary-catalog-hsk20.json'),
           fetch('/vocabulary-translations-ru-uz.json'),
           fetch('/vocabulary-examples-hsk20.json'),
+          fetch('/vocabulary-gloss-corrections-hsk30.json'),
         ])
 
         let entries: unknown[] = []
@@ -1085,6 +1086,17 @@ export default function App() {
           if (!fallbackResponse.ok) throw new Error('Vocabulary catalogue could not be loaded.')
           const fallbackPayload = await fallbackResponse.json() as { entries?: unknown[] }
           entries = Array.isArray(fallbackPayload.entries) ? fallbackPayload.entries : []
+        }
+
+        if (glossCorrectionsResponse.ok) {
+          const correctionsPayload = await glossCorrectionsResponse.json() as { entries?: Array<{ wordKey: string; en: string; enStatus: string }> }
+          const correctionsByWordKey = new Map(
+            (correctionsPayload.entries ?? []).map(entry => [entry.wordKey, entry]),
+          )
+          entries = entries.map((entry: any) => ({
+            ...entry,
+            ...(correctionsByWordKey.get(entry.wordKey) ?? {}),
+          }))
         }
 
         if (!cancelled && entries.length > 0) {
