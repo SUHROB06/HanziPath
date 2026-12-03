@@ -1,0 +1,38 @@
+name: Apply isolated HSK 2.0 Pinyin corrections
+
+on:
+  push:
+    branches:
+      - fix/hsk20-confirmed-pinyin-2026-12-03
+    paths:
+      - scripts/apply-hsk20-pinyin-corrections.py
+      - .github/workflows/apply-hsk20-pinyin-corrections.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply-corrections:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out correction branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/hsk20-confirmed-pinyin-2026-12-03
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply source-verified corrections
+        run: python scripts/apply-hsk20-pinyin-corrections.py
+      - name: Commit only corrected HSK 2.0 data assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/vocabulary-catalog-hsk20.json public/vocabulary-translations-ru-uz.json
+          if git diff --cached --quiet; then
+            echo "HSK 2.0 Pinyin assets are already corrected."
+          else
+            git commit -m "Apply confirmed HSK 2.0 pinyin corrections"
+            git push origin HEAD:fix/hsk20-confirmed-pinyin-2026-12-03
+          fi

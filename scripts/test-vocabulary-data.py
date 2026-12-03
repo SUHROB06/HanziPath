@@ -40,6 +40,22 @@ def validate_entries(name, entries, required_level):
 validate_entries("HSK 3.0", hsk30["entries"], "level30")
 validate_entries("HSK 2.0", hsk20["entries"], "level20")
 
+EXPECTED_HSK20_PINYIN = {
+    "5682": ("越", "yuè", "yue4", "越|yue4"),
+    "5743": ("乐器", "yuèqì", "yue4qi4", "乐器|yue4qi4"),
+    "5755": ("拨", "bō", "bo1", "拨|bo1"),
+    "5786": ("倔强", "juéjiàng", "jue2jiang4", "倔强|jue2jiang4"),
+    "5859": ("岳母", "yuèmǔ", "yue4mu3", "岳母|yue4mu3"),
+}
+for source_id, (hanzi, pinyin, pinyin_num, word_key) in EXPECTED_HSK20_PINYIN.items():
+    matches = [entry for entry in hsk20["entries"] if source_id in entry.get("sourceIds", [])]
+    assert len(matches) == 1, f"HSK 2.0 source ID {source_id} must resolve to exactly one catalog entry"
+    entry = matches[0]
+    assert (entry["hanzi"], entry["pinyin"], entry["pinyinNum"], entry["wordKey"]) == (
+        hanzi, pinyin, pinyin_num, word_key
+    ), f"Incorrect source-verified pinyin for {hanzi}"
+    assert entry["sourceEntryKey"] == f"hsk20:{hanzi}:{pinyin_num}"
+
 hsk30_entries = hsk30["entries"]
 hsk20_entries = hsk20["entries"]
 translation_entries = translations["entries"]
@@ -54,6 +70,9 @@ assert len({e["wordKey"] for e in hsk30_entries} | {e["wordKey"] for e in hsk20_
 )
 
 translation_keys = [entry.get("wordKey") for entry in translation_entries]
+obsolete_hsk20_pinyin_keys = {"越|e4", "乐器|e4qi4", "拨|ba2", "倔强|e2jiang4", "岳母|e4mu3"}
+assert not obsolete_hsk20_pinyin_keys.intersection(translation_keys), "Obsolete HSK 2.0 translation aliases remain"
+assert {item[3] for item in EXPECTED_HSK20_PINYIN.values()}.issubset(set(translation_keys)), "A corrected HSK 2.0 reading is missing its existing RU/UZ translation row"
 assert all(translation_keys), "Translation row is missing wordKey"
 assert len(translation_keys) == len(set(translation_keys)), "Duplicate translation wordKey"
 catalog_keys = {entry["wordKey"] for entry in hsk30_entries} | {entry["wordKey"] for entry in hsk20_entries}
