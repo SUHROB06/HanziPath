@@ -1,12 +1,10 @@
 name: Apply isolated HSK 2.0 Pinyin corrections
 
 on:
-  push:
+  pull_request:
+    types: [opened, synchronize, reopened]
     branches:
-      - fix/hsk20-confirmed-pinyin-2026-12-03
-    paths:
-      - scripts/apply-hsk20-pinyin-corrections.py
-      - .github/workflows/apply-hsk20-pinyin-corrections.yml
+      - main
 
 permissions:
   contents: write
