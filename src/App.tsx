@@ -19,6 +19,7 @@ import {
   type LessonTemplate,
 } from './data/curriculum'
 import { hsk30LessonTemplates } from './data/hsk30Curriculum'
+import { hsk30WordsForCourseLevel } from './data/hsk30LevelDistribution'
 import { lessonVocabulary } from './data/lessonVocabulary'
 import {
   getStandardVersions,
@@ -331,21 +332,12 @@ function localeMeaning(word: Word, locale: Locale): string {
 
 function wordsForCourseLevel(entries: Word[], system: CourseSystem, level: CourseLevel): Word[] {
   const membership = (word: Word) => system === '2.0' ? word.level20 : word.level30
-  const category = system === '3.0' && level >= 7 ? '7-9' : String(level)
-  const pool = entries.filter(word => !word.courseStage && String(membership(word) ?? '') === category)
+  const pool = system === '3.0'
+    ? hsk30WordsForCourseLevel(entries, level)
+    : entries.filter(word => !word.courseStage && String(membership(word) ?? '') === String(level))
   const authoredPool = entries.filter(word => word.courseStage === level && word.courseSystems?.includes(system))
 
-  if (system !== '3.0' || level < 7) return [...pool, ...authoredPool]
-
-  const ordered = [...pool].sort((a, b) => {
-    const left = `${a.hanzi}|${a.pinyin}`
-    const right = `${b.hanzi}|${b.pinyin}`
-    return left < right ? -1 : left > right ? 1 : 0
-  })
-
-  // CTI publishes one combined 7–9 membership band. These three slices are
-  // an in-house course sequence and do not change official membership.
-  return [...ordered.filter((_, index) => index % 3 === level - 7), ...authoredPool]
+  return [...pool, ...authoredPool]
 }
 
 function lessonWordAssignments(entries: Word[]): Record<string, Word[]> {
