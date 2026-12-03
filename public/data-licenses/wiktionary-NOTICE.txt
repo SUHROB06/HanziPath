@@ -5,16 +5,18 @@ This work includes material from English Wiktionary
 Creative Commons Attribution-ShareAlike 4.0 International
 (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/.
 
-Changes were made: selected senses were condensed and reformatted for five
+Changes were made: selected senses were condensed and reformatted for seven
 HSK 3.0 word/readings. The source page URL is retained on each recovered
 definition in public/vocabulary-gloss-corrections-hsk30.json.
 
 Recovered entries:
+- 一番 — https://en.wiktionary.org/wiki/一番
 - 不一会儿 — https://en.wiktionary.org/wiki/不一会
 - 不肯 — https://en.wiktionary.org/wiki/不肯
 - 公益性 — https://en.wiktionary.org/wiki/公益性
 - 城里 — https://en.wiktionary.org/wiki/城裡
 - 眼里 — https://en.wiktionary.org/wiki/眼里
+- 说起来 — https://en.wiktionary.org/wiki/說起來
 
 The correction overlay also contains 22 separate, source-attributed gloss
 corrections from Zhongdex / SayMei. Those entries are not Wiktionary-derived.
