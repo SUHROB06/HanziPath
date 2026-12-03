@@ -22,11 +22,18 @@ def load(name):
     return json.loads(path.read_text(encoding="utf-8"))
 
 hsk30 = load("vocabulary-catalog-hsk30.json")
+hsk30_gloss_corrections = load("vocabulary-gloss-corrections-hsk30.json")
 hsk20 = load("vocabulary-catalog-hsk20.json")
 translations = load("vocabulary-translations-ru-uz.json")
 hsk20_examples = load("vocabulary-examples-hsk20.json")
 
 assert hsk30["license"] == "CC BY-SA 4.0"
+correction_entries = hsk30_gloss_corrections["entries"]
+correction_keys = [entry["wordKey"] for entry in correction_entries]
+assert hsk30_gloss_corrections["stats"]["correctedEntries"] == 22
+assert len(correction_entries) == 22 and len(correction_keys) == len(set(correction_keys))
+assert set(correction_keys).issubset({entry["wordKey"] for entry in hsk30["entries"]})
+assert all(entry.get("en") and entry.get("enStatus") == "source_verified" for entry in correction_entries)
 assert hsk20["license"] == "CC BY 4.0"
 assert translations["license"] == "CC BY-SA 4.0"
 assert hsk20_examples["license"] == "CC BY-SA 4.0"
