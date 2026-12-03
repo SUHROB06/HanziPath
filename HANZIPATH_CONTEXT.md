@@ -145,3 +145,6 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 - This is test-project-only. The separate Supabase project afsbtyelgwwrhxaexqna was inactive and not queried; no Production claims are made.
 - No Supabase writes, schema changes, status promotions, PR #19/#20 edits, or Production deployments. PR #21 remains unchanged and open.
 - Report commit: 9fee6e59a8a0e37a422e3187de0cfbe75e69edd0.
+
+### Crosswalk terminology clarification
+- In the 2026-12-03 crosswalk, the pinyin normalization removes tone marks and punctuation. The 10 unmatched same-Hanzi rows therefore share a tone-stripped base pinyin, not necessarily the same tone or pronunciation. The report wording was clarified; this is not a verified identity match.
