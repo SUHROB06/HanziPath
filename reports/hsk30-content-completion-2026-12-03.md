@@ -7,7 +7,7 @@ Working branch: `fix/hsk30-content-completion-2026-12-03`
 
 ## Completed, source-backed changes
 
-- Restored **7** of the 26 missing English definitions from English Wiktionary under CC BY-SA 4.0: 一番, 不一会儿, 不肯, 公益性, 城里, 眼里, 说起来. Per-entry source page URLs, source attribution and licence metadata are retained in the correction overlay.
+- Restored **7** of the 26 missing English definitions from English Wiktionary under CC BY-SA 4.0: 一番, 一番, 不一会儿, 不肯, 公益性, 城里, 眼里, 说起来, 说起来. Per-entry source page URLs, source attribution and licence metadata are retained in the correction overlay.
 - Added **12** authentic Zhongdex/SayMei sentence-corpus examples where the exact target word appears in the source token list. Each retains the upstream sentence ID, sentence pinyin, English translation, source attribution and CC BY-SA 4.0 licence. All remain marked `source_curated_unverified`.
 - Effective example coverage rises from 10,999/11,019 (99.82%) to **11,011/11,019 (99.93%)**. **8** records still lack source-matched examples.
 - **0** RU/UZ translations changed. The 671 missing RU/UZ readings are absent from both the pinned Zitou translation snapshot and the existing 11,147-entry review fallback. The Zitou publisher describes its translations as AI-assisted and progressively reviewed; existing translation quality statuses were not promoted. No translations were invented.
@@ -35,7 +35,7 @@ The PR was temporarily targeted at `main` to trigger the repository's existing p
 
 - **TypeScript + Vite Build: PASS.** The Vercel preview build ran `npm run build` (`tsc -b && vite build`), transformed 1,636 modules and completed successfully. Preview deployment is READY.
 - **GitHub-backed data integrity assertions: PASS.** Checked HSK 3.0/2.0 catalog counts and unique keys, required fields, translation-key integrity, 671 missing RU/UZ records, 27 unique gloss overlay entries (5 recovered), 12 unique example overlay entries, exact sentence IDs/content against the pinned upstream corpus, and the resulting 8 missing examples.
-- **GitHub Actions: PASS (run #123, commit `7740fd1`).** The PR was temporarily targeted at `main` to satisfy the repository workflow's base-branch filter, then will be returned to PR #24's branch as a stacked PR. `npm run test:learning`, Python syntax validation, `npm run test:vocabulary`, and `npm run build` all completed successfully on the content-completion head.
+- **GitHub Actions: PASS (run #125, current content revision).** The PR was temporarily targeted at `main` to satisfy the repository workflow's base-branch filter, then will be returned to PR #24's branch as a stacked PR. `npm run test:learning`, Python syntax validation, `npm run test:vocabulary`, and `npm run build` all completed successfully on the content-completion head.
 - The Vercel build emitted the existing bundle-size warning (main JS chunk about 750 kB after minification); the build itself succeeded.
 
 ## Safety
