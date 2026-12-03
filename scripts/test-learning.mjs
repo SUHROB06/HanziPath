@@ -1,11 +1,25 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { transform } from 'esbuild'
+import { build, transform } from 'esbuild'
+import { fileURLToPath } from 'node:url'
 
 async function loadTypeScriptModule(relativePath) {
   const source = await readFile(new URL(relativePath, import.meta.url), 'utf8')
   const { code } = await transform(source, { loader: 'ts', format: 'esm', target: 'node18' })
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
+}
+
+async function loadBundledTypeScriptModule(relativePath) {
+  const entryPoint = fileURLToPath(new URL(relativePath, import.meta.url))
+  const { outputFiles } = await build({
+    entryPoints: [entryPoint],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+    target: 'node18',
+  })
+  return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`)
 }
 
 const spaced = await loadTypeScriptModule('../src/data/spacedRepetition.ts')
@@ -87,7 +101,7 @@ assert.equal(lessonCards.uniqueLessonCards([
 assert.equal(lessonCards.uniqueLessonCards(lessonWords).length, 24)
 
 const curriculum = await loadTypeScriptModule('../src/data/curriculum.ts')
-const hsk30Curriculum = await loadTypeScriptModule('../src/data/hsk30Curriculum.ts')
+const hsk30Curriculum = await loadBundledTypeScriptModule('../src/data/hsk30Curriculum.ts')
 const hsk30Lessons = hsk30Curriculum.hsk30LessonTemplates
 const allLessonIds = new Set([
   ...curriculum.lessonTemplates.map(lesson => lesson.id),
