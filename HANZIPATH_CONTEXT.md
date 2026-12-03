@@ -136,3 +136,12 @@ User rules: inspect before changing; use a dedicated branch; create a backup bef
 - Final catalog check on PR #21 branch: 4,850 entries; 0 repeated-whole-gloss blocks.
 
 - Follow-up review on 2026-12-02 confirmed the builder correction is scoped to HSK 2.0: the temporary whole-gloss accumulator is used only for HSK 2.0; HSK 3.0 merge behavior remains unchanged. Final PR #21 head: `c0270153afbc69beb0bac640c1f42f691aa7197c`; CI run #119 SUCCESS; Preview alias https://hanzi-path-git-fix-hsk20-gloss-dedup-audit-hanzi-path.vercel.app. A direct Preview fetch returned HTTP 200, 4,850 entries, 4,850 unique word keys, 4,855 unique source IDs, and zero repeated whole-gloss blocks.
+
+## 2026-12-03 — HSK 2.0 candidate crosswalk (read-only)
+- Added report on branch audit/hsk20-candidate-crosswalk-2026-12-03: reports/hsk20-candidate-crosswalk-2026-12-03.md.
+- Compared active HanziPath-Test Supabase project (qnwdspjwecrgjucvyqew) with HSK 2.0 catalog at c0270153afbc69beb0bac640c1f42f691aa7197c.
+- Read-only results: 5000 candidate memberships, 4843 direct legacy-key matches, 157 without direct key mapping, 4830 direct matches equal on Hanzi/pinyin/level, 10 pinyin differences, 3 level differences. All 5000 remain unverified.
+- Of the 157 unmatched: 145 have no same-Hanzi canonical entry, 10 share Hanzi and normalized pinyin under a different legacy key, and 2 share Hanzi but differ in pinyin.
+- This is test-project-only. The separate Supabase project afsbtyelgwwrhxaexqna was inactive and not queried; no Production claims are made.
+- No Supabase writes, schema changes, status promotions, PR #19/#20 edits, or Production deployments. PR #21 remains unchanged and open.
+- Report commit: 9fee6e59a8a0e37a422e3187de0cfbe75e69edd0.
