@@ -35,7 +35,7 @@ The PR was temporarily targeted at `main` to trigger the repository's existing p
 
 - **TypeScript + Vite Build: PASS.** The Vercel preview build ran `npm run build` (`tsc -b && vite build`), transformed 1,636 modules and completed successfully. Preview deployment is READY.
 - **GitHub-backed data integrity assertions: PASS.** Checked HSK 3.0/2.0 catalog counts and unique keys, required fields, translation-key integrity, 671 missing RU/UZ records, 27 unique gloss overlay entries (5 recovered), 12 unique example overlay entries, exact sentence IDs/content against the pinned upstream corpus, and the resulting 8 missing examples.
-- **GitHub Actions test scripts: NOT RUN for PR #25.** The existing `.github/workflows/quality-checks.yml` only triggers pull requests whose base branch is `main`; this stacked PR targets PR #24's branch to avoid duplicating or modifying PR #24. Therefore `npm run test:learning` and `npm run test:vocabulary` did not execute on this head. PR #24's earlier run #122 passed, but it is not a test run for this commit.
+- **GitHub Actions: PASS (run #123, commit `7740fd1`).** The PR was temporarily targeted at `main` to satisfy the repository workflow's base-branch filter, then will be returned to PR #24's branch as a stacked PR. `npm run test:learning`, Python syntax validation, `npm run test:vocabulary`, and `npm run build` all completed successfully on the content-completion head.
 - The Vercel build emitted the existing bundle-size warning (main JS chunk about 750 kB after minification); the build itself succeeded.
 
 ## Safety
