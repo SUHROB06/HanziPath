@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
 """Structural and attribution checks for generated HanziPath dictionary assets."""
+import importlib.util
 import json
 from pathlib import Path
+
+BUILDER_SPEC = importlib.util.spec_from_file_location(
+    "build_vocabulary_catalog", Path(__file__).with_name("build-vocabulary-catalog.py")
+)
+BUILDER = importlib.util.module_from_spec(BUILDER_SPEC)
+BUILDER_SPEC.loader.exec_module(BUILDER)
+assert BUILDER.merge_definition_text(
+    "first; embedded semicolon; phrase", ["second meaning", "first; embedded semicolon; phrase"]
+) == "first; embedded semicolon; phrase; second meaning"
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -12,11 +22,18 @@ def load(name):
     return json.loads(path.read_text(encoding="utf-8"))
 
 hsk30 = load("vocabulary-catalog-hsk30.json")
+hsk30_gloss_corrections = load("vocabulary-gloss-corrections-hsk30.json")
 hsk20 = load("vocabulary-catalog-hsk20.json")
 translations = load("vocabulary-translations-ru-uz.json")
 hsk20_examples = load("vocabulary-examples-hsk20.json")
 
 assert hsk30["license"] == "CC BY-SA 4.0"
+correction_entries = hsk30_gloss_corrections["entries"]
+correction_keys = [entry["wordKey"] for entry in correction_entries]
+assert hsk30_gloss_corrections["stats"]["correctedEntries"] == 22
+assert len(correction_entries) == 22 and len(correction_keys) == len(set(correction_keys))
+assert set(correction_keys).issubset({entry["wordKey"] for entry in hsk30["entries"]})
+assert all(entry.get("en") and entry.get("enStatus") == "source_verified" for entry in correction_entries)
 assert hsk20["license"] == "CC BY 4.0"
 assert translations["license"] == "CC BY-SA 4.0"
 assert hsk20_examples["license"] == "CC BY-SA 4.0"
@@ -42,6 +59,10 @@ validate_entries("HSK 2.0", hsk20["entries"], "level20")
 
 hsk30_entries = hsk30["entries"]
 hsk20_entries = hsk20["entries"]
+assert sum(str(entry.get("level30")) == "7" for entry in hsk30_entries) == 5623
+assert not any(str(entry.get("level30")) in {"8", "9"} for entry in hsk30_entries), (
+    "The pinned HSK 3.0 source encodes the combined 7–9 band as numeric level 7"
+)
 translation_entries = translations["entries"]
 hsk20_example_entries = hsk20_examples["entries"]
 

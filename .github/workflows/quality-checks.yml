@@ -18,9 +18,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Test learning and dictionary data
         run: npm run test:learning
+      - name: Validate vocabulary assets and builder syntax
+        run: |
+          python -m py_compile scripts/build-vocabulary-catalog.py
+          npm run test:vocabulary
       - name: Build production bundle
         run: npm run build

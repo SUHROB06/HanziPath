@@ -9,6 +9,29 @@ async function loadTypeScriptModule(relativePath) {
 }
 
 const spaced = await loadTypeScriptModule('../src/data/spacedRepetition.ts')
+const hsk30Distribution = await loadTypeScriptModule('../src/data/hsk30LevelDistribution.ts')
+const officialAdvancedPool = Array.from({ length: 5623 }, (_, index) => ({
+  sourceEntryKey: `hsk30-L7-${index}`,
+  hanzi: `词${String(index).padStart(4, '0')}`,
+  pinyin: `ci2 ${index}`,
+  level30: 7,
+}))
+const advanced7 = hsk30Distribution.hsk30WordsForCourseLevel(officialAdvancedPool, 7)
+const advanced8 = hsk30Distribution.hsk30WordsForCourseLevel(officialAdvancedPool, 8)
+const advanced9 = hsk30Distribution.hsk30WordsForCourseLevel(officialAdvancedPool, 9)
+assert.deepEqual([advanced7.length, advanced8.length, advanced9.length], [1875, 1874, 1874])
+const advancedAssignments = [...advanced7, ...advanced8, ...advanced9]
+assert.equal(advancedAssignments.length, 5623, 'all official combined-band entries must be assigned')
+assert.equal(new Set(advancedAssignments.map(word => word.sourceEntryKey)).size, 5623, 'no advanced entry may be duplicated')
+assert.deepEqual(
+  new Set(advancedAssignments.map(word => word.sourceEntryKey)),
+  new Set(officialAdvancedPool.map(word => word.sourceEntryKey)),
+  'levels 7–9 must cover the complete official source pool',
+)
+assert.equal(hsk30Distribution.hsk30WordsForCourseLevel([
+  { hanzi: '一级', pinyin: 'yi1', level30: 1 },
+  { hanzi: '二级', pinyin: 'er4', level30: 2 },
+], 1).length, 1, 'levels 1–6 keep their exact numeric membership')
 const base = new Date('2026-11-17T10:00:00.000Z')
 
 const firstGood = spaced.scheduleReview(undefined, 'good', base)

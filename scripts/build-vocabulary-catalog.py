@@ -48,6 +48,11 @@ def unique_text(values):
             result.append(value.strip())
     return result
 
+def merge_definition_text(existing, incoming):
+    """Merge whole source glosses; semicolons inside a gloss are meaningful."""
+    values = ([existing] if isinstance(existing, str) and existing.strip() else []) + list(incoming or [])
+    return "; ".join(unique_text(values))
+
 def normalize_pos(values):
     result = []
     for value in values or []:
@@ -253,7 +258,7 @@ def build_catalog(marpalo_root, zhongdex_root, zitou_csv, old_path, hsk30_output
             }
         else:
             current=hsk30[key]
-            current["en"]="; ".join(unique_text(current["en"].split("; ")+meanings))
+            current["en"]=merge_definition_text(current["en"], meanings)
             current["partOfSpeech"]=sorted(set(current["partOfSpeech"])|set(pos))
             current["sourceIds"]=unique_text(current["sourceIds"]+list(row.get("sourceIds",[])))
             current["definitionAttribution"]=merge_attribution(current["definitionAttribution"],attribution)
