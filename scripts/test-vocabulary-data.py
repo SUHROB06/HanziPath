@@ -32,13 +32,13 @@ assert hsk30["license"] == "CC BY-SA 4.0"
 correction_entries = hsk30_gloss_corrections["entries"]
 correction_keys = [entry["wordKey"] for entry in correction_entries]
 assert hsk30_gloss_corrections["stats"]["correctedEntries"] == 22
-assert hsk30_gloss_corrections["stats"]["recoveredMissingEntries"] == 5
-assert hsk30_gloss_corrections["stats"]["totalEntries"] == 27
-assert len(correction_entries) == 27 and len(correction_keys) == len(set(correction_keys))
+assert hsk30_gloss_corrections["stats"]["recoveredMissingEntries"] == 7
+assert hsk30_gloss_corrections["stats"]["totalEntries"] == 29
+assert len(correction_entries) == 29 and len(correction_keys) == len(set(correction_keys))
 assert set(correction_keys).issubset({entry["wordKey"] for entry in hsk30["entries"]})
 assert all(entry.get("en") and entry.get("enStatus") == "source_verified" for entry in correction_entries)
 recovered_keys = {entry["wordKey"] for entry in correction_entries if entry.get("definitionSource") == "English Wiktionary contributors"}
-assert len(recovered_keys) == 5
+assert len(recovered_keys) == 7
 assert all(entry.get("dataLicense") == "CC BY-SA 4.0" and entry.get("sourceUrl", "").startswith("https://en.wiktionary.org/wiki/") for entry in correction_entries if entry["wordKey"] in recovered_keys)
 assert recovered_keys.issubset({entry["wordKey"] for entry in hsk30["entries"] if not entry.get("en")})
 assert hsk30_example_completion["stats"]["addedExamples"] == 12
