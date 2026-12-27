@@ -884,10 +884,9 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     try { return window.localStorage.getItem('hanzipath.sidebarCollapsed') === 'true' } catch { return false }
   })
-  const [theme, setTheme] = useState<'light' | 'dark' | 'burgundy'>(() => {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
-      const saved = window.localStorage.getItem('hanzipath.theme')
-      return saved === 'dark' || saved === 'burgundy' ? saved : 'light'
+      return window.localStorage.getItem('hanzipath.theme') === 'dark' ? 'dark' : 'light'
     } catch { return 'light' }
   })
   const [done, setDone] = useState<boolean[]>(() => {
@@ -2194,10 +2193,9 @@ export default function App() {
           <label className="theme-select" title={lang === 'ru' ? 'Тема оформления' : lang === 'uz' ? 'Mavzu' : 'Appearance theme'}>
             <Palette size={16}/>
             <span className="sr-only">{lang === 'ru' ? 'Тема оформления' : lang === 'uz' ? 'Mavzu' : 'Appearance theme'}</span>
-            <select aria-label={lang === 'ru' ? 'Тема оформления' : lang === 'uz' ? 'Mavzu' : 'Appearance theme'} value={theme} onChange={event => setTheme(event.target.value as 'light' | 'dark' | 'burgundy')}>
+            <select aria-label={lang === 'ru' ? 'Тема оформления' : lang === 'uz' ? 'Mavzu' : 'Appearance theme'} value={theme} onChange={event => setTheme(event.target.value === 'dark' ? 'dark' : 'light')}>
               <option value="light">{lang === 'ru' ? 'Светлая' : lang === 'uz' ? 'Yorug‘' : 'Light'}</option>
               <option value="dark">{lang === 'ru' ? 'Тёмная' : lang === 'uz' ? 'Qorong‘i' : 'Dark'}</option>
-              <option value="burgundy">{lang === 'ru' ? 'Бордовая' : lang === 'uz' ? 'Bordo' : 'Burgundy'}</option>
             </select>
           </label>
 
