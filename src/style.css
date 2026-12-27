@@ -1950,8 +1950,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
   box-shadow: 0 5px 18px rgba(86, 20, 32, .045);
 }
 .app .lesson-card code,
-.app .level-pill,
-.app .dictionary-summary > div {
+.app .level-pill {
   color: #8d1b30;
   background: #f8e9e3;
   border-color: #ecd3c8;
@@ -2664,3 +2663,37 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
   border-color: #c6a15b;
 }
 .app[data-theme="dark"] .quick-icon { color: #e2b657; background: transparent; }
+
+/* Dictionary fields follow the theme instead of staying white. */
+.app .dictionary-summary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.app .dictionary-summary > div {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.app .dictionary-summary strong { color: var(--seal); }
+.app .dictionary-summary span { color: var(--muted); }
+.app .word-meanings { border-top-color: var(--line); }
+.app .word-meanings > div {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.app .word-meanings b { color: var(--gold); }
+.app .word-meanings span,
+.app .word-meanings small { color: var(--ink-soft); }
+.app[data-theme="dark"] .word-meanings > div,
+.app[data-theme="dark"] .dictionary-summary {
+  background: #1a1613;
+  border-color: #c6a15b;
+}
+.app[data-theme="dark"] .word-meanings span,
+.app[data-theme="dark"] .word-meanings small { color: #f6f1e8; }
+.app[data-theme="dark"] .hero-photo { filter: none; }
+.app[data-theme="dark"] .hero-photo-shade {
+  background: linear-gradient(90deg, rgba(10, 8, 7, .55) 0%, rgba(10, 8, 7, .18) 48%, rgba(10, 8, 7, .05) 100%);
+}
