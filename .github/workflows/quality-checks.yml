@@ -48,11 +48,8 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
-
       - name: Install Playwright browser
-        if: hashFiles('playwright.config.ts') != ''
         run: npx playwright install --with-deps chromium
 
       - name: Test homepage and lessons
-        if: hashFiles('playwright.config.ts') != ''
         run: npm run test:e2e
