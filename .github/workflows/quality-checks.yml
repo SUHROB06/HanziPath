@@ -34,3 +34,7 @@ jobs:
           npm run test:vocabulary
       - name: Build production bundle
         run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Test homepage
+        run: npm run test:e2e
