@@ -2491,20 +2491,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
 }
 .app[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #fff4ee;
-  --ink-soft: #f0d2c8;
-  --muted: #e0b3a8;
-  --paper: #3a1218;
-  --paper-light: #4c1620;
-  --surface: #5a1b28;
-  --line: #8a3a48;
-  --jade: #e15a48;
-  --jade-dark: #ffd0c4;
-  --jade-pale: #6e2432;
-  --seal: #e7c27a;
-  --seal-pale: #6a2834;
+  --ink: #f6f1e8;
+  --ink-soft: #d9cfc0;
+  --muted: #a89884;
+  --paper: #14110f;
+  --paper-light: #1b1714;
+  --surface: #221c18;
+  --line: #c6a15b;
+  --jade: #c44536;
+  --jade-dark: #f0d48a;
+  --jade-pale: #3a2420;
+  --seal: #c44536;
+  --seal-pale: #2a1c16;
   --gold: #e2b657;
-  --shadow-soft: 0 14px 36px rgba(40, 0, 8, .32);
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, .36);
 }
 .app .sidebar {
   background: var(--paper-light);
@@ -2576,21 +2576,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
 .app .study-footer .primary { background: var(--jade); color: #fff8ee; }
 .app .outline { color: var(--jade-dark); border-color: var(--line); background: var(--surface); }
 .app[data-theme="dark"] .sidebar {
-  background: linear-gradient(180deg, #5c1824 0%, #7a2030 58%, #4a121c 100%);
-  border-right-color: #a24a52;
+  background: #14110f;
+  border-right: 1px solid var(--gold);
 }
 .app[data-theme="dark"] .hero {
   border-color: var(--gold);
   background:
-    radial-gradient(circle at 82% 18%, rgba(226, 182, 87, .28) 0 7%, transparent 7.4%),
-    linear-gradient(108deg, #6e1a24 0%, #9a2434 52%, #c44536 100%);
+    radial-gradient(circle at 82% 18%, rgba(226, 182, 87, .16) 0 7%, transparent 7.4%),
+    linear-gradient(108deg, #1a120f 0%, #2a1814 100%);
 }
-.app[data-theme="dark"] .hero .float-card { background: rgba(36, 31, 26, .94); }
+.app[data-theme="dark"] .hero h1 em { color: var(--gold); }
+.app[data-theme="dark"] .hero .float-card { background: rgba(20, 17, 15, .94); }
 .app[data-theme="dark"] .hero .float-card span,
 .app[data-theme="dark"] .hero .float-card small { color: var(--ink); }
+.app[data-theme="dark"] .continue-card,
+.app[data-theme="dark"] .level-card.selected,
+.app[data-theme="dark"] .level-art {
+  background: var(--surface);
+  border-color: var(--gold);
+  color: var(--ink);
+}
 .app[data-theme="dark"] .exam-question .answer-option.selected,
 .app[data-theme="dark"] .exam-question .answer-option[aria-pressed="true"] {
-  background: #3a2620;
+  background: #3a2420;
   color: #f6f1e8;
-  border-color: #e15a48;
+  border-color: #c44536;
 }
