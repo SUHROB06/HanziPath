@@ -26,6 +26,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test learning and dictionary data
         run: npm run test:learning
+      - name: Test vocabulary keyset pagination
+        run: npm run test:pagination
       - name: Validate vocabulary assets and builder syntax
         run: |
           python -m py_compile scripts/build-vocabulary-catalog.py
