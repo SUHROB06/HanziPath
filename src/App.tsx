@@ -19,6 +19,7 @@ import {
   type LessonTemplate,
 } from './data/curriculum'
 import { hsk30LessonTemplates } from './data/hsk30Curriculum'
+import { hsk30WordsForCourseLevel } from './data/hsk30LevelDistribution'
 import { lessonVocabulary } from './data/lessonVocabulary'
 import {
   getStandardVersions,
@@ -30,6 +31,7 @@ import { emptyLearningProgress, mergeLearningProgress, type LearningProgressSnap
 import { adaptiveDifficulty, dueReviewIds, scheduleReview, type ReviewQuality, type ReviewState } from './data/spacedRepetition'
 import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictionaryQuality'
 import { uniqueLessonCards } from './data/lessonCards'
+import { isCourseMembershipEligible, splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
 import { examListeningBank } from './data/examListeningBank'
 import PersonalFlashCards from './components/PersonalFlashCards'
@@ -331,21 +333,14 @@ function localeMeaning(word: Word, locale: Locale): string {
 
 function wordsForCourseLevel(entries: Word[], system: CourseSystem, level: CourseLevel): Word[] {
   const membership = (word: Word) => system === '2.0' ? word.level20 : word.level30
-  const category = system === '3.0' && level >= 7 ? '7-9' : String(level)
-  const pool = entries.filter(word => !word.courseStage && String(membership(word) ?? '') === category)
+  const rawPool = system === '3.0'
+    ? hsk30WordsForCourseLevel(entries, level)
+    : entries.filter(word => !word.courseStage && String(membership(word) ?? '') === String(level))
+  // Unverified membership must never count as official course vocabulary.
+  const pool = rawPool.filter(word => isCourseMembershipEligible(word.membershipStatus))
   const authoredPool = entries.filter(word => word.courseStage === level && word.courseSystems?.includes(system))
 
-  if (system !== '3.0' || level < 7) return [...pool, ...authoredPool]
-
-  const ordered = [...pool].sort((a, b) => {
-    const left = `${a.hanzi}|${a.pinyin}`
-    const right = `${b.hanzi}|${b.pinyin}`
-    return left < right ? -1 : left > right ? 1 : 0
-  })
-
-  // CTI publishes one combined 7–9 membership band. These three slices are
-  // an in-house course sequence and do not change official membership.
-  return [...ordered.filter((_, index) => index % 3 === level - 7), ...authoredPool]
+  return [...pool, ...authoredPool]
 }
 
 function lessonWordAssignments(entries: Word[]): Record<string, Word[]> {
@@ -1058,16 +1053,19 @@ export default function App() {
 
     const loadReviewDataset = async () => {
       try {
-        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse] = await Promise.all([
+        const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse, glossCorrectionsResponse, hsk30ExamplesResponse, hsk20CedictResponse] = await Promise.all([
           fetch('/vocabulary-catalog-hsk30.json'),
           fetch('/vocabulary-catalog-hsk20.json'),
           fetch('/vocabulary-translations-ru-uz.json'),
           fetch('/vocabulary-examples-hsk20.json'),
+          fetch('/vocabulary-gloss-corrections-hsk30.json'),
+          fetch('/vocabulary-examples-hsk30-completion.json'),
+          fetch('/vocabulary-catalog-hsk20-cedict-overlay.json'),
         ])
 
         let entries: unknown[] = []
         if (hsk30Response.ok && hsk20Response.ok) {
-          const [hsk30Payload, hsk20Payload, translationsPayload, hsk20ExamplesPayload] = await Promise.all([
+          const [hsk30Payload, hsk20Payload, translationsPayload, hsk20ExamplesPayload, hsk20CedictPayload] = await Promise.all([
             hsk30Response.json() as Promise<{ entries?: unknown[] }>,
             hsk20Response.json() as Promise<{ entries?: unknown[] }>,
             translationsResponse.ok
@@ -1076,6 +1074,9 @@ export default function App() {
             hsk20ExamplesResponse.ok
               ? hsk20ExamplesResponse.json() as Promise<{ entries?: unknown[] }>
               : Promise.resolve({ entries: [] as unknown[] }),
+            hsk20CedictResponse.ok
+              ? hsk20CedictResponse.json() as Promise<{ entries?: unknown[]; overrides?: string[] }>
+              : Promise.resolve({ entries: [] as unknown[], overrides: [] as string[] }),
           ])
           const translationsByWordKey = new Map(
             (translationsPayload.entries ?? []).map((entry: any) => [entry.wordKey, entry]),
@@ -1083,7 +1084,15 @@ export default function App() {
           const hsk20ExamplesByWordKey = new Map(
             (hsk20ExamplesPayload.entries ?? []).map((entry: any) => [entry.wordKey, entry]),
           )
-          entries = [...(hsk30Payload.entries ?? []), ...(hsk20Payload.entries ?? [])].map((entry: any) => ({
+          const cedictOverrides = new Set(hsk20CedictPayload.overrides ?? [])
+          const hsk20BaseEntries = (hsk20Payload.entries ?? []).filter(
+            (entry: any) => !cedictOverrides.has(entry.wordKey),
+          )
+          entries = [
+            ...(hsk30Payload.entries ?? []),
+            ...hsk20BaseEntries,
+            ...(hsk20CedictPayload.entries ?? []),
+          ].map((entry: any) => ({
             ...(hsk20ExamplesByWordKey.get(entry.wordKey) ?? {}),
             ...entry,
             ...(translationsByWordKey.get(entry.wordKey) ?? {}),
@@ -1093,6 +1102,28 @@ export default function App() {
           if (!fallbackResponse.ok) throw new Error('Vocabulary catalogue could not be loaded.')
           const fallbackPayload = await fallbackResponse.json() as { entries?: unknown[] }
           entries = Array.isArray(fallbackPayload.entries) ? fallbackPayload.entries : []
+        }
+
+        if (glossCorrectionsResponse.ok) {
+          const correctionsPayload = await glossCorrectionsResponse.json() as { entries?: Array<{ wordKey: string; en: string; enStatus: string }> }
+          const correctionsByWordKey = new Map(
+            (correctionsPayload.entries ?? []).map(entry => [entry.wordKey, entry]),
+          )
+          entries = entries.map((entry: any) => ({
+            ...entry,
+            ...(correctionsByWordKey.get(entry.wordKey) ?? {}),
+          }))
+        }
+
+        if (hsk30ExamplesResponse.ok) {
+          const examplesPayload = await hsk30ExamplesResponse.json() as { entries?: Array<{ wordKey: string }> }
+          const examplesByWordKey = new Map(
+            (examplesPayload.entries ?? []).map(entry => [entry.wordKey, entry]),
+          )
+          entries = entries.map((entry: any) => ({
+            ...entry,
+            ...(examplesByWordKey.get(entry.wordKey) ?? {}),
+          }))
         }
 
         if (!cancelled && entries.length > 0) {
@@ -1713,15 +1744,13 @@ export default function App() {
         `${word.hanzi}|${normalizeDictionaryPinyin(word.pinyin)}`, word,
       ])).values()].filter(word => poolKeys.has(`${word.hanzi}|${normalizeDictionaryPinyin(word.pinyin)}`))
 
-      // Choose the smallest number of lessons that keeps every lesson at 15–25 words.
-      const unitCount = Math.ceil(orderedWords.length / 25)
-      const baseSize = Math.floor(orderedWords.length / unitCount)
-      const remainder = orderedWords.length % unitCount
+      // Keep blocks balanced: normally 15–25 words, with a single 26–30
+      // word block when splitting would create two underfilled lessons.
+      const lessonChunks = splitLessonWords(orderedWords)
+      const unitCount = lessonChunks.length
 
       for (let index = 0; index < unitCount; index += 1) {
-        const wordCount = baseSize + (index < remainder ? 1 : 0)
-        const start = index * baseSize + Math.min(index, remainder)
-        const chunk = orderedWords.slice(start, start + wordCount)
+        const chunk = lessonChunks[index]
         const firstTemplateIndex = Math.floor(index * baseLessons.length / unitCount)
         const lastTemplateIndex = Math.floor((index + 1) * baseLessons.length / unitCount)
         const groupedTemplates = unitCount <= baseLessons.length

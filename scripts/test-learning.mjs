@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { transform } from 'esbuild'
+import { build, transform } from 'esbuild'
+import { fileURLToPath } from 'node:url'
 
 async function loadTypeScriptModule(relativePath) {
   const source = await readFile(new URL(relativePath, import.meta.url), 'utf8')
@@ -8,7 +9,43 @@ async function loadTypeScriptModule(relativePath) {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
 }
 
+async function loadBundledTypeScriptModule(relativePath) {
+  const entryPoint = fileURLToPath(new URL(relativePath, import.meta.url))
+  const { outputFiles } = await build({
+    entryPoints: [entryPoint],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+    target: 'node18',
+  })
+  return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`)
+}
+
 const spaced = await loadTypeScriptModule('../src/data/spacedRepetition.ts')
+const hsk30Distribution = await loadTypeScriptModule('../src/data/hsk30LevelDistribution.ts')
+const officialAdvancedPool = Array.from({ length: 5623 }, (_, index) => ({
+  sourceEntryKey: `hsk30-L7-${index}`,
+  hanzi: `词${String(index).padStart(4, '0')}`,
+  pinyin: `ci2 ${index}`,
+  level30: 7,
+}))
+const advanced7 = hsk30Distribution.hsk30WordsForCourseLevel(officialAdvancedPool, 7)
+const advanced8 = hsk30Distribution.hsk30WordsForCourseLevel(officialAdvancedPool, 8)
+const advanced9 = hsk30Distribution.hsk30WordsForCourseLevel(officialAdvancedPool, 9)
+assert.deepEqual([advanced7.length, advanced8.length, advanced9.length], [1875, 1874, 1874])
+const advancedAssignments = [...advanced7, ...advanced8, ...advanced9]
+assert.equal(advancedAssignments.length, 5623, 'all official combined-band entries must be assigned')
+assert.equal(new Set(advancedAssignments.map(word => word.sourceEntryKey)).size, 5623, 'no advanced entry may be duplicated')
+assert.deepEqual(
+  new Set(advancedAssignments.map(word => word.sourceEntryKey)),
+  new Set(officialAdvancedPool.map(word => word.sourceEntryKey)),
+  'levels 7–9 must cover the complete official source pool',
+)
+assert.equal(hsk30Distribution.hsk30WordsForCourseLevel([
+  { hanzi: '一级', pinyin: 'yi1', level30: 1 },
+  { hanzi: '二级', pinyin: 'er4', level30: 2 },
+], 1).length, 1, 'levels 1–6 keep their exact numeric membership')
 const base = new Date('2026-11-17T10:00:00.000Z')
 
 const firstGood = spaced.scheduleReview(undefined, 'good', base)
@@ -62,10 +99,68 @@ assert.equal(lessonCards.uniqueLessonCards([
   { hanzi: '行', pinyin: 'háng' },
 ]).length, 2, 'different pronunciations must remain distinct')
 assert.equal(lessonCards.uniqueLessonCards(lessonWords).length, 24)
+
+const curriculum = await loadTypeScriptModule('../src/data/curriculum.ts')
+const hsk30Curriculum = await loadBundledTypeScriptModule('../src/data/hsk30Curriculum.ts')
+const hsk30Lessons = hsk30Curriculum.hsk30LessonTemplates
+const allLessonIds = new Set([
+  ...curriculum.lessonTemplates.map(lesson => lesson.id),
+  ...hsk30Lessons.map(lesson => lesson.id),
+])
+assert.equal(hsk30Lessons.length, 270, 'HSK 3.0 must contain 30 lessons for each of nine course stages')
+assert.equal(new Set(hsk30Lessons.map(lesson => lesson.id)).size, 270, 'HSK 3.0 lesson IDs must be unique')
+for (let level = 1; level <= 9; level += 1) {
+  const levelLessons = hsk30Lessons.filter(lesson => lesson.level === level)
+  assert.equal(levelLessons.length, 30, `HSK 3.0 level ${level} must contain 30 lessons`)
+  assert.equal(new Set(levelLessons.map(lesson => lesson.chapter)).size, 10)
+  for (let index = 0; index < levelLessons.length; index += 1) {
+    const lesson = levelLessons[index]
+    const chapter = Math.floor(index / 3) + 1
+    const part = (index % 3) + 1
+    assert.equal(lesson.chapter, chapter, `HSK 3.0 level ${level} chapter sequence must be contiguous`)
+    assert.equal(lesson.part, part, `HSK 3.0 level ${level} parts must follow 1–3 in each chapter`)
+    assert.equal(lesson.id, `hsk30-${level}-${chapter}-${part}`)
+    assert.equal(lesson.officialLevelCategory, level <= 6 ? String(level) : '7-9')
+    assert.ok(lesson.title && lesson.keywords.length > 0 && lesson.grammar?.pattern)
+  }
+}
+const lessonVocabularyModule = await loadTypeScriptModule('../src/data/lessonVocabulary.ts')
+const lessonVocabularyRows = lessonVocabularyModule.lessonVocabulary
+for (let level = 1; level <= 9; level += 1) {
+  const rowsForLevel = lessonVocabularyRows.filter(row => row.stage === level && row.systems.includes('3.0'))
+  assert.ok(rowsForLevel.length > 0, `HSK 3.0 level ${level} must have authored teaching vocabulary`)
+}
+assert.ok(lessonVocabularyRows.every(row => row.hanzi && row.pinyin && row.ru && row.en && row.uz))
+for (const row of lessonVocabularyRows) {
+  for (const lessonId of row.lessonIds ?? []) {
+    assert.ok(allLessonIds.has(lessonId), `lesson vocabulary references missing lesson ${lessonId}`)
+  }
+}
 assert.equal(lessonCards.uniqueLessonCards([
   { hanzi: '西安', pinyin: 'xī ān' },
   { hanzi: '西安', pinyin: 'xī' + String.fromCharCode(39) + 'ān' },
 ]).length, 2, 'syllable boundaries must not be collapsed')
+
+const lessonUnits = await loadTypeScriptModule('../src/data/lessonUnits.ts')
+assert.equal(lessonUnits.isCourseMembershipEligible('unverified'), false)
+assert.equal(lessonUnits.isCourseMembershipEligible('source_verified'), true)
+assert.equal(lessonUnits.isCourseMembershipEligible('verified'), true)
+assert.equal(lessonUnits.isCourseMembershipEligible(undefined), true)
+for (const size of [15, 25, 26, 27, 28, 29, 30, 31, 40, 50, 51, 75, 76, 100, 101, 250, 251]) {
+  const words = Array.from({ length: size }, (_, index) => ({ id: index }))
+  const chunks = lessonUnits.splitLessonWords(words)
+  assert.deepEqual(chunks.flat().map(word => word.id), words.map(word => word.id), `all ${size} words must be preserved in order`)
+  assert.equal(new Set(chunks.flat().map(word => word.id)).size, size, `no word may be duplicated for pool size ${size}`)
+  assert.ok(chunks.every(chunk => chunk.length <= 30), `no lesson may exceed 30 words for pool size ${size}`)
+  if (size >= 31) {
+    assert.ok(chunks.every(chunk => chunk.length >= 15 && chunk.length <= 25), `lesson blocks should contain 15–25 words for pool size ${size}`)
+  }
+}
+assert.deepEqual(lessonUnits.splitLessonWords([]), [])
+assert.equal(lessonUnits.splitLessonWords(Array.from({ length: 14 }, (_, index) => index)).length, 1)
+assert.deepEqual(lessonUnits.splitLessonWords(Array.from({ length: 26 }, (_, index) => index)).map(chunk => chunk.length), [26])
+assert.deepEqual(lessonUnits.splitLessonWords(Array.from({ length: 30 }, (_, index) => index)).map(chunk => chunk.length), [30])
+assert.deepEqual(lessonUnits.splitLessonWords(Array.from({ length: 31 }, (_, index) => index)).map(chunk => chunk.length), [16, 15])
 
 const personalQueue = await loadTypeScriptModule('../src/data/personalFlashcardQueue.ts')
 const queueCards = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
