@@ -2602,3 +2602,65 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
   color: #f6f1e8;
   border-color: #c44536;
 }
+
+/* Ink night, matched to the confirmed mockup: black ground, cinnabar action, gold frame. */
+.app[data-theme="dark"] {
+  --paper: #0e0c0b;
+  --paper-light: #14110f;
+  --surface: #1a1613;
+  --line: #c6a15b;
+  --jade: #b42318;
+  --jade-dark: #f6f1e8;
+  --jade-pale: #b42318;
+  --seal: #b42318;
+  --seal-pale: #241c16;
+  --gold: #e2b657;
+}
+.app[data-theme="dark"] .sidebar {
+  background: #100e0c;
+  border-right: 1px solid #c6a15b;
+}
+.app[data-theme="dark"] .brandmark {
+  color: #e2b657;
+  background: #100e0c;
+  border: 1px solid #e2b657;
+}
+.app[data-theme="dark"] .navitem.active,
+.app[data-theme="dark"] .sidebar .navitem.active {
+  color: #f6f1e8;
+  background: #b42318;
+}
+.app[data-theme="dark"] .navitem.active::before,
+.app[data-theme="dark"] .sidebar .navitem.active::before { background: #e2b657; }
+.app[data-theme="dark"] .hero {
+  border: 1px solid #c6a15b;
+  background: #100e0c;
+}
+.app[data-theme="dark"] .hero-photo { filter: brightness(.42) saturate(.7) contrast(1.05); }
+.app[data-theme="dark"] .hero-photo-shade {
+  background: linear-gradient(90deg, rgba(10, 8, 7, .92) 0%, rgba(10, 8, 7, .72) 42%, rgba(10, 8, 7, .28) 100%);
+}
+.app[data-theme="dark"] .hero h1,
+.app[data-theme="dark"] .hero .eyebrow,
+.app[data-theme="dark"] .hero p { color: #f6f1e8; }
+.app[data-theme="dark"] .hero h1 em { color: #e2b657; }
+.app[data-theme="dark"] .hero .primary,
+.app[data-theme="dark"] .primary {
+  background: #b42318;
+  color: #f6f1e8;
+  border: 1px solid #c6a15b;
+}
+.app[data-theme="dark"] .hero .primary:hover,
+.app[data-theme="dark"] .primary:hover { background: #8e1c14; color: #f6f1e8; }
+.app[data-theme="dark"] .hero-seal {
+  color: #e2b657;
+  border-color: #e2b657;
+  background: rgba(16, 14, 12, .55);
+}
+.app[data-theme="dark"] .quick-card,
+.app[data-theme="dark"] .panel,
+.app[data-theme="dark"] .continue-card {
+  background: #161310;
+  border-color: #c6a15b;
+}
+.app[data-theme="dark"] .quick-icon { color: #e2b657; background: transparent; }
