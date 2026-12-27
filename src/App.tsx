@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ErrorInfo, type FormEvent, type ReactNode } from 'react'
 import {
   BookOpen, Headphones, Layers, Target, ChartNoAxesColumnIncreasing,
   Languages, Search, Volume2, ChevronRight, Flame, Menu, X,
@@ -13,14 +13,12 @@ import {
   type Locale, type TranslationKey,
 } from './i18n'
 import {
-  lessonTemplates as hsk20LessonTemplates,
   type CourseSystem,
   type CourseLevel,
   type LessonTemplate,
 } from './data/curriculum'
-import { hsk30LessonTemplates } from './data/hsk30Curriculum'
 import { hsk30WordsForCourseLevel } from './data/hsk30LevelDistribution'
-import { lessonVocabulary } from './data/lessonVocabulary'
+import { loadStudyCatalog, type StudyCatalog } from './data/loadStudyCatalog'
 import {
   getStandardVersions,
   getVocabularyCatalog,
@@ -33,8 +31,21 @@ import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictio
 import { uniqueLessonCards } from './data/lessonCards'
 import { isCourseMembershipEligible, splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
-import { examListeningBank } from './data/examListeningBank'
-import PersonalFlashCards from './components/PersonalFlashCards'
+const loadPersonalFlashCards = () => import('./components/PersonalFlashCards')
+const PersonalFlashCards = lazy(loadPersonalFlashCards)
+
+class ChunkErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true }
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error(error, info.componentStack)
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 
 type System = '2.0' | '3.0'
 
@@ -197,44 +208,6 @@ const REVIEW_SCHEDULE_KEY = 'hanzipath.reviewSchedule'
 const DAILY_REVIEW_COUNT_KEY = 'hanzipath.dailyReviewCount'
 const DAILY_GOAL_WORDS_KEY = 'hanzipath.dailyGoalWords'
 
-const lessonTemplates = [...hsk20LessonTemplates, ...hsk30LessonTemplates]
-const originalLessonWords: Word[] = (() => {
-  const unique = new Map<string, Word>()
-
-  lessonVocabulary.forEach((entry, index) => {
-    const key = `${entry.stage}|${entry.hanzi}|${normalizeDictionaryPinyin(entry.pinyin)}`
-    const existing = unique.get(key)
-
-    if (existing) {
-      existing.courseSystems = [...new Set([
-        ...(existing.courseSystems ?? []),
-        ...entry.systems,
-      ])]
-      return
-    }
-
-    unique.set(key, {
-      sourceEntryKey: `hanzipath-course-${entry.stage}-${index + 1}`,
-      hanzi: entry.hanzi,
-      pinyin: entry.pinyin,
-      ru: entry.ru,
-      en: entry.en,
-      uz: entry.uz,
-      ruStatus: 'ai_draft_unverified',
-      uzStatus: 'ai_draft_unverified',
-      courseStage: entry.stage,
-      courseSystems: entry.systems,
-      level20: null,
-      level30: null,
-      example: '',
-      examplePinyin: '',
-      exampleRu: '',
-      exampleEn: '',
-    })
-  })
-
-  return [...unique.values()]
-})()
 
 const classroomDialogue = [
   {
@@ -343,7 +316,7 @@ function wordsForCourseLevel(entries: Word[], system: CourseSystem, level: Cours
   return [...pool, ...authoredPool]
 }
 
-function lessonWordAssignments(entries: Word[]): Record<string, Word[]> {
+function lessonWordAssignments(entries: Word[], lessonTemplates: LessonTemplate[]): Record<string, Word[]> {
   const assignments: Record<string, Word[]> = Object.fromEntries(
     lessonTemplates.map(lesson => [lesson.id, []]),
   )
@@ -476,7 +449,7 @@ function splitSentence(sentence: string, words: Word[]): string[] {
   return parts.length >= 3 ? parts : Array.from(text)
 }
 
-function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], locale: Locale, attemptSeed = Date.now()): ExamQuestion[] {
+function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], locale: Locale, lessonTemplates: LessonTemplate[], examListeningBank: StudyCatalog['examListeningBank'], attemptSeed = Date.now()): ExamQuestion[] {
   const format = examFormat(system, level)
   const standardValue = (word: Word) => system === '2.0' ? word.level20 : word.level30
   const uniqueWords = (items: Word[]) => [...new Map(items
@@ -996,6 +969,8 @@ export default function App() {
   const [databaseWords, setDatabaseWords] = useState<Word[] | null>(null)
   const [reviewWords, setReviewWords] = useState<Word[] | null>(null)
   const [catalogLoading, setCatalogLoading] = useState(false)
+  const [studyCatalog, setStudyCatalog] = useState<StudyCatalog | null>(null)
+  const [studyCatalogError, setStudyCatalogError] = useState(false)
   const [catalogError, setCatalogError] = useState(false)
 
   const authUserIdRef = useRef<string | null>(null)
@@ -1003,6 +978,18 @@ export default function App() {
   const dictionaryLegacyIdsRef = useRef<Map<string, string>>(new Map())
   const wordDialogRef = useRef<HTMLDialogElement>(null)
   const t = (key: TranslationKey) => translate(lang, key)
+
+  useEffect(() => {
+    let cancelled = false
+    loadStudyCatalog()
+      .then(catalog => {
+        if (!cancelled) setStudyCatalog(catalog)
+      })
+      .catch(() => {
+        if (!cancelled) setStudyCatalogError(true)
+      })
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     try { window.localStorage.setItem('hanzipath.theme', theme) } catch { /* Storage may be disabled. */ }
@@ -1629,8 +1616,11 @@ export default function App() {
       return
     }
     const email = authEmail.trim()
-    if (!email || (authMode !== 'reset' && authPassword.length < 6)) {
-      setAuthFeedback({ text: lang === 'ru' ? 'Введите email и пароль не короче 6 символов.' : 'Enter your email and a password of at least 6 characters.', kind: 'error' })
+    const minPassword = authMode === 'signup' ? 8 : 6
+    if (!email || (authMode !== 'reset' && authPassword.length < minPassword)) {
+      setAuthFeedback({ text: authMode === 'signup'
+        ? (lang === 'ru' ? 'Для регистрации нужен email и пароль не короче 8 символов.' : lang === 'uz' ? 'Ro‘yxatdan o‘tish uchun email va kamida 8 belgili parol kerak.' : 'Sign-up needs an email and a password of at least 8 characters.')
+        : (lang === 'ru' ? 'Введите email и пароль не короче 6 символов.' : lang === 'uz' ? 'Email va kamida 6 belgili parolni kiriting.' : 'Enter your email and a password of at least 6 characters.'), kind: 'error' })
       return
     }
     setAuthBusy(true)
@@ -1707,6 +1697,9 @@ export default function App() {
     else setNotice({ text: lang === 'ru' ? 'Вы вышли из аккаунта.' : 'You have signed out.', kind: 'success' })
   }
 
+  const lessonTemplates = studyCatalog?.lessonTemplates ?? []
+  const originalLessonWords = (studyCatalog?.originalLessonWords ?? []) as Word[]
+  const examListeningBank = studyCatalog?.examListeningBank ?? []
   const availableWords = databaseWords ?? (reviewWords?.length ? reviewWords : words)
   const currentWords = useMemo(() => vocabularyCollection === 'course'
     ? originalLessonWords.filter(word => word.courseSystems?.includes(system))
@@ -1723,7 +1716,7 @@ export default function App() {
   // Keep the eight demo dictionary entries out of course lessons. They are
   // examples for the HSK dictionary view and duplicate authored lesson words.
   const lessonEntries = [...(reviewWords?.length ? reviewWords : databaseWords ?? []), ...originalLessonWords]
-  const lessonAssignments = useMemo(() => lessonWordAssignments(lessonEntries), [lessonEntries])
+  const lessonAssignments = useMemo(() => lessonWordAssignments(lessonEntries, lessonTemplates), [lessonEntries, lessonTemplates])
   const expandedLessonData = useMemo(() => {
     const display: DisplayLesson[] = []
     const assignmentMap: Record<string, Word[]> = {}
@@ -2098,7 +2091,7 @@ export default function App() {
       })
       return
     }
-    const generated = examQuestions(examSystem, examLevel, sourceWords, lang)
+    const generated = examQuestions(examSystem, examLevel, sourceWords, lang, lessonTemplates, examListeningBank)
     if (generated.length === 0) {
       setNotice({
         text: lang === 'ru' ? 'Не удалось сформировать экзамен для этого уровня. Проверь загрузку словаря и уроков.' : lang === 'uz' ? 'Bu daraja uchun imtihon tuzilmadi. Lug‘at va darslar yuklanganini tekshiring.' : 'Could not generate this exam. Check that the vocabulary and lessons have loaded.',
@@ -2143,6 +2136,8 @@ export default function App() {
           className={`navitem ${section === i ? 'active' : ''}`}
           aria-label={t(key)}
           title={t(key)}
+          onMouseEnter={i === 3 ? () => { void loadPersonalFlashCards() } : undefined}
+          onFocus={i === 3 ? () => { void loadPersonalFlashCards() } : undefined}
           onClick={() => { setSection(i); setMenu(false) }}
         >
           {navIcons[i]}
@@ -2358,6 +2353,11 @@ export default function App() {
             <div><span className="kicker">{t('course.kicker')}</span><h2>{t('course.title')}</h2></div>
             <span className="demo-tag">HSK {courseSystem}</span>
           </div>
+          {studyCatalogError ? (
+            <p className="notice-text">{lang === 'ru' ? 'Не удалось загрузить уроки. Обновите страницу.' : lang === 'uz' ? 'Darslarni yuklab bo‘lmadi. Sahifani yangilang.' : 'Lessons could not be loaded. Refresh the page.'}</p>
+          ) : !studyCatalog ? (
+            <p className="notice-text">{lang === 'ru' ? 'Загружаем уроки…' : lang === 'uz' ? 'Darslar yuklanmoqda…' : 'Loading lessons…'}</p>
+          ) : null}
           <p className="notice-text">{t('course.intro')}</p>
 
           <div className="standard-switch" role="group" aria-label={t('vocab.system')}>
@@ -2769,9 +2769,13 @@ export default function App() {
           <p className="notice-text">{t('flashcards.notice')}</p>
           <div className="standard-switch personal-flashcards-tabs" role="tablist" aria-label={lang === 'ru' ? 'Режим карточек' : lang === 'uz' ? 'Kartochka rejimi' : 'Flashcard mode'}>
             <button type="button" role="tab" aria-selected={cardsMode === 'lesson'} className={cardsMode === 'lesson' ? 'selected' : ''} onClick={() => setCardsMode('lesson')}>{lang === 'ru' ? 'Карточки уроков' : lang === 'uz' ? 'Dars kartochkalari' : 'Lesson cards'}</button>
-            <button type="button" role="tab" aria-selected={cardsMode === 'personal'} className={cardsMode === 'personal' ? 'selected' : ''} onClick={() => setCardsMode('personal')}>Personal Flash Cards</button>
+            <button type="button" role="tab" aria-selected={cardsMode === 'personal'} className={cardsMode === 'personal' ? 'selected' : ''} onMouseEnter={() => { void loadPersonalFlashCards() }} onFocus={() => { void loadPersonalFlashCards() }} onClick={() => setCardsMode('personal')}>Personal Flash Cards</button>
           </div>
-          {cardsMode === 'personal' ? <PersonalFlashCards locale={lang}/> : <>
+          {cardsMode === 'personal' ? (
+            <ChunkErrorBoundary fallback={<p className="notice-text">{lang === 'ru' ? 'Не удалось загрузить карточки. Обновите страницу.' : lang === 'uz' ? 'Kartochkalarni yuklab bo‘lmadi. Sahifani yangilang.' : 'Cards could not be loaded. Refresh the page.'}</p>}>
+              <Suspense fallback={null}><PersonalFlashCards locale={lang}/></Suspense>
+            </ChunkErrorBoundary>
+          ) : <>
           <div className="filters study-filters">
             <label>{lang === 'ru' ? 'Стандарт' : lang === 'uz' ? 'Standart' : 'Standard'}
               <select value={cardsSystem} onChange={event => { setCardsSystem(event.target.value as CourseSystem); setCardsLevel(1); setCardsLessonId(''); setCardIndex(0); setShowAnswer(false) }}>
@@ -3134,7 +3138,7 @@ export default function App() {
           {authFeedback && <p className={`auth-feedback ${authFeedback.kind}`} role="status">{authFeedback.text}</p>}
           <form onSubmit={submitAuth}>
             <label>{lang === 'ru' ? 'Электронная почта' : 'Email'}<input type="email" autoComplete="email" required value={authEmail} onChange={event => setAuthEmail(event.target.value)} placeholder="name@example.com"/></label>
-            {authMode !== 'reset' && <label>{lang === 'ru' ? 'Пароль (минимум 6 символов)' : 'Password (at least 8 characters)'}<input type="password" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} minLength={6} required value={authPassword} onChange={event => setAuthPassword(event.target.value)} placeholder="••••••••"/></label>}
+            {authMode !== 'reset' && <label>{authMode === 'signup' ? (lang === 'ru' ? 'Пароль (минимум 8 символов)' : lang === 'uz' ? 'Parol (kamida 8 ta belgi)' : 'Password (at least 8 characters)') : (lang === 'ru' ? 'Пароль' : lang === 'uz' ? 'Parol' : 'Password')}<input type="password" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} minLength={authMode === 'signup' ? 8 : 6} required value={authPassword} onChange={event => setAuthPassword(event.target.value)} placeholder="••••••••"/></label>}
             <button className="primary auth-submit" disabled={authBusy} type="submit">{authBusy ? (lang === 'ru' ? 'Подождите…' : 'Please wait…') : authMode === 'signup' ? (lang === 'ru' ? 'Зарегистрироваться' : 'Create account') : authMode === 'reset' ? (lang === 'ru' ? 'Отправить ссылку' : 'Send reset link') : (lang === 'ru' ? 'Войти' : 'Sign in')}</button>
           </form>
           <div className="auth-switches">
