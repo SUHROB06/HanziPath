@@ -1616,8 +1616,11 @@ export default function App() {
       return
     }
     const email = authEmail.trim()
-    if (!email || (authMode !== 'reset' && authPassword.length < 6)) {
-      setAuthFeedback({ text: lang === 'ru' ? 'Введите email и пароль не короче 6 символов.' : 'Enter your email and a password of at least 6 characters.', kind: 'error' })
+    const minPassword = authMode === 'signup' ? 8 : 6
+    if (!email || (authMode !== 'reset' && authPassword.length < minPassword)) {
+      setAuthFeedback({ text: authMode === 'signup'
+        ? (lang === 'ru' ? 'Для регистрации нужен email и пароль не короче 8 символов.' : lang === 'uz' ? 'Ro‘yxatdan o‘tish uchun email va kamida 8 belgili parol kerak.' : 'Sign-up needs an email and a password of at least 8 characters.')
+        : (lang === 'ru' ? 'Введите email и пароль не короче 6 символов.' : lang === 'uz' ? 'Email va kamida 6 belgili parolni kiriting.' : 'Enter your email and a password of at least 6 characters.'), kind: 'error' })
       return
     }
     setAuthBusy(true)
@@ -3135,7 +3138,7 @@ export default function App() {
           {authFeedback && <p className={`auth-feedback ${authFeedback.kind}`} role="status">{authFeedback.text}</p>}
           <form onSubmit={submitAuth}>
             <label>{lang === 'ru' ? 'Электронная почта' : 'Email'}<input type="email" autoComplete="email" required value={authEmail} onChange={event => setAuthEmail(event.target.value)} placeholder="name@example.com"/></label>
-            {authMode !== 'reset' && <label>{lang === 'ru' ? 'Пароль (минимум 6 символов)' : 'Password (at least 8 characters)'}<input type="password" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} minLength={6} required value={authPassword} onChange={event => setAuthPassword(event.target.value)} placeholder="••••••••"/></label>}
+            {authMode !== 'reset' && <label>{authMode === 'signup' ? (lang === 'ru' ? 'Пароль (минимум 8 символов)' : lang === 'uz' ? 'Parol (kamida 8 ta belgi)' : 'Password (at least 8 characters)') : (lang === 'ru' ? 'Пароль' : lang === 'uz' ? 'Parol' : 'Password')}<input type="password" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} minLength={authMode === 'signup' ? 8 : 6} required value={authPassword} onChange={event => setAuthPassword(event.target.value)} placeholder="••••••••"/></label>}
             <button className="primary auth-submit" disabled={authBusy} type="submit">{authBusy ? (lang === 'ru' ? 'Подождите…' : 'Please wait…') : authMode === 'signup' ? (lang === 'ru' ? 'Зарегистрироваться' : 'Create account') : authMode === 'reset' ? (lang === 'ru' ? 'Отправить ссылку' : 'Send reset link') : (lang === 'ru' ? 'Войти' : 'Sign in')}</button>
           </form>
           <div className="auth-switches">
