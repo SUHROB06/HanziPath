@@ -1,0 +1,6022 @@
+{
+  "schema": "hanzipath/hsk20-cedict-overlay/v1",
+  "license": "CC BY-SA 4.0",
+  "sources": {
+    "membership": {
+      "repository": "marpalo/hsk-vocabulary-dataset",
+      "commit": "c24f2d32b6d03a39423eae871d3197df0df1edc8",
+      "description": "HSK 2.0 (2009) word-list membership and levels",
+      "license": "CC BY 4.0"
+    },
+    "definitions": {
+      "source": "CC-CEDICT",
+      "home": "https://cc-cedict.org",
+      "license": "CC BY-SA 4.0",
+      "attribution": "This overlay uses the CC-CEDICT full_definitions field distributed by Marpalo. Credit CC-CEDICT and retain CC BY-SA 4.0. The data is re-keyed to HanziPath word-reading IDs and reformatted."
+    }
+  },
+  "stats": {
+    "sourceRowsWithoutOfficialDefinitions": 145,
+    "sourceRowsWithCcedictDefinitions": 140,
+    "sourceRowsWithoutDefinitions": 5,
+    "uniqueCcedictWordReadings": 141,
+    "pinyinCorrectionCount": 9,
+    "totalOverlayEntries": 150
+  },
+  "overrides": [
+    "越|e4",
+    "忽略|hu1lue4",
+    "乐器|e4qi4",
+    "拨|ba2",
+    "巢穴|chao2e2",
+    "倔强|e2jiang4",
+    "掠夺|lue4duo2",
+    "岳母|e4mu3",
+    "战略|zhan4lue4"
+  ],
+  "pinyinCorrections": [
+    {
+      "hanzi": "越",
+      "from": "è",
+      "to": "yuè",
+      "sourceId": "5682",
+      "sourcePinyinNum": "yue4",
+      "preservedWordKey": "越|e4"
+    },
+    {
+      "hanzi": "忽略",
+      "from": "hūluè",
+      "to": "hūlüè",
+      "sourceId": "4280",
+      "sourcePinyinNum": "hu1lüe4",
+      "preservedWordKey": "忽略|hu1lue4"
+    },
+    {
+      "hanzi": "乐器",
+      "from": "èqì",
+      "to": "yuèqì",
+      "sourceId": "5743",
+      "sourcePinyinNum": "yue4qi4",
+      "preservedWordKey": "乐器|e4qi4"
+    },
+    {
+      "hanzi": "拨",
+      "from": "bá",
+      "to": "bō",
+      "sourceId": "5755",
+      "sourcePinyinNum": "bo1",
+      "preservedWordKey": "拨|ba2"
+    },
+    {
+      "hanzi": "巢穴",
+      "from": "cháoé",
+      "to": "cháoxué",
+      "sourceId": "5762",
+      "sourcePinyinNum": "chao2xue2",
+      "preservedWordKey": "巢穴|chao2e2"
+    },
+    {
+      "hanzi": "倔强",
+      "from": "éjiàng",
+      "to": "juéjiàng",
+      "sourceId": "5786",
+      "sourcePinyinNum": "jue2jiang4",
+      "preservedWordKey": "倔强|e2jiang4"
+    },
+    {
+      "hanzi": "掠夺",
+      "from": "luèduó",
+      "to": "lüèduó",
+      "sourceId": "4699",
+      "sourcePinyinNum": "lüe4duo2",
+      "preservedWordKey": "掠夺|lue4duo2"
+    },
+    {
+      "hanzi": "岳母",
+      "from": "èmǔ",
+      "to": "yuèmǔ",
+      "sourceId": "5859",
+      "sourcePinyinNum": "yue4mu3",
+      "preservedWordKey": "岳母|e4mu3"
+    },
+    {
+      "hanzi": "战略",
+      "from": "zhànluè",
+      "to": "zhànlüè",
+      "sourceId": "150",
+      "sourcePinyinNum": "zhan4lüe4",
+      "preservedWordKey": "战略|zhan4lue4"
+    }
+  ],
+  "unresolved": [
+    {
+      "sourceId": "1150",
+      "hanzi": "打篮球",
+      "level20": 2,
+      "reason": "No official_definitions and no CC-CEDICT full_definitions in the pinned source snapshot."
+    },
+    {
+      "sourceId": "1233",
+      "hanzi": "踢足球",
+      "level20": 2,
+      "reason": "No official_definitions and no CC-CEDICT full_definitions in the pinned source snapshot."
+    },
+    {
+      "sourceId": "1988",
+      "hanzi": "弹钢琴",
+      "level20": 4,
+      "reason": "No official_definitions and no CC-CEDICT full_definitions in the pinned source snapshot."
+    },
+    {
+      "sourceId": "2616",
+      "hanzi": "系领带",
+      "level20": 5,
+      "reason": "No official_definitions and no CC-CEDICT full_definitions in the pinned source snapshot."
+    },
+    {
+      "sourceId": "4805",
+      "hanzi": "纽扣儿",
+      "level20": 6,
+      "reason": "No official_definitions and no CC-CEDICT full_definitions in the pinned source snapshot."
+    }
+  ],
+  "entries": [
+    {
+      "sourceEntryKey": "hsk20-cedict:23:yi1si1bu4gou3",
+      "wordKey": "一丝不苟|yi1si1bu4gou3",
+      "hanzi": "一丝不苟",
+      "traditional": "一丝不苟",
+      "pinyin": "yīsībùgǒu",
+      "pinyinNum": "yi1si1bu4gou3",
+      "en": "not one thread loose (idiom); strictly according to the rules; meticulous; not one hair out of place",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "23"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "一丝不苟|yi1si1bu4gou3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:18:yi1ju3liang3de2",
+      "wordKey": "一举两得|yi1ju3liang3de2",
+      "hanzi": "一举两得",
+      "traditional": "一举两得",
+      "pinyin": "yījǔliǎngdé",
+      "pinyinNum": "yi1ju3liang3de2",
+      "en": "(lit.) one action, two gains (idiom); (fig.) two birds with one stone",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "18"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "一举两得|yi1ju3liang3de2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5615:yi1ru2ji4wang3",
+      "wordKey": "一如既往|yi1ru2ji4wang3",
+      "hanzi": "一如既往",
+      "traditional": "一如既往",
+      "pinyin": "yīrújìwǎng",
+      "pinyinNum": "yi1ru2ji4wang3",
+      "en": "(idiom) just as in the past; as before; continuing as always",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5615"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "一如既往|yi1ru2ji4wang3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:17:yi1fan1feng1shun4",
+      "wordKey": "一帆风顺|yi1fan1feng1shun4",
+      "hanzi": "一帆风顺",
+      "traditional": "一帆风顺",
+      "pinyin": "yīfānfēngshùn",
+      "pinyinNum": "yi1fan1feng1shun4",
+      "en": "propitious wind throughout the journey (idiom); plain sailing; to go smoothly; have a nice trip!",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "17"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "一帆风顺|yi1fan1feng1shun4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3:yi1mu4liao3ran2",
+      "wordKey": "一目了然|yi1mu4liao3ran2",
+      "hanzi": "一目了然",
+      "traditional": "一目了然",
+      "pinyin": "yīmùliǎorán",
+      "pinyinNum": "yi1mu4liao3ran2",
+      "en": "obvious at a glance (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "一目了然|yi1mu4liao3ran2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3651:bu4ke3si1yi4",
+      "wordKey": "不可思议|bu4ke3si1yi4",
+      "hanzi": "不可思议",
+      "traditional": "不可思议",
+      "pinyin": "bùkěsīyì",
+      "pinyinNum": "bu4ke3si1yi4",
+      "en": "(idiom) inconceivable; unimaginable; unfathomable",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3651"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不可思议|bu4ke3si1yi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:994:bu4ke4qi5",
+      "wordKey": "不客气|bu4ke4qi5",
+      "hanzi": "不客气",
+      "traditional": "不客气",
+      "pinyin": "bùkèqi",
+      "pinyinNum": "bu4 ke4 qi5",
+      "en": "you're welcome; don't mention it; impolite; rude; blunt",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 1,
+      "level30": null,
+      "level20Memberships": [
+        1
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "994"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不客气|bu4ke4qi5",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3637:bu4xie4yi1gu4",
+      "wordKey": "不屑一顾|bu4xie4yi1gu4",
+      "hanzi": "不屑一顾",
+      "traditional": "不屑一顾",
+      "pinyin": "bùxièyīgù",
+      "pinyinNum": "bu4xie4yi1gu4",
+      "en": "to disdain as beneath contempt (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3637"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不屑一顾|bu4xie4yi1gu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1608:bu4de2bu4",
+      "wordKey": "不得不|bu4de2bu4",
+      "hanzi": "不得不",
+      "traditional": "不得不",
+      "pinyin": "bùdébù",
+      "pinyinNum": "bu4 de2 bu4",
+      "en": "have no choice or option but to; cannot but; have to; can't help it; can't avoid",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1608"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不得不|bu4de2bu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3659:bu4ze2shou3duan4",
+      "wordKey": "不择手段|bu4ze2shou3duan4",
+      "hanzi": "不择手段",
+      "traditional": "不择手段",
+      "pinyin": "bùzéshǒuduàn",
+      "pinyinNum": "bu4ze2shou3duan4",
+      "en": "by fair means or foul; by hook or by crook; unscrupulously",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3659"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不择手段|bu4ze2shou3duan4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3656:bu4xiang1shang4xia4",
+      "wordKey": "不相上下|bu4xiang1shang4xia4",
+      "hanzi": "不相上下",
+      "traditional": "不相上下",
+      "pinyin": "bùxiāngshàngxià",
+      "pinyinNum": "bu4xiang1shang4xia4",
+      "en": "equally matched; about the same",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3656"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不相上下|bu4xiang1shang4xia4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2222:bu4nai4fan2",
+      "wordKey": "不耐烦|bu4nai4fan2",
+      "hanzi": "不耐烦",
+      "traditional": "不耐烦",
+      "pinyin": "bùnàifán",
+      "pinyinNum": "bu4 nai4 fan2",
+      "en": "impatient; to lose patience",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2222"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不耐烦|bu4nai4fan2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3657:bu4yan2er2yu4",
+      "wordKey": "不言而喻|bu4yan2er2yu4",
+      "hanzi": "不言而喻",
+      "traditional": "不言而喻",
+      "pinyin": "bùyánéryù",
+      "pinyinNum": "bu4yan2er2yu4",
+      "en": "(idiom) it goes without saying; it is self-evident",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3657"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "不言而喻|bu4yan2er2yu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:73:yu3ri4ju4zeng1",
+      "wordKey": "与日俱增|yu3ri4ju4zeng1",
+      "hanzi": "与日俱增",
+      "traditional": "与日俱增",
+      "pinyin": "yǔrìjùzēng",
+      "pinyinNum": "yu3ri4ju4zeng1",
+      "en": "to increase steadily; to grow with each passing day",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "73"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "与日俱增|yu3ri4ju4zeng1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3929:dong1zhang1xi1wang4",
+      "wordKey": "东张西望|dong1zhang1xi1wang4",
+      "hanzi": "东张西望",
+      "traditional": "东张西望",
+      "pinyin": "dōngzhāngxīwàng",
+      "pinyinNum": "dong1zhang1xi1wang4",
+      "en": "to look in all directions (idiom); to glance around",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3929"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "东张西望|dong1zhang1xi1wang4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3927:diu1san1la4si4",
+      "wordKey": "丢三落四|diu1san1la4si4",
+      "hanzi": "丢三落四",
+      "traditional": "丢三落四",
+      "pinyin": "diūsānlàsì",
+      "pinyinNum": "diu1san1la4si4",
+      "en": "forgetful; empty-headed",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3927"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "丢三落四|diu1san1la4si4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1240:wei4shen2me5",
+      "wordKey": "为什么|wei4shen2me5",
+      "hanzi": "为什么",
+      "traditional": "为什么",
+      "pinyin": "wèishénme",
+      "pinyinNum": "wei4 shen2 me5",
+      "en": "why?; for what reason?",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 2,
+      "level30": null,
+      "level20Memberships": [
+        2
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1240"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "为什么|wei4shen2me5",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4524:ju3shi4zhu3mu4",
+      "wordKey": "举世瞩目|ju3shi4zhu3mu4",
+      "hanzi": "举世瞩目",
+      "traditional": "举世瞩目",
+      "pinyin": "jǔshìzhǔmù",
+      "pinyinNum": "ju3shi4zhu3mu4",
+      "en": "to receive worldwide attention",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4524"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "举世瞩目|ju3shi4zhu3mu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4525:ju3zu2qing1zhong4",
+      "wordKey": "举足轻重|ju3zu2qing1zhong4",
+      "hanzi": "举足轻重",
+      "traditional": "举足轻重",
+      "pinyin": "jǔzúqīngzhòng",
+      "pinyinNum": "ju3zu2qing1zhong4",
+      "en": "to play a critical role (idiom); influential",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4525"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "举足轻重|ju3zu2qing1zhong4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:乐器:e4qi4",
+      "wordKey": "乐器|e4qi4",
+      "hanzi": "乐器",
+      "traditional": "乐器",
+      "pinyin": "yuèqì",
+      "pinyinNum": "yue4 qi4",
+      "en": "musical instrument; CL:件[jian4]",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-05230",
+        "dictionary:乐器|èqì"
+      ],
+      "sourceIds": [
+        "5743"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "乐器|yue4qi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:192:zheng1xian1kong3hou4",
+      "wordKey": "争先恐后|zheng1xian1kong3hou4",
+      "hanzi": "争先恐后",
+      "traditional": "争先恐后",
+      "pinyin": "zhēngxiānkǒnghòu",
+      "pinyinNum": "zheng1xian1kong3hou4",
+      "en": "(idiom) to compete to be first; to scramble to get ahead; to rush forward for fear of falling behind",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "192"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "争先恐后|zheng1xian1kong3hou4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5025:ren4zhong4dao4yuan3",
+      "wordKey": "任重道远|ren4zhong4dao4yuan3",
+      "hanzi": "任重道远",
+      "traditional": "任重道远",
+      "pinyin": "rènzhòngdàoyuǎn",
+      "pinyinNum": "ren4zhong4dao4yuan3",
+      "en": "a heavy load and a long road; fig. to bear heavy responsibilities through a long struggle (cf Confucian Analects, 8.7)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5025"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "任重道远|ren4zhong4dao4yuan3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:261:zhong4suo3zhou1zhi1",
+      "wordKey": "众所周知|zhong4suo3zhou1zhi1",
+      "hanzi": "众所周知",
+      "traditional": "众所周知",
+      "pinyin": "zhòngsuǒzhōuzhī",
+      "pinyinNum": "zhong4 suo3 zhou1 zhi1",
+      "en": "(idiom) as everyone knows; variant of 眾所周知|众所周知[zhong4 suo3 zhou1 zhi1]",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "261"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "众所周知|zhong4suo3zhou1zhi1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:58:you1sheng4lie4tai4",
+      "wordKey": "优胜劣汰|you1sheng4lie4tai4",
+      "hanzi": "优胜劣汰",
+      "traditional": "优胜劣汰",
+      "pinyin": "yōushèngliètài",
+      "pinyinNum": "you1sheng4lie4tai4",
+      "en": "(idiom) survival of the fittest",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "58"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "优胜劣汰|you1sheng4lie4tai4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5056:shang1nao3jin1",
+      "wordKey": "伤脑筋|shang1nao3jin1",
+      "hanzi": "伤脑筋",
+      "traditional": "伤脑筋",
+      "pinyin": "shāngnǎojīn",
+      "pinyinNum": "shang1 nao3 jin1",
+      "en": "to be a real headache; to find sth a real headache; to beat one's brains",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5056"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "伤脑筋|shang1nao3jin1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5789:kan3kan3er2tan2",
+      "wordKey": "侃侃而谈|kan3kan3er2tan2",
+      "hanzi": "侃侃而谈",
+      "traditional": "侃侃而谈",
+      "pinyin": "kǎnkǎnértán",
+      "pinyinNum": "kan3kan3er2tan2",
+      "en": "to speak frankly with assurance",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5789"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "侃侃而谈|kan3kan3er2tan2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4150:gong1bu4ying4qiu2",
+      "wordKey": "供不应求|gong1bu4ying4qiu2",
+      "hanzi": "供不应求",
+      "traditional": "供不应求",
+      "pinyin": "gōngbùyìngqiú",
+      "pinyinNum": "gong1 bu4 ying4 qiu2",
+      "en": "supply does not meet demand",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4150"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "供不应求|gong1bu4ying4qiu2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1848:lia3",
+      "wordKey": "俩|lia3",
+      "hanzi": "俩",
+      "traditional": "俩",
+      "pinyin": "liǎ",
+      "pinyinNum": "lia3",
+      "en": "two (colloquial equivalent of 兩個|两个); both; some",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1848"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "俩|lia3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1848:liang3",
+      "wordKey": "俩|liang3",
+      "hanzi": "俩",
+      "traditional": "俩",
+      "pinyin": "liǎng",
+      "pinyinNum": "liang3",
+      "en": "used in 伎倆|伎俩[ji4 liang3]",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1848"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "俩|liang3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:倔强:e2jiang4",
+      "wordKey": "倔强|e2jiang4",
+      "hanzi": "倔强",
+      "traditional": "倔强",
+      "pinyin": "juéjiàng",
+      "pinyinNum": "jue2 jiang4",
+      "en": "stubborn; obstinate; unbending",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-07674",
+        "dictionary:倔强|éjiàng"
+      ],
+      "sourceIds": [
+        "5786"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "倔强|jue2jiang4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4485:jing1jing1ye4ye4",
+      "wordKey": "兢兢业业|jing1jing1ye4ye4",
+      "hanzi": "兢兢业业",
+      "traditional": "兢兢业业",
+      "pinyin": "jīngjīngyèyè",
+      "pinyinNum": "jing1 jing1 ye4 ye4",
+      "en": "(idiom) conscientious; assiduous",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4485"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "兢兢业业|jing1jing1ye4ye4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4987:quan2li4yi3fu4",
+      "wordKey": "全力以赴|quan2li4yi3fu4",
+      "hanzi": "全力以赴",
+      "traditional": "全力以赴",
+      "pinyin": "quánlìyǐfù",
+      "pinyinNum": "quan2 li4 yi3 fu4",
+      "en": "(idiom) to make an all-out effort",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4987"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "全力以赴|quan2li4yi3fu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5514:xing4zhi4bo2bo2",
+      "wordKey": "兴致勃勃|xing4zhi4bo2bo2",
+      "hanzi": "兴致勃勃",
+      "traditional": "兴致勃勃",
+      "pinyin": "xìngzhìbóbó",
+      "pinyinNum": "xing4zhi4bo2bo2",
+      "en": "to become exhilarated (idiom); in high spirits; full of zest",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5514"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "兴致勃勃|xing4zhi4bo2bo2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5503:xing4gao1cai3lie4",
+      "wordKey": "兴高采烈|xing4gao1cai3lie4",
+      "hanzi": "兴高采烈",
+      "traditional": "兴高采烈",
+      "pinyin": "xìnggāocǎiliè",
+      "pinyinNum": "xing4gao1cai3lie4",
+      "en": "happy and excited (idiom); in high spirits; in great delight",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5503"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "兴高采烈|xing4gao1cai3lie4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:114:zai4jie1zai4li4",
+      "wordKey": "再接再厉|zai4jie1zai4li4",
+      "hanzi": "再接再厉",
+      "traditional": "再接再厉",
+      "pinyin": "zàijiēzàilì",
+      "pinyinNum": "zai4jie1zai4li4",
+      "en": "to continue the struggle (idiom); to persist; unremitting efforts",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "114"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "再接再厉|zai4jie1zai4li4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4567:ke4bu4rong2huan3",
+      "wordKey": "刻不容缓|ke4bu4rong2huan3",
+      "hanzi": "刻不容缓",
+      "traditional": "刻不容缓",
+      "pinyin": "kèbùrónghuǎn",
+      "pinyinNum": "ke4bu4rong2huan3",
+      "en": "to brook no delay; to demand immediate action",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4567"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "刻不容缓|ke4bu4rong2huan3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4639:li4suo3neng2ji2",
+      "wordKey": "力所能及|li4suo3neng2ji2",
+      "hanzi": "力所能及",
+      "traditional": "力所能及",
+      "pinyin": "lìsuǒnéngjí",
+      "pinyinNum": "li4 suo3 neng2 ji2",
+      "en": "as far as one's capabilities extend (idiom); to the best of one's ability; within one's powers",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4639"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "力所能及|li4suo3neng2ji2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4926:qian1fang1bai3ji4",
+      "wordKey": "千方百计|qian1fang1bai3ji4",
+      "hanzi": "千方百计",
+      "traditional": "千方百计",
+      "pinyin": "qiānfāngbǎijì",
+      "pinyinNum": "qian1fang1bai3ji4",
+      "en": "lit. thousand ways, a hundred plans (idiom); by every possible means",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4926"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "千方百计|qian1fang1bai3ji4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3516:ban4tu2er2fei4",
+      "wordKey": "半途而废|ban4tu2er2fei4",
+      "hanzi": "半途而废",
+      "traditional": "半途而废",
+      "pinyin": "bàntúérfèi",
+      "pinyinNum": "ban4tu2er2fei4",
+      "en": "to give up halfway (idiom); leave sth unfinished",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3516"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "半途而废|ban4tu2er2fei4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5806:nan2yuan2bei3zhe2",
+      "wordKey": "南辕北辙|nan2yuan2bei3zhe2",
+      "hanzi": "南辕北辙",
+      "traditional": "南辕北辙",
+      "pinyin": "nányuánběizhé",
+      "pinyinNum": "nan2yuan2bei3zhe2",
+      "en": "to act in a way that defeats one's purpose (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5806"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "南辕北辙|nan2yuan2bei3zhe2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3628:bo2da4jing1shen1",
+      "wordKey": "博大精深|bo2da4jing1shen1",
+      "hanzi": "博大精深",
+      "traditional": "博大精深",
+      "pinyin": "bódàjīngshēn",
+      "pinyinNum": "bo2da4jing1shen1",
+      "en": "(idiom) wide-ranging and profound",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3628"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "博大精深|bo2da4jing1shen1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1964:shou4bu4liao3",
+      "wordKey": "受不了|shou4bu4liao3",
+      "hanzi": "受不了",
+      "traditional": "受不了",
+      "pinyin": "shòubùliǎo",
+      "pinyinNum": "shou4 bu4 liao3",
+      "en": "unbearable; unable to endure; can't stand",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1964"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "受不了|shou4bu4liao3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4138:ge4shu1ji3jian4",
+      "wordKey": "各抒己见|ge4shu1ji3jian4",
+      "hanzi": "各抒己见",
+      "traditional": "各抒己见",
+      "pinyin": "gèshūjǐjiàn",
+      "pinyinNum": "ge4shu1ji3jian4",
+      "en": "everyone gives their own view",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4138"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "各抒己见|ge4shu1ji3jian4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4760:ming2fu4qi2shi2",
+      "wordKey": "名副其实|ming2fu4qi2shi2",
+      "hanzi": "名副其实",
+      "traditional": "名副其实",
+      "pinyin": "míngfùqíshí",
+      "pinyinNum": "ming2 fu4 qi2 shi2",
+      "en": "not just in name only, but also in reality (idiom); aptly named; worthy of the name",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4760"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "名副其实|ming2fu4qi2shi2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2836:ming2sheng4gu3ji4",
+      "wordKey": "名胜古迹|ming2sheng4gu3ji4",
+      "hanzi": "名胜古迹",
+      "traditional": "名胜古迹",
+      "pinyin": "míngshènggǔjì",
+      "pinyinNum": "ming2sheng4gu3ji4",
+      "en": "historical sites and scenic spots",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2836"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "名胜古迹|ming2sheng4gu3ji4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4276:hou4gu4zhi1you1",
+      "wordKey": "后顾之忧|hou4gu4zhi1you1",
+      "hanzi": "后顾之忧",
+      "traditional": "后顾之忧",
+      "pinyin": "hòugùzhīyōu",
+      "pinyinNum": "hou4 gu4 zhi1 you1",
+      "en": "fears of trouble in the rear (idiom); family worries (obstructing freedom of action); worries about the future consequences; often in negative expressions, meaning \"no worries about anything\"",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4276"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "后顾之忧|hou4gu4zhi1you1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5841:tun1tun1tu3tu3",
+      "wordKey": "吞吞吐吐|tun1tun1tu3tu3",
+      "hanzi": "吞吞吐吐",
+      "traditional": "吞吞吐吐",
+      "pinyin": "tūntūntǔtǔ",
+      "pinyinNum": "tun1tun1tu3tu3",
+      "en": "to hum and haw (idiom); to mumble as if hiding sth; to speak and break off, then start again; to hold sth back",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5841"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "吞吞吐吐|tun1tun1tu3tu3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5417:xi3wen2le4jian4",
+      "wordKey": "喜闻乐见|xi3wen2le4jian4",
+      "hanzi": "喜闻乐见",
+      "traditional": "喜闻乐见",
+      "pinyin": "xǐwénlèjiàn",
+      "pinyinNum": "xi3wen2le4jian4",
+      "en": "to love to hear and see (idiom); well received; to one's liking",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5417"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "喜闻乐见|xi3wen2le4jian4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4776:mo4shui3r5",
+      "wordKey": "墨水儿|mo4shui3r5",
+      "hanzi": "墨水儿",
+      "traditional": "墨水儿",
+      "pinyin": "mòshuǐr",
+      "pinyinNum": "mo4shui3r5",
+      "en": "erhua variant of 墨水[mo4 shui3]",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4776"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "墨水儿|mo4shui3r5",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5259:tian1lun2zhi1le4",
+      "wordKey": "天伦之乐|tian1lun2zhi1le4",
+      "hanzi": "天伦之乐",
+      "traditional": "天伦之乐",
+      "pinyin": "tiānlúnzhīlè",
+      "pinyinNum": "tian1lun2zhi1le4",
+      "en": "family love and joy; domestic bliss",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5259"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "天伦之乐|tian1lun2zhi1le4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5129:shi2shi4qiu2shi4",
+      "wordKey": "实事求是|shi2shi4qiu2shi4",
+      "hanzi": "实事求是",
+      "traditional": "实事求是",
+      "pinyin": "shíshìqiúshì",
+      "pinyinNum": "shi2shi4qiu2shi4",
+      "en": "lit. to seek truth from facts (idiom); fig. to be practical and realistic",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5129"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "实事求是|shi2shi4qiu2shi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4384:jia1yu4hu4xiao3",
+      "wordKey": "家喻户晓|jia1yu4hu4xiao3",
+      "hanzi": "家喻户晓",
+      "traditional": "家喻户晓",
+      "pinyin": "jiāyùhùxiǎo",
+      "pinyinNum": "jia1yu4hu4xiao3",
+      "en": "understood by everyone (idiom); well known; a household name",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4384"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "家喻户晓|jia1yu4hu4xiao3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5470:xiao3xin1yi4yi4",
+      "wordKey": "小心翼翼|xiao3xin1yi4yi4",
+      "hanzi": "小心翼翼",
+      "traditional": "小心翼翼",
+      "pinyin": "xiǎoxīnyìyì",
+      "pinyinNum": "xiao3xin1yi4yi4",
+      "en": "(idiom) cautious; careful; prudent",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5470"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "小心翼翼|xiao3xin1yi4yi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3694:ceng2chu1bu4qiong2",
+      "wordKey": "层出不穷|ceng2chu1bu4qiong2",
+      "hanzi": "层出不穷",
+      "traditional": "层出不穷",
+      "pinyin": "céngchūbùqióng",
+      "pinyinNum": "ceng2chu1bu4qiong2",
+      "en": "more and more emerge; innumerable succession; breeding like flies (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3694"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "层出不穷|ceng2chu1bu4qiong2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4906:qi3you3ci3li3",
+      "wordKey": "岂有此理|qi3you3ci3li3",
+      "hanzi": "岂有此理",
+      "traditional": "岂有此理",
+      "pinyin": "qǐyǒucǐlǐ",
+      "pinyinNum": "qi3 you3 ci3 li3",
+      "en": "how can this be so? (idiom); preposterous; ridiculous; absurd",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4906"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "岂有此理|qi3you3ci3li3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:岳母:e4mu3",
+      "wordKey": "岳母|e4mu3",
+      "hanzi": "岳母",
+      "traditional": "岳母",
+      "pinyin": "yuèmǔ",
+      "pinyinNum": "yue4 mu3",
+      "en": "wife's mother; mother-in-law",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-10470",
+        "dictionary:岳母|èmǔ"
+      ],
+      "sourceIds": [
+        "5859"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "岳母|yue4mu3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3798:chuan1liu2bu4xi1",
+      "wordKey": "川流不息|chuan1liu2bu4xi1",
+      "hanzi": "川流不息",
+      "traditional": "川流不息",
+      "pinyin": "chuānliúbùxī",
+      "pinyinNum": "chuan1liu2bu4xi1",
+      "en": "the stream flows without stopping (idiom); unending flow",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3798"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "川流不息|chuan1liu2bu4xi1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:巢穴:chao2e2",
+      "wordKey": "巢穴|chao2e2",
+      "hanzi": "巢穴",
+      "traditional": "巢穴",
+      "pinyin": "cháoxué",
+      "pinyinNum": "chao2xue2",
+      "en": "lair; nest; den; hideout",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-05863",
+        "dictionary:巢穴|cháoé"
+      ],
+      "sourceIds": [
+        "5762"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "巢穴|chao2xue2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3661:bu4zhi4",
+      "wordKey": "布置|bu4zhi4",
+      "hanzi": "布置",
+      "traditional": "布置",
+      "pinyin": "bùzhì",
+      "pinyinNum": "bu4 zhi4",
+      "en": "to arrange; to set up; to lay out; to assign (tasks, homework etc)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3661"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "布置|bu4zhi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5769:fei4qin3wang4shi2",
+      "wordKey": "废寝忘食|fei4qin3wang4shi2",
+      "hanzi": "废寝忘食",
+      "traditional": "废寝忘食",
+      "pinyin": "fèiqǐnwàngshí",
+      "pinyinNum": "fei4qin3wang4shi2",
+      "en": "(idiom) to skip one's sleep and meals; to be completely wrapped up in one's work",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5769"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "废寝忘食|fei4qin3wang4shi2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1814:kai1wan2xiao4",
+      "wordKey": "开玩笑|kai1wan2xiao4",
+      "hanzi": "开玩笑",
+      "traditional": "开玩笑",
+      "pinyin": "kāiwánxiào",
+      "pinyinNum": "kai1 wan2 xiao4",
+      "en": "to play a joke; to make fun of; to joke",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1814"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "开玩笑|kai1wan2xiao4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4211:gui1gen1dao4di3",
+      "wordKey": "归根到底|gui1gen1dao4di3",
+      "hanzi": "归根到底",
+      "traditional": "归根到底",
+      "pinyin": "guīgēndàodǐ",
+      "pinyinNum": "gui1gen1dao4di3",
+      "en": "after all; in the final analysis; ultimately",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4211"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "归根到底|gui1gen1dao4di3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3873:dang1wu4zhi1ji2",
+      "wordKey": "当务之急|dang1wu4zhi1ji2",
+      "hanzi": "当务之急",
+      "traditional": "当务之急",
+      "pinyin": "dāngwùzhījí",
+      "pinyinNum": "dang1 wu4 zhi1 ji2",
+      "en": "(idiom) top priority job; a matter of the greatest urgency",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3873"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "当务之急|dang1wu4zhi1ji2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3887:de2bu4chang2shi1",
+      "wordKey": "得不偿失|de2bu4chang2shi1",
+      "hanzi": "得不偿失",
+      "traditional": "得不偿失",
+      "pinyin": "débùchángshī",
+      "pinyinNum": "de2 bu4 chang2 shi1",
+      "en": "the gains do not make up for the losses (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3887"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "得不偿失|de2bu4chang2shi1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3889:de2tian1du2hou4",
+      "wordKey": "得天独厚|de2tian1du2hou4",
+      "hanzi": "得天独厚",
+      "traditional": "得天独厚",
+      "pinyin": "détiāndúhòu",
+      "pinyinNum": "de2 tian1 du2 hou4",
+      "en": "blessed by heaven (idiom); enjoying exceptional advantages; favored by nature",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3889"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "得天独厚|de2tian1du2hou4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5555:xun2xu4jian4jin4",
+      "wordKey": "循序渐进|xun2xu4jian4jin4",
+      "hanzi": "循序渐进",
+      "traditional": "循序渐进",
+      "pinyin": "xúnxùjiànjìn",
+      "pinyinNum": "xun2xu4jian4jin4",
+      "en": "in sequence, step by step (idiom); to make steady progress incrementally",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5555"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "循序渐进|xun2xu4jian4jin4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5345:wei1bu4zu2dao4",
+      "wordKey": "微不足道|wei1bu4zu2dao4",
+      "hanzi": "微不足道",
+      "traditional": "微不足道",
+      "pinyin": "wēibùzúdào",
+      "pinyinNum": "wei1 bu4 zu2 dao4",
+      "en": "(idiom) negligible; insignificant",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5345"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "微不足道|wei1bu4zu2dao4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5852:xin1gan1qing2yuan4",
+      "wordKey": "心甘情愿|xin1gan1qing2yuan4",
+      "hanzi": "心甘情愿",
+      "traditional": "心甘情愿",
+      "pinyin": "xīngānqíngyuàn",
+      "pinyinNum": "xin1gan1qing2yuan4",
+      "en": "delighted to (do sth, idiom); perfectly happy to do; most willing to do",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5852"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "心甘情愿|xin1gan1qing2yuan4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2970:ren3bu5zhu4",
+      "wordKey": "忍不住|ren3bu5zhu4",
+      "hanzi": "忍不住",
+      "traditional": "忍不住",
+      "pinyin": "rěnbuzhù",
+      "pinyinNum": "ren3 bu5 zhu4",
+      "en": "cannot help; unable to bear",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2970"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "忍不住|ren3bu5zhu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:忽略:hu1lue4",
+      "wordKey": "忽略|hu1lue4",
+      "hanzi": "忽略",
+      "traditional": "忽略",
+      "pinyin": "hūlüè",
+      "pinyinNum": "hu1 lu:e4",
+      "en": "to neglect; to overlook; to ignore",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-04157",
+        "dictionary:忽略|hūluè"
+      ],
+      "sourceIds": [
+        "4280"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "忽略|hu1lüe4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4360:ji2yu2qiu2cheng2",
+      "wordKey": "急于求成|ji2yu2qiu2cheng2",
+      "hanzi": "急于求成",
+      "traditional": "急于求成",
+      "pinyin": "jíyúqiúchéng",
+      "pinyinNum": "ji2yu2qiu2cheng2",
+      "en": "anxious for quick results (idiom); to demand instant success; impatient for result; impetuous",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4360"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "急于求成|ji2yu2qiu2cheng2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4352:ji2gong1jin4li4",
+      "wordKey": "急功近利|ji2gong1jin4li4",
+      "hanzi": "急功近利",
+      "traditional": "急功近利",
+      "pinyin": "jígōngjìnlì",
+      "pinyinNum": "ji2gong1jin4li4",
+      "en": "seeking instant benefit (idiom); shortsighted vision, looking only for fast return",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4352"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "急功近利|ji2gong1jin4li4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:339:zong3er2yan2zhi1",
+      "wordKey": "总而言之|zong3er2yan2zhi1",
+      "hanzi": "总而言之",
+      "traditional": "总而言之",
+      "pinyin": "zǒngéryánzhī",
+      "pinyinNum": "zong3er2yan2zhi1",
+      "en": "in short; in a word; in brief",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "339"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "总而言之|zong3er2yan2zhi1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4306:huang3ran2da4wu4",
+      "wordKey": "恍然大悟|huang3ran2da4wu4",
+      "hanzi": "恍然大悟",
+      "traditional": "恍然大悟",
+      "pinyin": "huǎngrándàwù",
+      "pinyinNum": "huang3ran2da4wu4",
+      "en": "(idiom) to suddenly realize; to suddenly see the light",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4306"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "恍然大悟|huang3ran2da4wu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5541:xuan2ya2qiao4bi4",
+      "wordKey": "悬崖峭壁|xuan2ya2qiao4bi4",
+      "hanzi": "悬崖峭壁",
+      "traditional": "悬崖峭壁",
+      "pinyin": "xuányáqiàobì",
+      "pinyinNum": "xuan2ya2qiao4bi4",
+      "en": "(idiom) sheer cliffs and precipitous rock faces",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5541"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "悬崖峭壁|xuan2ya2qiao4bi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5455:xiang3fang1she4fa3",
+      "wordKey": "想方设法|xiang3fang1she4fa3",
+      "hanzi": "想方设法",
+      "traditional": "想方设法",
+      "pinyin": "xiǎngfāngshèfǎ",
+      "pinyinNum": "xiang3fang1she4fa3",
+      "en": "to think up every possible method (idiom); to devise ways and means; to try this, that and the other",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5455"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "想方设法|xiang3fang1she4fa3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:战略:zhan4lue4",
+      "wordKey": "战略|zhan4lue4",
+      "hanzi": "战略",
+      "traditional": "战略",
+      "pinyin": "zhànlüè",
+      "pinyinNum": "zhan4 lu:e4",
+      "en": "strategy",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-10559",
+        "dictionary:战略|zhànluè"
+      ],
+      "sourceIds": [
+        "150"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "战略|zhan4lüe4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2341:da3jiao1dao4",
+      "wordKey": "打交道|da3jiao1dao4",
+      "hanzi": "打交道",
+      "traditional": "打交道",
+      "pinyin": "dǎjiāodào",
+      "pinyinNum": "da3 jiao1 dao4",
+      "en": "to come into contact with; to have dealings",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2341"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "打交道|da3jiao1dao4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2342:da3pen1ti4",
+      "wordKey": "打喷嚏|da3pen1ti4",
+      "hanzi": "打喷嚏",
+      "traditional": "打喷嚏",
+      "pinyin": "dǎpēntì",
+      "pinyinNum": "da3pen1ti4",
+      "en": "to sneeze",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2342"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "打喷嚏|da3pen1ti4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3841:da3guan1si5",
+      "wordKey": "打官司|da3guan1si5",
+      "hanzi": "打官司",
+      "traditional": "打官司",
+      "pinyin": "dǎguānsi",
+      "pinyinNum": "da3 guan1 si5",
+      "en": "to file a lawsuit; to sue; to dispute",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3841"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "打官司|da3guan1si5",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2344:da3zhao1hu5",
+      "wordKey": "打招呼|da3zhao1hu5",
+      "hanzi": "打招呼",
+      "traditional": "打招呼",
+      "pinyin": "dǎzhāohu",
+      "pinyinNum": "da3 zhao1 hu5",
+      "en": "to greet sb by word or action; to give prior notice",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2344"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "打招呼|da3zhao1hu5",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1000:da3dian4hua4",
+      "wordKey": "打电话|da3dian4hua4",
+      "hanzi": "打电话",
+      "traditional": "打电话",
+      "pinyin": "dǎdiànhuà",
+      "pinyinNum": "da3 dian4 hua4",
+      "en": "to make a telephone call",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 1,
+      "level30": null,
+      "level20Memberships": [
+        1
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1000"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "打电话|da3dian4hua4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3497:ba2miao2zhu4zhang3",
+      "wordKey": "拔苗助长|ba2miao2zhu4zhang3",
+      "hanzi": "拔苗助长",
+      "traditional": "拔苗助长",
+      "pinyin": "bámiáozhùzhǎng",
+      "pinyinNum": "ba2miao2zhu4zhang3",
+      "en": "to spoil things through excessive enthusiasm (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3497"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "拔苗助长|ba2miao2zhu4zhang3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:拨:ba2",
+      "wordKey": "拨|ba2",
+      "hanzi": "拨",
+      "traditional": "拨",
+      "pinyin": "bō",
+      "pinyinNum": "bo1",
+      "en": "to push aside with the hand, foot, a stick etc; to dial; to allocate; to set aside (money); to poke (the fire); to pluck (a string instrument); to turn round; classifier: group, batch",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-05674",
+        "dictionary:拨|bá"
+      ],
+      "sourceIds": [
+        "5755"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "拨|bo1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:掠夺:lue4duo2",
+      "wordKey": "掠夺|lue4duo2",
+      "hanzi": "掠夺",
+      "traditional": "掠夺",
+      "pinyin": "lüèduó",
+      "pinyinNum": "lu:e4 duo2",
+      "en": "to plunder; to rob",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-08099",
+        "dictionary:掠夺|luèduó"
+      ],
+      "sourceIds": [
+        "4699"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "掠夺|lüe4duo2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1690:fang4shu3jia4",
+      "wordKey": "放暑假|fang4shu3jia4",
+      "hanzi": "放暑假",
+      "traditional": "放暑假",
+      "pinyin": "fàngshǔjià",
+      "pinyinNum": "fang4shu3jia4",
+      "en": "to be on summer vacation",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1690"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "放暑假|fang4shu3jia4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:142:zhan3ding1jie2tie3",
+      "wordKey": "斩钉截铁|zhan3ding1jie2tie3",
+      "hanzi": "斩钉截铁",
+      "traditional": "斩钉截铁",
+      "pinyin": "zhǎndīngjiétiě",
+      "pinyinNum": "zhan3ding1jie2tie3",
+      "en": "(lit.) to chop the nail and slice the iron (idiom); (fig.) resolute and decisive; unhesitating; categorical",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "142"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "斩钉截铁|zhan3ding1jie2tie3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5484:xin1chen2dai4xie4",
+      "wordKey": "新陈代谢|xin1chen2dai4xie4",
+      "hanzi": "新陈代谢",
+      "traditional": "新陈代谢",
+      "pinyin": "xīnchéndàixiè",
+      "pinyinNum": "xin1chen2dai4xie4",
+      "en": "metabolism (biology); the new replaces the old (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5484"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "新陈代谢|xin1chen2dai4xie4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5384:wu2dong4yu2zhong1",
+      "wordKey": "无动于衷|wu2dong4yu2zhong1",
+      "hanzi": "无动于衷",
+      "traditional": "无动于衷",
+      "pinyin": "wúdòngyúzhōng",
+      "pinyinNum": "wu2dong4yu2zhong1",
+      "en": "aloof; indifferent; unconcerned",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5384"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无动于衷|wu2dong4yu2zhong1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5393:wu2wei1bu4zhi4",
+      "wordKey": "无微不至|wu2wei1bu4zhi4",
+      "hanzi": "无微不至",
+      "traditional": "无微不至",
+      "pinyin": "wúwēibùzhì",
+      "pinyinNum": "wu2wei1bu4zhi4",
+      "en": "in every possible way (idiom); meticulous",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5393"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无微不至|wu2wei1bu4zhi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5394:wu2you1wu2lü4",
+      "wordKey": "无忧无虑|wu2you1wu2lü4",
+      "hanzi": "无忧无虑",
+      "traditional": "无忧无虑",
+      "pinyin": "wúyōuwúlǜ",
+      "pinyinNum": "wu2you1wu2lü4",
+      "en": "(idiom) carefree; without worries",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5394"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无忧无虑|wu2you1wu2lü4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5390:wu2li3qu3nao4",
+      "wordKey": "无理取闹|wu2li3qu3nao4",
+      "hanzi": "无理取闹",
+      "traditional": "无理取闹",
+      "pinyin": "wúlǐqǔnào",
+      "pinyinNum": "wu2li3qu3nao4",
+      "en": "(idiom) to make trouble without reason; to be deliberately provocative",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5390"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无理取闹|wu2li3qu3nao4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5392:wu2qiong2wu2jin4",
+      "wordKey": "无穷无尽|wu2qiong2wu2jin4",
+      "hanzi": "无穷无尽",
+      "traditional": "无穷无尽",
+      "pinyin": "wúqióngwújìn",
+      "pinyinNum": "wu2qiong2wu2jin4",
+      "en": "(idiom) endless; boundless; infinite",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5392"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无穷无尽|wu2qiong2wu2jin4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5386:wu2jing1da3cai3",
+      "wordKey": "无精打采|wu2jing1da3cai3",
+      "hanzi": "无精打采",
+      "traditional": "无精打采",
+      "pinyin": "wújīngdǎcǎi",
+      "pinyinNum": "wu2jing1da3cai3",
+      "en": "dispirited and downcast (idiom); listless; in low spirits; washed out",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5386"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无精打采|wu2jing1da3cai3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5391:wu2neng2wei2li4",
+      "wordKey": "无能为力|wu2neng2wei2li4",
+      "hanzi": "无能为力",
+      "traditional": "无能为力",
+      "pinyin": "wúnéngwéilì",
+      "pinyinNum": "wu2 neng2 wei2 li4",
+      "en": "(idiom) powerless to do anything about it",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5391"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "无能为力|wu2neng2wei2li4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5027:ri4xin1yue4yi4",
+      "wordKey": "日新月异|ri4xin1yue4yi4",
+      "hanzi": "日新月异",
+      "traditional": "日新月异",
+      "pinyin": "rìxīnyuèyì",
+      "pinyinNum": "ri4xin1yue4yi4",
+      "en": "daily renewal, monthly change (idiom); every day sees new developments; rapid progress",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5027"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "日新月异|ri4xin1yue4yi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:66:you3tiao2bu4wen3",
+      "wordKey": "有条不紊|you3tiao2bu4wen3",
+      "hanzi": "有条不紊",
+      "traditional": "有条不紊",
+      "pinyin": "yǒutiáobùwěn",
+      "pinyinNum": "you3tiao2bu4wen3",
+      "en": "regular and thorough (idiom); methodically arranged",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "66"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "有条不紊|you3tiao2bu4wen3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:158:zhao1qi4peng2bo2",
+      "wordKey": "朝气蓬勃|zhao1qi4peng2bo2",
+      "hanzi": "朝气蓬勃",
+      "traditional": "朝气蓬勃",
+      "pinyin": "zhāoqìpéngbó",
+      "pinyinNum": "zhao1qi4peng2bo2",
+      "en": "full of youthful energy (idiom); vigorous; energetic; a bright spark",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "158"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "朝气蓬勃|zhao1qi4peng2bo2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4142:gen1shen1di4gu4",
+      "wordKey": "根深蒂固|gen1shen1di4gu4",
+      "hanzi": "根深蒂固",
+      "traditional": "根深蒂固",
+      "pinyin": "gēnshēndìgù",
+      "pinyinNum": "gen1shen1di4gu4",
+      "en": "deep-rooted (problem etc)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4142"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "根深蒂固|gen1shen1di4gu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5494:xin1xin1xiang4rong2",
+      "wordKey": "欣欣向荣|xin1xin1xiang4rong2",
+      "hanzi": "欣欣向荣",
+      "traditional": "欣欣向荣",
+      "pinyin": "xīnxīnxiàngróng",
+      "pinyinNum": "xin1xin1xiang4rong2",
+      "en": "(idiom) flourishing; thriving",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5494"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "欣欣向荣|xin1xin1xiang4rong2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4245:hao2wu2",
+      "wordKey": "毫无|hao2wu2",
+      "hanzi": "毫无",
+      "traditional": "毫无",
+      "pinyin": "háowú",
+      "pinyinNum": "hao2 wu2",
+      "en": "not in the least; to completely lack",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4245"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "毫无|hao2wu2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1049:mei2guan1xi5",
+      "wordKey": "没关系|mei2guan1xi5",
+      "hanzi": "没关系",
+      "traditional": "没关系",
+      "pinyin": "méiguānxi",
+      "pinyinNum": "mei2 guan1 xi5",
+      "en": "it doesn't matter",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 1,
+      "level30": null,
+      "level20Memberships": [
+        1
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1049"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "没关系|mei2guan1xi5",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4463:jin1jin1you3wei4",
+      "wordKey": "津津有味|jin1jin1you3wei4",
+      "hanzi": "津津有味",
+      "traditional": "津津有味",
+      "pinyin": "jīnjīnyǒuwèi",
+      "pinyinNum": "jin1jin1you3wei4",
+      "en": "with keen interest (idiom); with great pleasure; with gusto; eagerly",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4463"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "津津有味|jin1jin1you3wei4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5186:shuan4huo3guo1",
+      "wordKey": "涮火锅|shuan4huo3guo1",
+      "hanzi": "涮火锅",
+      "traditional": "涮火锅",
+      "pinyin": "shuànhuǒguō",
+      "pinyinNum": "shuan4huo3guo1",
+      "en": "see 涮鍋子|涮锅子[shuan4 guo1 zi5]",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5186"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "涮火锅|shuan4huo3guo1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5076:shen1qing2hou4yi4",
+      "wordKey": "深情厚谊|shen1qing2hou4yi4",
+      "hanzi": "深情厚谊",
+      "traditional": "深情厚谊",
+      "pinyin": "shēnqínghòuyì",
+      "pinyinNum": "shen1qing2hou4yi4",
+      "en": "deep friendship",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5076"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "深情厚谊|shen1qing2hou4yi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5242:tao1tao1bu4jue2",
+      "wordKey": "滔滔不绝|tao1tao1bu4jue2",
+      "hanzi": "滔滔不绝",
+      "traditional": "滔滔不绝",
+      "pinyin": "tāotāobùjué",
+      "pinyinNum": "tao1tao1bu4jue2",
+      "en": "(idiom) to produce a torrent of words; to talk on and on",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5242"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "滔滔不绝|tao1tao1bu4jue2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4936:qian2yi2mo4hua4",
+      "wordKey": "潜移默化|qian2yi2mo4hua4",
+      "hanzi": "潜移默化",
+      "traditional": "潜移默化",
+      "pinyin": "qiányímòhuà",
+      "pinyinNum": "qian2yi2mo4hua4",
+      "en": "imperceptible influence; to influence secretly",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4936"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "潜移默化|qian2yi2mo4hua4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5564:yan1hua1bao4zhu2",
+      "wordKey": "烟花爆竹|yan1hua1bao4zhu2",
+      "hanzi": "烟花爆竹",
+      "traditional": "烟花爆竹",
+      "pinyin": "yānhuābàozhú",
+      "pinyinNum": "yan1hua1bao4zhu2",
+      "en": "fireworks (i.e. pyrotechnic devices, not the display they produce)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5564"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "烟花爆竹|yan1hua1bao4zhu2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5006:re4lei4ying2kuang4",
+      "wordKey": "热泪盈眶|re4lei4ying2kuang4",
+      "hanzi": "热泪盈眶",
+      "traditional": "热泪盈眶",
+      "pinyin": "rèlèiyíngkuàng",
+      "pinyinNum": "re4lei4ying2kuang4",
+      "en": "eyes brimming with tears of excitement (idiom); extremely moved",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5006"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "热泪盈眶|re4lei4ying2kuang4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3478:ai4bu4shi4shou3",
+      "wordKey": "爱不释手|ai4bu4shi4shou3",
+      "hanzi": "爱不释手",
+      "traditional": "爱不释手",
+      "pinyin": "àibùshìshǒu",
+      "pinyinNum": "ai4 bu4 shi4 shou3",
+      "en": "(idiom) to like sth so much that one is reluctant to put it down; to find sth utterly irresistible",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3478"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "爱不释手|ai4bu4shi4shou3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5404:wu4mei3jia4lian2",
+      "wordKey": "物美价廉|wu4mei3jia4lian2",
+      "hanzi": "物美价廉",
+      "traditional": "物美价廉",
+      "pinyin": "wùměijiàlián",
+      "pinyinNum": "wu4mei3jia4lian2",
+      "en": "good quality and cheap; a bargain",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5404"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "物美价廉|wu4mei3jia4lian2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5797:lang2tun1hu3yan4",
+      "wordKey": "狼吞虎咽|lang2tun1hu3yan4",
+      "hanzi": "狼吞虎咽",
+      "traditional": "狼吞虎咽",
+      "pinyin": "lángtūnhǔyàn",
+      "pinyinNum": "lang2tun1hu3yan4",
+      "en": "to wolf down one's food (idiom); to devour ravenously; to gorge oneself",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5797"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "狼吞虎咽|lang2tun1hu3yan4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4630:li3suo3dang1ran2",
+      "wordKey": "理所当然|li3suo3dang1ran2",
+      "hanzi": "理所当然",
+      "traditional": "理所当然",
+      "pinyin": "lǐsuǒdāngrán",
+      "pinyinNum": "li3 suo3 dang1 ran2",
+      "en": "as it should be by rights (idiom); proper and to be expected as a matter of course; inevitable and right",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4630"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "理所当然|li3suo3dang1ran2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4631:li3zhi2qi4zhuang4",
+      "wordKey": "理直气壮|li3zhi2qi4zhuang4",
+      "hanzi": "理直气壮",
+      "traditional": "理直气壮",
+      "pinyin": "lǐzhíqìzhuàng",
+      "pinyinNum": "li3zhi2qi4zhuang4",
+      "en": "in the right and self-confident (idiom); bold and confident with justice on one's side; to have the courage of one's convictions; just and forceful",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4631"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "理直气壮|li3zhi2qi4zhuang4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1337:dian4zi3you2jian4",
+      "wordKey": "电子邮件|dian4zi3you2jian4",
+      "hanzi": "电子邮件",
+      "traditional": "电子邮件",
+      "pinyin": "diànzǐyóujiàn",
+      "pinyinNum": "dian4 zi3 you2 jian4",
+      "en": "email; CL:封[feng1],份[fen4]",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 3,
+      "level30": null,
+      "level20Memberships": [
+        3
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1337"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "电子邮件|dian4zi3you2jian4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4290:hua4she2tian1zu2",
+      "wordKey": "画蛇添足|hua4she2tian1zu2",
+      "hanzi": "画蛇添足",
+      "traditional": "画蛇添足",
+      "pinyin": "huàshétiānzú",
+      "pinyinNum": "hua4she2tian1zu2",
+      "en": "lit. draw legs on a snake (idiom); fig. to ruin the effect by adding sth superfluous; to overdo it",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4290"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "画蛇添足|hua4she2tian1zu2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5687:bai3fen1zhi1",
+      "wordKey": "百分之|bai3fen1zhi1",
+      "hanzi": "百分之",
+      "traditional": "百分之",
+      "pinyin": "bǎifēnzhī",
+      "pinyinNum": "bai3fen1zhi1",
+      "en": "percent",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5687"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "百分之|bai3fen1zhi1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5451:xiang1fu3xiang1cheng2",
+      "wordKey": "相辅相成|xiang1fu3xiang1cheng2",
+      "hanzi": "相辅相成",
+      "traditional": "相辅相成",
+      "pinyin": "xiāngfǔxiāngchéng",
+      "pinyinNum": "xiang1fu3xiang1cheng2",
+      "en": "(idiom) to complement one another",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5451"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "相辅相成|xiang1fu3xiang1cheng2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:217:zhi1zu2chang2le4",
+      "wordKey": "知足常乐|zhi1zu2chang2le4",
+      "hanzi": "知足常乐",
+      "traditional": "知足常乐",
+      "pinyin": "zhīzúchánglè",
+      "pinyinNum": "zhi1zu2chang2le4",
+      "en": "satisfied with what one has (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "217"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "知足常乐|zhi1zu2chang2le4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5800:li3shang4wang3lai2",
+      "wordKey": "礼尚往来|li3shang4wang3lai2",
+      "hanzi": "礼尚往来",
+      "traditional": "礼尚往来",
+      "pinyin": "lǐshàngwǎnglái",
+      "pinyinNum": "li3shang4wang3lai2",
+      "en": "lit. proper behavior is based on reciprocity (idiom); fig. to return politeness for politeness",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5800"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "礼尚往来|li3shang4wang3lai2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3739:chen4xin1ru2yi4",
+      "wordKey": "称心如意|chen4xin1ru2yi4",
+      "hanzi": "称心如意",
+      "traditional": "称心如意",
+      "pinyin": "chènxīnrúyì",
+      "pinyinNum": "chen4xin1ru2yi4",
+      "en": "(idiom) after one's own heart; gratifying; satisfactory; everything one could wish",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3739"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "称心如意|chen4xin1ru2yi4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4574:kong1qian2jue2hou4",
+      "wordKey": "空前绝后|kong1qian2jue2hou4",
+      "hanzi": "空前绝后",
+      "traditional": "空前绝后",
+      "pinyin": "kōngqiánjuéhòu",
+      "pinyinNum": "kong1qian2jue2hou4",
+      "en": "unprecedented and never to be duplicated; the first and the last; unmatched; unique",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4574"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "空前绝后|kong1qian2jue2hou4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4448:jie2jin4quan2li4",
+      "wordKey": "竭尽全力|jie2jin4quan2li4",
+      "hanzi": "竭尽全力",
+      "traditional": "竭尽全力",
+      "pinyin": "jiéjìnquánlì",
+      "pinyinNum": "jie2jin4quan2li4",
+      "en": "(idiom) to spare no effort; to do one's utmost",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4448"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "竭尽全力|jie2jin4quan2li4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4480:jing1da3xi4suan4",
+      "wordKey": "精打细算|jing1da3xi4suan4",
+      "hanzi": "精打细算",
+      "traditional": "精打细算",
+      "pinyin": "jīngdǎxìsuàn",
+      "pinyinNum": "jing1da3xi4suan4",
+      "en": "meticulous planning and careful accounting (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4480"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "精打细算|jing1da3xi4suan4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4494:jing1yi4qiu2jing1",
+      "wordKey": "精益求精|jing1yi4qiu2jing1",
+      "hanzi": "精益求精",
+      "traditional": "精益求精",
+      "pinyin": "jīngyìqiújīng",
+      "pinyinNum": "jing1 yi4 qiu2 jing1",
+      "en": "(idiom) to constantly seek to improve; to keep perfecting",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4494"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "精益求精|jing1yi4qiu2jing1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4696:luo4yi4bu4jue2",
+      "wordKey": "络绎不绝|luo4yi4bu4jue2",
+      "hanzi": "络绎不绝",
+      "traditional": "络绎不绝",
+      "pinyin": "luòyìbùjué",
+      "pinyinNum": "luo4yi4bu4jue2",
+      "en": "(idiom) continuously; in an endless stream",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4696"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "络绎不绝|luo4yi4bu4jue2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5290:tong3chou2jian1gu4",
+      "wordKey": "统筹兼顾|tong3chou2jian1gu4",
+      "hanzi": "统筹兼顾",
+      "traditional": "统筹兼顾",
+      "pinyin": "tǒngchóujiāngù",
+      "pinyinNum": "tong3chou2jian1gu4",
+      "en": "an overall plan taking into account all factors",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5290"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "统筹兼顾|tong3chou2jian1gu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4527:ju4jing1hui4shen2",
+      "wordKey": "聚精会神|ju4jing1hui4shen2",
+      "hanzi": "聚精会神",
+      "traditional": "聚精会神",
+      "pinyin": "jùjīnghuìshén",
+      "pinyinNum": "ju4jing1hui4shen2",
+      "en": "to concentrate one's attention (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4527"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "聚精会神|ju4jing1hui4shen2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5201:si4wu2ji4dan4",
+      "wordKey": "肆无忌惮|si4wu2ji4dan4",
+      "hanzi": "肆无忌惮",
+      "traditional": "肆无忌惮",
+      "pinyin": "sìwújìdàn",
+      "pinyinNum": "si4wu2ji4dan4",
+      "en": "absolutely unrestrained; unbridled; without the slightest scruple",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5201"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "肆无忌惮|si4wu2ji4dan4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:332:zi4li4geng1sheng1",
+      "wordKey": "自力更生|zi4li4geng1sheng1",
+      "hanzi": "自力更生",
+      "traditional": "自力更生",
+      "pinyin": "zìlìgēngshēng",
+      "pinyinNum": "zi4li4geng1sheng1",
+      "en": "regeneration through one's own effort (idiom); self-reliance",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "332"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "自力更生|zi4li4geng1sheng1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4588:ku3jin4gan1lai2",
+      "wordKey": "苦尽甘来|ku3jin4gan1lai2",
+      "hanzi": "苦尽甘来",
+      "traditional": "苦尽甘来",
+      "pinyin": "kǔjìngānlái",
+      "pinyinNum": "ku3jin4gan1lai2",
+      "en": "bitterness finishes, sweetness begins (idiom); the hard times are over, the good times just beginning",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4588"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "苦尽甘来|ku3jin4gan1lai2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4774:mo4ming2qi2miao4",
+      "wordKey": "莫名其妙|mo4ming2qi2miao4",
+      "hanzi": "莫名其妙",
+      "traditional": "莫名其妙",
+      "pinyin": "mòmíngqímiào",
+      "pinyinNum": "mo4 ming2 qi2 miao4",
+      "en": "(idiom) baffling; bizarre; without rhyme or reason; inexplicable",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4774"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "莫名其妙|mo4ming2qi2miao4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4411:jian4duo1shi2guang3",
+      "wordKey": "见多识广|jian4duo1shi2guang3",
+      "hanzi": "见多识广",
+      "traditional": "见多识广",
+      "pinyin": "jiànduōshíguǎng",
+      "pinyinNum": "jian4duo1shi2guang3",
+      "en": "(idiom) experienced and knowledgeable",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4411"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "见多识广|jian4duo1shi2guang3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5246:tao3jia4huan2jia4",
+      "wordKey": "讨价还价|tao3jia4huan2jia4",
+      "hanzi": "讨价还价",
+      "traditional": "讨价还价",
+      "pinyin": "tǎojiàhuánjià",
+      "pinyinNum": "tao3jia4huan2jia4",
+      "en": "to haggle over price; to bargain",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5246"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "讨价还价|tao3jia4huan2jia4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3073:shuo1bu5ding4",
+      "wordKey": "说不定|shuo1bu5ding4",
+      "hanzi": "说不定",
+      "traditional": "说不定",
+      "pinyin": "shuōbudìng",
+      "pinyinNum": "shuo1 bu5 ding4",
+      "en": "can't say for sure; maybe",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 5,
+      "level30": null,
+      "level20Memberships": [
+        5
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3073"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "说不定|shuo1bu5ding4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20:越:e4",
+      "wordKey": "越|e4",
+      "hanzi": "越",
+      "traditional": "越",
+      "pinyin": "yuè",
+      "pinyinNum": "yue4",
+      "en": "generic word for peoples or states of south China or south Asia at different historical periods; abbr. for Vietnam 越南; to exceed; to climb over; to surpass; the more... the more",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 3,
+      "level30": null,
+      "level20Memberships": [
+        3
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [
+        "review-row-00958",
+        "dictionary:越|è"
+      ],
+      "sourceIds": [
+        "5682"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "越|yue4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4912:qi4jin1wei2zhi3",
+      "wordKey": "迄今为止|qi4jin1wei2zhi3",
+      "hanzi": "迄今为止",
+      "traditional": "迄今为止",
+      "pinyin": "qìjīnwéizhǐ",
+      "pinyinNum": "qi4jin1wei2zhi3",
+      "en": "so far; up to now; still (not)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4912"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "迄今为止|qi4jin1wei2zhi3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4876:po4bu4ji2dai4",
+      "wordKey": "迫不及待|po4bu4ji2dai4",
+      "hanzi": "迫不及待",
+      "traditional": "迫不及待",
+      "pinyin": "pòbùjídài",
+      "pinyinNum": "po4 bu4 ji2 dai4",
+      "en": "(idiom) unable to hold oneself back; eager to do sth without delay",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4876"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "迫不及待|po4bu4ji2dai4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5283:tong1huo4peng2zhang4",
+      "wordKey": "通货膨胀|tong1huo4peng2zhang4",
+      "hanzi": "通货膨胀",
+      "traditional": "通货膨胀",
+      "pinyin": "tōnghuòpéngzhàng",
+      "pinyinNum": "tong1huo4peng2zhang4",
+      "en": "inflation",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5283"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "通货膨胀|tong1huo4peng2zhang4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5783:jin3shang4tian1hua1",
+      "wordKey": "锦上添花|jin3shang4tian1hua1",
+      "hanzi": "锦上添花",
+      "traditional": "锦上添花",
+      "pinyin": "jǐnshàngtiānhuā",
+      "pinyinNum": "jin3shang4tian1hua1",
+      "en": "(lit.) to add flowers to brocade (idiom); (fig.) to make sth good even better; to add an extra (often nonessential) benefit or embellishment",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5783"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "锦上添花|jin3shang4tian1hua1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4944:qie4er2bu4she3",
+      "wordKey": "锲而不舍|qie4er2bu4she3",
+      "hanzi": "锲而不舍",
+      "traditional": "锲而不舍",
+      "pinyin": "qièérbùshě",
+      "pinyinNum": "qie4er2bu4she3",
+      "en": "to chip away at a task and not abandon it (idiom); to chisel away at sth; to persevere; unflagging efforts",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4944"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "锲而不舍|qie4er2bu4she3",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4789:nan2neng2ke3gui4",
+      "wordKey": "难能可贵|nan2neng2ke3gui4",
+      "hanzi": "难能可贵",
+      "traditional": "难能可贵",
+      "pinyin": "nánnéngkěguì",
+      "pinyinNum": "nan2neng2ke3gui4",
+      "en": "rare and precious; valuable; remarkable",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4789"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "难能可贵|nan2neng2ke3gui4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5549:xue3shang4jia1shuang1",
+      "wordKey": "雪上加霜|xue3shang4jia1shuang1",
+      "hanzi": "雪上加霜",
+      "traditional": "雪上加霜",
+      "pinyin": "xuěshàngjiāshuāng",
+      "pinyinNum": "xue3shang4jia1shuang1",
+      "en": "(idiom) to make matters even worse; to add insult to injury",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5549"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "雪上加霜|xue3shang4jia1shuang1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:1443:mian4tiao2",
+      "wordKey": "面条|mian4tiao2",
+      "hanzi": "面条",
+      "traditional": "面条",
+      "pinyin": "miàntiáo",
+      "pinyinNum": "mian4tiao2",
+      "en": "noodles",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 2,
+      "level30": null,
+      "level20Memberships": [
+        2
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "1443"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "面条|mian4tiao2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4068:feng1tu3ren2qing2",
+      "wordKey": "风土人情|feng1tu3ren2qing2",
+      "hanzi": "风土人情",
+      "traditional": "风土人情",
+      "pinyin": "fēngtǔrénqíng",
+      "pinyinNum": "feng1tu3ren2qing2",
+      "en": "local conditions and customs (idiom)",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4068"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "风土人情|feng1tu3ren2qing2",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4031:fei1qin2zou3shou4",
+      "wordKey": "飞禽走兽|fei1qin2zou3shou4",
+      "hanzi": "飞禽走兽",
+      "traditional": "飞禽走兽",
+      "pinyin": "fēiqínzǒushòu",
+      "pinyinNum": "fei1qin2zou3shou4",
+      "en": "(idiom) birds and animals",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4031"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "飞禽走兽|fei1qin2zou3shou4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:3527:bao3jing1cang1sang1",
+      "wordKey": "饱经沧桑|bao3jing1cang1sang1",
+      "hanzi": "饱经沧桑",
+      "traditional": "饱经沧桑",
+      "pinyin": "bǎojīngcāngsāng",
+      "pinyinNum": "bao3jing1cang1sang1",
+      "en": "having lived through many changes",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "3527"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "饱经沧桑|bao3jing1cang1sang1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:2480:gao1su4gong1lu4",
+      "wordKey": "高速公路|gao1su4gong1lu4",
+      "hanzi": "高速公路",
+      "traditional": "高速公路",
+      "pinyin": "gāosùgōnglù",
+      "pinyinNum": "gao1 su4 gong1 lu4",
+      "en": "expressway; highway; freeway",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 4,
+      "level30": null,
+      "level20Memberships": [
+        4
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "2480"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "高速公路|gao1su4gong1lu4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:5857:ya1que4wu2sheng1",
+      "wordKey": "鸦雀无声|ya1que4wu2sheng1",
+      "hanzi": "鸦雀无声",
+      "traditional": "鸦雀无声",
+      "pinyin": "yāquèwúshēng",
+      "pinyinNum": "ya1que4wu2sheng1",
+      "en": "lit. crow and peacock make no sound; absolute silence (idiom); not a single voice can be heard; absolute silence",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "5857"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "鸦雀无声|ya1que4wu2sheng1",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    },
+    {
+      "sourceEntryKey": "hsk20-cedict:4894:qi2xin1xie2li4",
+      "wordKey": "齐心协力|qi2xin1xie2li4",
+      "hanzi": "齐心协力",
+      "traditional": "齐心协力",
+      "pinyin": "qíxīnxiélì",
+      "pinyinNum": "qi2xin1xie2li4",
+      "en": "to work with a common purpose (idiom); to make concerted efforts; to pull together; to work as one",
+      "enStatus": "source_verified",
+      "membershipStatus": "source_verified",
+      "level20": 6,
+      "level30": null,
+      "level20Memberships": [
+        6
+      ],
+      "level30Memberships": [],
+      "partOfSpeech": [],
+      "ru": "",
+      "uz": null,
+      "ruStatus": "missing_translation",
+      "uzStatus": "missing_translation",
+      "translationSource": "",
+      "translationLicense": "",
+      "frequencyRank": null,
+      "legacyIds": [],
+      "sourceIds": [
+        "4894"
+      ],
+      "definitionAttribution": [
+        {
+          "source": "CC-CEDICT",
+          "sourceKey": "齐心协力|qi2xin1xie2li4",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "membershipSource": "HSK 2.0 (2009) word list, Marpalo",
+      "definitionSource": "CC-CEDICT",
+      "dataLicense": "CC BY-SA 4.0"
+    }
+  ]
+}
