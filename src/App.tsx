@@ -1,5 +1,5 @@
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ErrorInfo, type FormEvent, type ReactNode } from 'react'
 import {
   BookOpen, Headphones, Layers, Target, ChartNoAxesColumnIncreasing,
   Languages, Search, Volume2, ChevronRight, Flame, Menu, X,
@@ -31,7 +31,21 @@ import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictio
 import { uniqueLessonCards } from './data/lessonCards'
 import { isCourseMembershipEligible, splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
-const PersonalFlashCards = lazy(() => import('./components/PersonalFlashCards'))
+const loadPersonalFlashCards = () => import('./components/PersonalFlashCards')
+const PersonalFlashCards = lazy(loadPersonalFlashCards)
+
+class ChunkErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true }
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error(error, info.componentStack)
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 
 type System = '2.0' | '3.0'
 
@@ -956,6 +970,7 @@ export default function App() {
   const [reviewWords, setReviewWords] = useState<Word[] | null>(null)
   const [catalogLoading, setCatalogLoading] = useState(false)
   const [studyCatalog, setStudyCatalog] = useState<StudyCatalog | null>(null)
+  const [studyCatalogError, setStudyCatalogError] = useState(false)
   const [catalogError, setCatalogError] = useState(false)
 
   const authUserIdRef = useRef<string | null>(null)
@@ -966,9 +981,13 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false
-    loadStudyCatalog().then(catalog => {
-      if (!cancelled) setStudyCatalog(catalog)
-    })
+    loadStudyCatalog()
+      .then(catalog => {
+        if (!cancelled) setStudyCatalog(catalog)
+      })
+      .catch(() => {
+        if (!cancelled) setStudyCatalogError(true)
+      })
     return () => { cancelled = true }
   }, [])
 
@@ -2114,6 +2133,8 @@ export default function App() {
           className={`navitem ${section === i ? 'active' : ''}`}
           aria-label={t(key)}
           title={t(key)}
+          onMouseEnter={i === 3 ? () => { void loadPersonalFlashCards() } : undefined}
+          onFocus={i === 3 ? () => { void loadPersonalFlashCards() } : undefined}
           onClick={() => { setSection(i); setMenu(false) }}
         >
           {navIcons[i]}
@@ -2329,7 +2350,11 @@ export default function App() {
             <div><span className="kicker">{t('course.kicker')}</span><h2>{t('course.title')}</h2></div>
             <span className="demo-tag">HSK {courseSystem}</span>
           </div>
-          {!studyCatalog && <p className="notice-text">{lang === 'ru' ? 'Загружаем уроки…' : lang === 'uz' ? 'Darslar yuklanmoqda…' : 'Loading lessons…'}</p>}
+          {studyCatalogError ? (
+            <p className="notice-text">{lang === 'ru' ? 'Не удалось загрузить уроки. Обновите страницу.' : lang === 'uz' ? 'Darslarni yuklab bo‘lmadi. Sahifani yangilang.' : 'Lessons could not be loaded. Refresh the page.'}</p>
+          ) : !studyCatalog ? (
+            <p className="notice-text">{lang === 'ru' ? 'Загружаем уроки…' : lang === 'uz' ? 'Darslar yuklanmoqda…' : 'Loading lessons…'}</p>
+          ) : null}
           <p className="notice-text">{t('course.intro')}</p>
 
           <div className="standard-switch" role="group" aria-label={t('vocab.system')}>
@@ -2741,9 +2766,13 @@ export default function App() {
           <p className="notice-text">{t('flashcards.notice')}</p>
           <div className="standard-switch personal-flashcards-tabs" role="tablist" aria-label={lang === 'ru' ? 'Режим карточек' : lang === 'uz' ? 'Kartochka rejimi' : 'Flashcard mode'}>
             <button type="button" role="tab" aria-selected={cardsMode === 'lesson'} className={cardsMode === 'lesson' ? 'selected' : ''} onClick={() => setCardsMode('lesson')}>{lang === 'ru' ? 'Карточки уроков' : lang === 'uz' ? 'Dars kartochkalari' : 'Lesson cards'}</button>
-            <button type="button" role="tab" aria-selected={cardsMode === 'personal'} className={cardsMode === 'personal' ? 'selected' : ''} onClick={() => setCardsMode('personal')}>Personal Flash Cards</button>
+            <button type="button" role="tab" aria-selected={cardsMode === 'personal'} className={cardsMode === 'personal' ? 'selected' : ''} onMouseEnter={() => { void loadPersonalFlashCards() }} onFocus={() => { void loadPersonalFlashCards() }} onClick={() => setCardsMode('personal')}>Personal Flash Cards</button>
           </div>
-          {cardsMode === 'personal' ? <Suspense fallback={<p className="notice-text">{lang === 'ru' ? 'Загружаем карточки…' : lang === 'uz' ? 'Kartochkalar yuklanmoqda…' : 'Loading cards…'}</p>}><PersonalFlashCards locale={lang}/></Suspense> : <>
+          {cardsMode === 'personal' ? (
+            <ChunkErrorBoundary fallback={<p className="notice-text">{lang === 'ru' ? 'Не удалось загрузить карточки. Обновите страницу.' : lang === 'uz' ? 'Kartochkalarni yuklab bo‘lmadi. Sahifani yangilang.' : 'Cards could not be loaded. Refresh the page.'}</p>}>
+              <Suspense fallback={null}><PersonalFlashCards locale={lang}/></Suspense>
+            </ChunkErrorBoundary>
+          ) : <>
           <div className="filters study-filters">
             <label>{lang === 'ru' ? 'Стандарт' : lang === 'uz' ? 'Standart' : 'Standard'}
               <select value={cardsSystem} onChange={event => { setCardsSystem(event.target.value as CourseSystem); setCardsLevel(1); setCardsLessonId(''); setCardIndex(0); setShowAnswer(false) }}>
