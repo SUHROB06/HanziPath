@@ -434,324 +434,44 @@ function partSummary(sections: number[]): string {
   return sections.join(' + ')
 }
 
-function splitSentence(sentence: string, words: Word[]): string[] {
-  const text = sentence.replace(/[，。！？、,.!?]/g, '')
-  const vocabulary = [...new Set(words.map(word => word.hanzi).filter(Boolean))]
-    .sort((a, b) => b.length - a.length)
-  const parts: string[] = []
-  let position = 0
-
-  while (position < text.length) {
-    const match = vocabulary.find(entry => text.startsWith(entry, position))
-    if (match) {
-      parts.push(match)
-      position += match.length
-    } else {
-      parts.push(text[position])
-      position += 1
-    }
-  }
-
-  return parts.length >= 3 ? parts : Array.from(text)
-}
-
 function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], locale: Locale, lessonTemplates: LessonTemplate[], examListeningBank: StudyCatalog['examListeningBank'], levelLessons: ExamLesson[] = [], attemptSeed = Date.now()): ExamQuestion[] {
+  void lessonTemplates
+  void examListeningBank
+  if (!levelLessons.length) return []
   const format = examFormat(system, level)
-  const standardValue = (word: Word) => system === '2.0' ? word.level20 : word.level30
-  const uniqueWords = (items: Word[]) => [...new Map(items
-    .filter(word => word.hanzi && word.pinyin && (localeMeaning(word, locale) || word.en || word.ru))
-    .map(word => {
-      const pronunciation = word.pinyinNum
-        ? word.pinyinNum.toLowerCase().split(' ').join('').split("'").join('').split('’').join('')
-        : normalizePinyin(word.pinyin)
-      return [word.hanzi + '|' + pronunciation, word] as const
-    })).values()]
-  const wordPool = system === '3.0' && level >= 7
-    ? words.filter(word => ['7', '7-9'].includes(String(word.level30 ?? '')))
-    : words.filter(word => Number(standardValue(word)) > 0 && Number(standardValue(word)) <= level)
-  const built = levelLessons.length
-    ? buildCourseExam({
-      listening: format.listening,
-      listeningParts: format.listeningParts,
-      reading: format.reading,
-      readingParts: format.readingParts,
-      lessons: levelLessons,
-      locale,
-      seed: attemptSeed,
-    })
-    : null
-  const usedHanzi = new Set(built?.usedHanzi ?? [])
-  const safeWords = shuffleWithSeed(uniqueWords(wordPool), attemptSeed + 31)
-    .filter(word => !usedHanzi.has(word.hanzi))
-  const lessonPool = lessonTemplates.filter(lesson => lesson.system === system && (
-    system === '3.0' && level >= 7 ? lesson.level >= 7 : lesson.level <= level
-  ))
-  const uniqueLessons = [...new Map(lessonPool
-    .filter(lesson => lesson.grammar.example && lesson.grammar.meaning)
-    // Keep each topic lesson: several lessons intentionally reuse the same grammar pattern.
-    .map(lesson => [lesson.id, lesson] as const)).values()]
-  const lessons = shuffleWithSeed(uniqueLessons, attemptSeed + 71)
-  const dialogueItems = examListeningBank
-    .filter(item => system === '3.0' && level >= 7 ? true : item.level <= level)
-    .map(item => ({
-      text: item.audio, pinyin: item.pinyin, meaning: item.answer,
-      prompt: item.prompt[locale], options: item.options, explanation: item.explanation[locale],
-    }))
-  // Listening comprehension uses the authored dialogue bank only. Its answer
-  // choices stay in Chinese instead of mixing Chinese choices with translations.
-  const listeningItems = shuffleWithSeed(dialogueItems, attemptSeed + 17)
-  const questions: ExamQuestion[] = []
-  if (!built && (!lessons.length || !safeWords.length)) return questions
-  const writingEnd = format.listening + format.reading + format.writing
-  const translationEnd = writingEnd + format.translation
-  const total = translationEnd + format.speaking
-  const meaningOf = (word: Word) => localeMeaning(word, locale) || word.en || word.ru
-  const makeOptions = (answer: string, distractors: string[], seed: number) =>
-    shuffleWithSeed([answer, ...[...new Set(distractors.filter(value => value && value !== answer))].slice(0, 3)], seed)
-  let listeningIndex = 0
-  let nextWordIndex = 0
-  let examCursor = 0
-  const usedLessonIds = new Set<string>()
-  const usedLessonPhrases = new Set<string>()
-  const takeWord = () => {
-    const word = safeWords[nextWordIndex]
-    if (word) {
-      nextWordIndex += 1
-      return word
-    }
-    if (!built || safeWords.length === 0) return undefined
-    return safeWords[examCursor % safeWords.length]
+  const familiar = new Set<string>()
+  const inBand = (word: Word) => {
+    if (system === '3.0' && level >= 7) return ['7', '7-9', '8', '9'].includes(String(word.level30 ?? '')) || (word.courseStage != null && word.courseStage >= 7)
+    const band = Number(system === '2.0' ? word.level20 : word.level30)
+    return band > 0 && band <= level
   }
-  const takeLesson = () => {
-    const lesson = lessons.find(candidate =>
-      !usedLessonIds.has(candidate.id) &&
-      !usedLessonPhrases.has(candidate.grammar.example.trim()),
-    )
-    if (!lesson) return built && lessons.length ? lessons[examCursor % lessons.length] : undefined
-    usedLessonIds.add(lesson.id)
-    usedLessonPhrases.add(lesson.grammar.example.trim())
-    for (const example of lesson.grammar.extraExamples ?? []) {
-      usedLessonPhrases.add(example.hanzi.trim())
+  for (const word of words) {
+    if (!inBand(word)) continue
+    for (const char of word.hanzi) {
+      if (/\p{Script=Han}/u.test(char)) familiar.add(char)
     }
-    return lesson
   }
-
-  for (let index = 0; index < total; index += 1) {
-    examCursor = index
-    if (built && index < format.listening + format.reading) {
-      const ready = built.questions[index]
-      if (!ready) return []
-      questions.push(ready)
-      continue
-    }
-    const seed = (attemptSeed + (level + 1) * 1009 + index * 97) >>> 0
-    if (index < format.listening) {
-      const item = listeningItems[listeningIndex]
-      if (item) {
-        listeningIndex += 1
-        const answer = item.meaning
-        questions.push({
-          section: 'listening',
-          part: partNumber(index, format.listeningParts),
-          prompt: item.prompt ?? (locale === 'ru' ? 'Прослушай фразу и выбери её значение.' : locale === 'uz' ? 'Gapni tinglang va uning ma’nosini tanlang.' : 'Listen to the sentence and choose its meaning.'),
-          options: item.options,
-          answer,
-          audio: item.text,
-          pinyin: item.pinyin,
-          explanation: item.explanation ?? `${item.text} · ${item.pinyin} · ${item.meaning}`,
-        })
-      } else {
-        const word = takeWord()
-        if (!word) return []
-        if (word) {
-          questions.push({
-            section: 'listening',
-            part: partNumber(index, format.listeningParts),
-            prompt: locale === 'ru' ? 'Прослушай слово и выбери правильные иероглифы.' : locale === 'uz' ? 'So‘zni tinglang va to‘g‘ri ierogliflarni tanlang.' : 'Listen and choose the matching Chinese characters.',
-            options: makeOptions(word.hanzi, safeWords.filter(item => wordId(item) !== wordId(word)).map(item => item.hanzi), seed),
-            answer: word.hanzi,
-            audio: word.hanzi,
-            pinyin: word.pinyin,
-            explanation: `${word.hanzi} · ${word.pinyin} · ${meaningOf(word)}`,
-          })
-        }
-      }
-      continue
-    }
-    if (index < format.listening + format.reading) {
-      const offset = index - format.listening
-      if (offset % 2 === 0 || !lessons.some(lesson => !usedLessonIds.has(lesson.id) && !usedLessonPhrases.has(lesson.grammar.example.trim()))) {
-        const word = takeWord()
-        if (!word) return []
-        const answer = meaningOf(word)
-        questions.push({
-          section: 'reading',
-          part: partNumber(offset, format.readingParts),
-          prompt: locale === 'ru' ? 'Выбери значение слова ' + word.hanzi + ' (' + word.pinyin + ').' : locale === 'uz' ? word.hanzi + ' (' + word.pinyin + ') so‘zining ma’nosini tanlang.' : 'Choose the meaning of ' + word.hanzi + ' (' + word.pinyin + ').',
-          options: makeOptions(answer, safeWords.filter(item => wordId(item) !== wordId(word)).map(meaningOf), seed),
-          answer,
-          pinyin: word.pinyin,
-          explanation: `${word.hanzi} · ${word.pinyin} · ${answer}`,
-        })
-      } else {
-        const lesson = takeLesson()
-        if (!lesson) return []
-        const answer = lesson.grammar.meaning
-        questions.push({
-          section: 'reading',
-          part: partNumber(offset, format.readingParts),
-          prompt: locale === 'ru' ? 'Прочитай фразу ' + lesson.grammar.example + ' и выбери её значение.' : locale === 'uz' ? lesson.grammar.example + ' gapini o‘qing va ma’nosini tanlang.' : 'Read ' + lesson.grammar.example + ' and choose its meaning.',
-          options: makeOptions(answer, lessons.filter(item => item.id !== lesson.id).map(item => item.grammar.meaning), seed),
-          answer,
-          explanation: `${lesson.grammar.example} · ${lesson.grammar.pinyin} · ${answer}`,
-        })
-      }
-      continue
-    }
-    if (index < writingEnd) {
-      const writingIndex = index - format.listening - format.reading
-      if (system === '3.0' && level === 2 && writingIndex < 5) {
-        const word = takeWord()
-        if (!word) return []
-        questions.push({
-          section: 'writing', part: partNumber(writingIndex, format.writingParts),
-          prompt: locale === 'ru' ? 'Выбери правильный иероглиф для pinyin: ' + word.pinyin + ' (' + meaningOf(word) + ')' : locale === 'uz' ? 'Quyidagi pinyin uchun to‘g‘ri ieroglifni tanlang: ' + word.pinyin + ' (' + meaningOf(word) + ')' : 'Choose the correct Chinese character for: ' + word.pinyin + ' (' + meaningOf(word) + ')',
-          options: makeOptions(word.hanzi, safeWords.filter(item => wordId(item) !== wordId(word)).map(item => item.hanzi), seed),
-          answer: word.hanzi,
-          explanation: word.hanzi + ' · ' + word.pinyin + ' · ' + meaningOf(word),
-        })
-        continue
-      }
-      const characterWriting = system === '3.0'
-        ? (level === 2 && writingIndex >= 5) || (level === 3 && writingIndex < 5)
-        : level === 3 && writingIndex < 5
-      if (characterWriting) {
-        const word = takeWord()
-        if (!word) return []
-        if (word) {
-          const meaning = meaningOf(word)
-          questions.push({
-            section: 'writing',
-            part: partNumber(writingIndex, format.writingParts),
-            prompt: locale === 'ru' ? 'Запиши иероглифами слово: ' + word.pinyin + ' (' + meaning + ')' : locale === 'uz' ? word.pinyin + ' (' + meaning + ') so‘zini ierogliflar bilan yozing.' : 'Write the Chinese characters for ' + word.pinyin + ' (' + meaning + ').',
-            options: [], answer: word.hanzi, explanation: word.hanzi + ' · ' + word.pinyin + ' · ' + meaning,
-          })
-        }
-        continue
-      }
-      const lesson = takeLesson()
-      if (!lesson) return []
-      if (system === '3.0' && level === 3) {
-        const word = takeWord()
-        const cue = word ? word.hanzi + ' (' + word.pinyin + ')' : lesson.grammar.example
-        questions.push({
-          section: 'writing', part: partNumber(writingIndex, format.writingParts),
-          prompt: locale === 'ru' ? 'Составь полное предложение, используя слово: ' + cue : locale === 'uz' ? 'Quyidagi so‘zdan foydalanib to‘liq gap tuzing: ' + cue : 'Write a complete Chinese sentence using: ' + cue,
-          options: [], answer: '',
-          explanation: locale === 'ru' ? 'Самопроверка: предложение раскрывает смысл слова и грамматически завершено.' : locale === 'uz' ? 'O‘zini tekshirish: gap so‘z ma’nosini ochib beradi va grammatik jihatdan to‘liq.' : 'Self-check: the sentence uses the word meaningfully and is grammatically complete.',
-          manualReview: true,
-        })
-        continue
-      }
-      if (system === '3.0' && level === 4) {
-        const word = writingIndex < 5 ? takeWord() : undefined
-        const cue = word ? word.hanzi + ' (' + word.pinyin + ') · ' + meaningOf(word) : lesson.grammar.example
-        const prompt = writingIndex < 5
-          ? (locale === 'ru' ? 'Составь естественное предложение, используя слово: ' + cue : locale === 'uz' ? 'Quyidagi so‘zdan foydalanib tabiiy gap tuzing: ' + cue : 'Write a natural Chinese sentence using: ' + cue)
-          : (locale === 'ru' ? 'Напиши связный текст не менее чем из 80 китайских иероглифов на тему «' + lesson.title + '».' : locale === 'uz' ? '«' + lesson.title + '» mavzusida kamida 80 ta xitoy ieroglifidan iborat matn yozing.' : 'Write a coherent text of at least 80 Chinese characters about “' + lesson.title + '”.')
-        questions.push({
-          section: 'writing', part: partNumber(writingIndex, format.writingParts), prompt, options: [], answer: '',
-          explanation: locale === 'ru' ? 'Самопроверка: раскрой тему, соблюдай порядок слов, грамматику и связность.' : locale === 'uz' ? 'O‘zini tekshirish: mavzuni yoritish, so‘z tartibi va grammatikaga e’tibor bering.' : 'Self-check: develop the topic, use natural word order, and check grammar and coherence.',
-          manualReview: true,
-        })
-        continue
-      }
-      if (system === '3.0' && level >= 5 && level <= 6) {
-        const sourceText = [lesson.grammar.example, ...(lesson.grammar.extraExamples ?? []).map(example => example.hanzi)].join(' ')
-        const prompt = level === 5 && writingIndex === 0
-          ? (locale === 'ru' ? 'Напиши связный рассказ по последовательности событий на тему «' + lesson.title + '». Используй фразу: ' + lesson.grammar.example : locale === 'uz' ? '«' + lesson.title + '» mavzusida voqealar ketma-ketligi asosida hikoya yozing. ' + lesson.grammar.example : 'Write a coherent story about “' + lesson.title + '”, using this detail: ' + lesson.grammar.example)
-          : level === 5
-            ? (locale === 'ru' ? 'Напиши эссе не менее 200 китайских иероглифов на тему «' + lesson.title + '».' : locale === 'uz' ? '«' + lesson.title + '» mavzusida kamida 200 ta xitoy ieroglifidan iborat esse yozing.' : 'Write an essay of at least 200 Chinese characters about “' + lesson.title + '”.')
-            : writingIndex === 0
-              ? (locale === 'ru' ? 'Кратко изложи основную мысль текста своими словами: «' + sourceText + '»' : locale === 'uz' ? 'Matnning asosiy mazmunini qisqacha bayon qiling: «' + sourceText + '»' : 'Summarize the main idea in your own words: “' + sourceText + '”')
-              : (locale === 'ru' ? 'Напиши аргументированное эссе на тему «' + lesson.title + '», приведи доводы и пример.' : locale === 'uz' ? '«' + lesson.title + '» mavzusida dalillar va misol bilan esse yozing.' : 'Write an argumentative essay about “' + lesson.title + '”, with reasons and an example.')
-        questions.push({
-          section: 'writing', part: partNumber(writingIndex, format.writingParts), prompt, options: [], answer: '',
-          explanation: locale === 'ru' ? 'Самопроверка: структура, связность, точность языка, раскрытие темы и требуемый объём.' : locale === 'uz' ? 'O‘zini tekshirish: tuzilma, izchillik, til aniqligi va mavzuning yoritilishi.' : 'Self-check: structure, coherence, language accuracy, topic development, and required length.',
-          manualReview: true,
-        })
-        continue
-      }
-      if (system === '2.0' && level === 4 && writingIndex >= 10) {
-        const word = takeWord()
-        const cue = word ? word.hanzi + ' (' + word.pinyin + ')' : lesson.grammar.example
-        questions.push({
-          section: 'writing', part: partNumber(writingIndex, format.writingParts),
-          prompt: locale === 'ru' ? 'Составь грамматически правильное предложение со словом: ' + cue : locale === 'uz' ? 'Quyidagi so‘z bilan grammatik jihatdan to‘g‘ri gap tuzing: ' + cue : 'Write a grammatically correct Chinese sentence using: ' + cue,
-          options: [], answer: '',
-          explanation: locale === 'ru' ? 'Самопроверка: значение слова, порядок слов и грамматическая конструкция использованы правильно.' : locale === 'uz' ? 'O‘zini tekshirish: so‘z ma’nosi, tartib va grammatika to‘g‘ri ishlatilgan.' : 'Self-check: use the word accurately and check word order and grammar.',
-          manualReview: true,
-        })
-        continue
-      }
-      if (level >= 5 && !(system === '2.0' && level === 5 && writingIndex < 8)) {
-        questions.push({
-          section: 'writing',
-          part: partNumber(writingIndex, format.writingParts),
-          prompt: system === '2.0' && level === 5 ? (locale === 'ru' ? 'Напиши связный текст примерно из 80 иероглифов на тему «' + lesson.title + '». Используй фразу ' + lesson.grammar.example + ' как опору.' : locale === 'uz' ? '«' + lesson.title + '» mavzusida taxminan 80 ta ieroglifdan iborat matn yozing. ' + lesson.grammar.example + ' gapidan foydalaning.' : 'Write a coherent composition of about 80 Chinese characters on “' + lesson.title + '”. Use ' + lesson.grammar.example + ' as a starting point.') : locale === 'ru' ? 'Напиши короткий связный текст по теме «' + lesson.title + '». Используй фразу ' + lesson.grammar.example + ' как опору.' : locale === 'uz' ? '«' + lesson.title + '» mavzusida qisqa matn yozing. ' + lesson.grammar.example + ' gapidan foydalaning.' : 'Write a short text about “' + lesson.title + '”. Use ' + lesson.grammar.example + ' as a starting point.',
-          options: [],
-          answer: '',
-          explanation: locale === 'ru' ? 'Самопроверка: тема раскрыта, структура связная, грамматика и целевая конструкция использованы правильно.' : locale === 'uz' ? 'O‘zini tekshirish: mavzu yoritilgan, matn izchil, grammatika va kerakli tuzilma to‘g‘ri ishlatilgan.' : 'Self-check: address the topic, keep a clear structure, and use the target grammar accurately.',
-          manualReview: true,
-        })
-        continue
-      }
-      const pieces = splitSentence(lesson.grammar.example, safeWords)
-      const shuffledPieces = shuffleWithSeed(pieces, seed)
-      if (shuffledPieces.join('') === pieces.join('')) shuffledPieces.reverse()
-      questions.push({
-        section: 'writing',
-        part: partNumber(writingIndex, format.writingParts),
-        prompt: locale === 'ru' ? 'Составь фразу из частей: ' + shuffledPieces.join(' / ') : locale === 'uz' ? 'Berilgan bo‘laklardan gap tuzing: ' + shuffledPieces.join(' / ') : 'Rebuild the sentence from these parts: ' + shuffledPieces.join(' / '),
-        options: [],
-        answer: lesson.grammar.example,
-        explanation: `${lesson.grammar.example} · ${lesson.grammar.pinyin} · ${lesson.grammar.meaning}`,
-      })
-      continue
-    }
-    if (index < translationEnd) {
-      const lesson = takeLesson()
-      if (!lesson) return []
-      const translateToChinese = questions.filter(question => question.section === 'translation').length % 2 === 0
-      questions.push({
-        section: 'translation',
-        part: partNumber(index - writingEnd, format.translationParts),
-        prompt: locale === 'ru'
-          ? translateToChinese ? 'Передай по-китайски смысл: «' + lesson.grammar.meaning + '»' : 'Переведи на русский: ' + lesson.grammar.example
-          : locale === 'uz'
-            ? translateToChinese ? 'Quyidagi ma’noni xitoy tilida ifodalang: «' + lesson.grammar.meaning + '»' : 'Gapni o‘zbekchaga tarjima qiling: ' + lesson.grammar.example
-            : translateToChinese ? 'Express this meaning in Chinese: “' + lesson.grammar.meaning + '”' : 'Translate into English: ' + lesson.grammar.example,
-        options: [],
-        answer: translateToChinese ? lesson.grammar.example : lesson.grammar.meaning,
-        explanation: locale === 'ru' ? `Ориентир для самопроверки: ${translateToChinese ? lesson.grammar.example : lesson.grammar.meaning}` : locale === 'uz' ? `O‘zini tekshirish uchun namuna: ${translateToChinese ? lesson.grammar.example : lesson.grammar.meaning}` : `Reference for self-review: ${translateToChinese ? lesson.grammar.example : lesson.grammar.meaning}`,
-        manualReview: true,
-      })
-      continue
-    }
-    const lesson = takeLesson()
-    if (!lesson) return []
-    questions.push({
-      section: 'speaking',
-      part: partNumber(index - translationEnd, format.speakingParts),
-      prompt: locale === 'ru' ? 'Ответь вслух, затем запиши ключевые мысли: ' + lesson.grammar.meaning : locale === 'uz' ? 'Javobni ovoz chiqarib ayting, so‘ng asosiy fikrlarni yozing: ' + lesson.grammar.meaning : 'Answer aloud, then write your key points: ' + lesson.grammar.meaning,
-      options: [],
-      answer: lesson.grammar.example,
-      explanation: locale === 'ru' ? `Самопроверка: ответ по теме, понятная структура и корректное произношение. Пример: ${lesson.grammar.example} (${lesson.grammar.pinyin}).` : locale === 'uz' ? `O‘zini tekshirish: mavzuga mos javob, aniq tuzilma va to‘g‘ri talaffuz. Namuna: ${lesson.grammar.example} (${lesson.grammar.pinyin}).` : `Self-check: stay on topic, speak clearly, and use accurate pronunciation. Example: ${lesson.grammar.example} (${lesson.grammar.pinyin}).`,
-      manualReview: true,
-    })
-  }
-  return questions.length === total ? questions : []
+  const built = buildCourseExam({
+    listening: format.listening,
+    listeningParts: format.listeningParts,
+    reading: format.reading,
+    readingParts: format.readingParts,
+    writing: format.writing,
+    writingParts: format.writingParts,
+    translation: format.translation,
+    translationParts: format.translationParts,
+    speaking: format.speaking,
+    speakingParts: format.speakingParts,
+    lessons: levelLessons,
+    locale,
+    seed: attemptSeed,
+    system,
+    level,
+    familiarHanzi: [...familiar],
+  })
+  return built?.questions ?? []
 }
+
 function normalizeWrittenAnswer(value: string): string {
   return value.replace(/[\s，。！？、,.!?;；:：]/g, '').toLocaleLowerCase()
 }
@@ -3098,11 +2818,24 @@ export default function App() {
                 </>
               })()}
             </div>
-            {(Boolean(reviewWords?.length) || Boolean(databaseWords?.length)) && examLessonBundles.length > 0 && <p className="notice-text">{lang === 'ru'
-              ? `Вариант собран из всех ${examLessonBundles.length} уроков этого уровня. Части как на HSK, каждое слово спрашивается один раз.`
-              : lang === 'uz'
-                ? `Variant shu darajadagi barcha ${examLessonBundles.length} darsdan tuzilgan. Qismlar HSK ga o‘xshaydi, har bir so‘z bir marta so‘raladi.`
-                : `This paper uses all ${examLessonBundles.length} lessons of this level. Sections follow the HSK paper, and no word is tested twice.`}</p>}
+            {(Boolean(reviewWords?.length) || Boolean(databaseWords?.length)) && examLessonBundles.length > 0 && <p className="notice-text">{(() => {
+              const format = examFormat(examSystem, examLevel)
+              const total = format.listening + format.reading + format.writing + format.translation + format.speaking
+              const spansAll = examLessonBundles.length <= total
+              if (lang === 'ru') {
+                return spansAll
+                  ? `Вариант собран из всех ${examLessonBundles.length} уроков этого уровня: HSK ${examSystem === '3.0' && examLevel >= 7 ? '7–9' : examSystem + ' · ' + examLevel}. Слова и вопросы не повторяются.`
+                  : `В уровне ${examLessonBundles.length} уроков, в бланке ${total} вопросов. Слова взяты равномерно по всему уровню, без повторов. За одну попытку в бланк входит часть уроков.`
+              }
+              if (lang === 'uz') {
+                return spansAll
+                  ? `Variant shu darajadagi barcha ${examLessonBundles.length} darsdan tuzilgan: HSK ${examSystem === '3.0' && examLevel >= 7 ? '7–9' : examSystem + ' · ' + examLevel}. So‘z va savollar takrorlanmaydi.`
+                  : `Daroja ${examLessonBundles.length} darsdan iborat, blankda ${total} savol bor. So‘zlar butun darajadan teng olingan, takrorlanmaydi. Bitta urinish barcha darslarni sig‘dira olmaydi.`
+              }
+              return spansAll
+                ? `This paper is built from all ${examLessonBundles.length} lessons of HSK ${examSystem === '3.0' && examLevel >= 7 ? '7–9' : examSystem + ' · ' + examLevel}. No word or question is repeated.`
+                : `This level has ${examLessonBundles.length} lessons and the paper has ${total} questions. Words are spread across the whole level, with no repeats. One attempt cannot include every lesson.`
+            })()}</p>}
             <button className="primary exam-start" onClick={startExam} disabled={catalogLoading || (!reviewWords?.length && !databaseWords?.length)}>
               {catalogLoading ? (lang === 'ru' ? 'Загружаем словарь…' : lang === 'uz' ? 'Lug‘at yuklanmoqda…' : 'Loading vocabulary…') : t('exam.start')}
               <ChevronRight size={17}/>
