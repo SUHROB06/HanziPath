@@ -19,8 +19,10 @@ export type ExamLesson = {
   sentences?: ExamSentence[]
 }
 
+export type CourseExamSection = 'listening' | 'reading' | 'writing' | 'translation' | 'speaking'
+
 export type CourseExamQuestion = {
-  section: 'listening' | 'reading'
+  section: CourseExamSection
   part: number
   prompt: string
   options: string[]
@@ -28,11 +30,13 @@ export type CourseExamQuestion = {
   audio?: string
   pinyin?: string
   explanation?: string
+  manualReview?: boolean
 }
 
 type Locale = 'ru' | 'en' | 'uz'
 type Item = { word: ExamLessonWord; lessonTitle: string }
 type Spoken = ExamSentence & { lessonTitle: string }
+type Skill = 'choose' | 'write' | 'reorder' | 'sentence' | 'essay' | 'summary' | 'translate-to' | 'translate-from' | 'speak'
 
 const text = {
   ru: {
@@ -48,6 +52,21 @@ const text = {
     glossToHanzi: (gloss: string) => `Какие иероглифы соответствуют значению «${gloss}»?`,
     readPinyin: (hanzi: string) => `Выбери пиньинь для ${hanzi}.`,
     readJudge: (hanzi: string, claim: string) => `Верно ли, что ${hanzi} значит «${claim}»?`,
+    chooseHanzi: (pinyin: string, gloss: string) => `Выбери иероглифы для ${pinyin} («${gloss}»).`,
+    writeHanzi: (pinyin: string, gloss: string) => `Запиши иероглифами: ${pinyin} («${gloss}»).`,
+    reorder: (pieces: string) => `Составь фразу из частей: ${pieces}`,
+    sentence: (cue: string) => `Составь законченное предложение со словом ${cue}.`,
+    essay: (title: string, support: string) => `Напиши связный текст по теме «${title}». Опора: ${support}`,
+    summary: (source: string) => `Кратко передай главную мысль своими словами: «${source}»`,
+    translateTo: (meaning: string) => `Передай по-китайски смысл: «${meaning}»`,
+    translateFrom: (hanzi: string) => `Переведи фразу: ${hanzi}`,
+    speak: (meaning: string) => `Ответь вслух по теме, затем запиши ключевые мысли: ${meaning}`,
+    reorderCheck: 'Самопроверка: части стоят в том же порядке, что и фраза урока.',
+    sentenceCheck: 'Самопроверка: предложение раскрывает смысл слова и грамматически закончено.',
+    essayCheck: 'Самопроверка: тема раскрыта, текст связный, грамматика и опора использованы точно.',
+    summaryCheck: 'Самопроверка: сохранён смысл, без дословного копирования.',
+    translateCheck: (sample: string) => `Ориентир для самопроверки: ${sample}`,
+    speakCheck: (sample: string, pinyin: string) => `Самопроверка: ответ по теме и с ясной структурой. Пример: ${sample} (${pinyin}).`,
   },
   en: {
     judge: (pinyin: string, claim: string) => `Listen to “${pinyin}” and decide whether “${claim}” is the right meaning.`,
@@ -62,6 +81,21 @@ const text = {
     glossToHanzi: (gloss: string) => `Which characters match “${gloss}”?`,
     readPinyin: (hanzi: string) => `Choose the pinyin for ${hanzi}.`,
     readJudge: (hanzi: string, claim: string) => `Is it true that ${hanzi} means “${claim}”?`,
+    chooseHanzi: (pinyin: string, gloss: string) => `Choose the characters for ${pinyin} (“${gloss}”).`,
+    writeHanzi: (pinyin: string, gloss: string) => `Write the characters for ${pinyin} (“${gloss}”).`,
+    reorder: (pieces: string) => `Rebuild the sentence from these parts: ${pieces}`,
+    sentence: (cue: string) => `Write a complete sentence using ${cue}.`,
+    essay: (title: string, support: string) => `Write a coherent text about “${title}”. Use this line as support: ${support}`,
+    summary: (source: string) => `Summarize the main idea in your own words: “${source}”`,
+    translateTo: (meaning: string) => `Express this meaning in Chinese: “${meaning}”`,
+    translateFrom: (hanzi: string) => `Translate this sentence: ${hanzi}`,
+    speak: (meaning: string) => `Answer aloud, then write your key points: ${meaning}`,
+    reorderCheck: 'Self-check: the parts follow the lesson sentence.',
+    sentenceCheck: 'Self-check: the sentence uses the word and is grammatically complete.',
+    essayCheck: 'Self-check: stay on topic, keep the text connected, and use the support line accurately.',
+    summaryCheck: 'Self-check: keep the meaning without copying the sentence word for word.',
+    translateCheck: (sample: string) => `Reference for self-review: ${sample}`,
+    speakCheck: (sample: string, pinyin: string) => `Self-check: stay on topic and keep a clear structure. Example: ${sample} (${pinyin}).`,
   },
   uz: {
     judge: (pinyin: string, claim: string) => `«${pinyin}»ni tinglang: «${claim}» ma’nosi to‘g‘rimi?`,
@@ -76,6 +110,21 @@ const text = {
     glossToHanzi: (gloss: string) => `«${gloss}» ma’nosiga qaysi ierogliflar mos?`,
     readPinyin: (hanzi: string) => `${hanzi} uchun pinyinni tanlang.`,
     readJudge: (hanzi: string, claim: string) => `${hanzi} «${claim}» degani to‘g‘rimi?`,
+    chooseHanzi: (pinyin: string, gloss: string) => `${pinyin} («${gloss}») uchun ierogliflarni tanlang.`,
+    writeHanzi: (pinyin: string, gloss: string) => `${pinyin} («${gloss}») ni ierogliflar bilan yozing.`,
+    reorder: (pieces: string) => `Berilgan bo‘laklardan gap tuzing: ${pieces}`,
+    sentence: (cue: string) => `${cue} so‘zi bilan to‘liq gap tuzing.`,
+    essay: (title: string, support: string) => `«${title}» mavzusida bog‘liq matn yozing. Tayanch: ${support}`,
+    summary: (source: string) => `Asosiy mazmunni o‘z so‘zingiz bilan qisqacha yozing: «${source}»`,
+    translateTo: (meaning: string) => `Quyidagi ma’noni xitoy tilida ifodalang: «${meaning}»`,
+    translateFrom: (hanzi: string) => `Gapni tarjima qiling: ${hanzi}`,
+    speak: (meaning: string) => `Javobni ovoz chiqarib ayting, so‘ng asosiy fikrlarni yozing: ${meaning}`,
+    reorderCheck: 'O‘zini tekshirish: bo‘laklar dars gapidagi tartibda turadi.',
+    sentenceCheck: 'O‘zini tekshirish: gap so‘z ma’nosini ochadi va grammatik jihatdan tugallangan.',
+    essayCheck: 'O‘zini tekshirish: mavzu yoritilgan, matn izchil, tayanch aniq ishlatilgan.',
+    summaryCheck: 'O‘zini tekshirish: mazmun saqlangan, gap so‘zma-so‘z ko‘chirilmagan.',
+    translateCheck: (sample: string) => `O‘zini tekshirish uchun namuna: ${sample}`,
+    speakCheck: (sample: string, pinyin: string) => `O‘zini tekshirish: javob mavzuga mos va tuzilishi aniq. Namuna: ${sample} (${pinyin}).`,
   },
 } as const
 
@@ -105,10 +154,9 @@ function uniqueOptions(answer: string, candidates: string[], seed: number, count
   return shuffle([answer, ...shuffle(choices, seed).slice(0, count - 1)], seed + 17)
 }
 
-function orderedItems(lessons: ExamLesson[], seed: number): Item[] {
+function lessonGroups(lessons: ExamLesson[]): Item[][] {
   const seen = new Set<string>()
-  const heads: Item[] = []
-  const rest: Item[] = []
+  const groups: Item[][] = []
   for (const lesson of lessons) {
     const words = lesson.words.filter(word => {
       const hanzi = word.hanzi.trim()
@@ -118,9 +166,39 @@ function orderedItems(lessons: ExamLesson[], seed: number): Item[] {
       return true
     })
     if (!words.length) continue
-    heads.push({ word: words[0], lessonTitle: lesson.title })
-    rest.push(...words.slice(1).map(word => ({ word, lessonTitle: lesson.title })))
+    groups.push(words.map(word => ({ word, lessonTitle: lesson.title })))
   }
+  return groups
+}
+
+function orderedItems(lessons: ExamLesson[], seed: number, slots: number): Item[] {
+  const groups = lessonGroups(lessons)
+  let featured = groups
+  let restGroups: Item[][] = []
+  if (groups.length > slots && slots > 1) {
+    const picked = new Set<number>()
+    for (let step = 0; step < slots; step += 1) {
+      let index = Math.round((step * (groups.length - 1)) / (slots - 1))
+      if (picked.has(index)) {
+        let cursor = index + 1
+        while (cursor < groups.length && picked.has(cursor)) cursor += 1
+        if (cursor >= groups.length) {
+          cursor = index - 1
+          while (cursor >= 0 && picked.has(cursor)) cursor -= 1
+        }
+        index = cursor
+      }
+      if (index < 0 || picked.has(index)) continue
+      picked.add(index)
+    }
+    featured = [...picked].sort((a, b) => a - b).map(index => groups[index])
+    restGroups = groups.filter((_, index) => !picked.has(index))
+  }
+  const heads = featured.map(group => group[0])
+  const rest = [
+    ...featured.flatMap(group => group.slice(1)),
+    ...restGroups.flatMap(group => group),
+  ]
   return [...heads, ...shuffle(rest, seed)]
 }
 
@@ -130,9 +208,41 @@ function exampleSentence(word: ExamLessonWord, allowed: Set<string>): string | n
   for (const char of hanzi) {
     if (/\p{Script=Han}/u.test(char) && !allowed.has(char)) return null
   }
-  const blanked = hanzi.replace(word.hanzi, '____')
-  if (blanked === hanzi) return null
+  if (hanzi.replace(word.hanzi, '____') === hanzi) return null
   return hanzi
+}
+
+function splitSentence(sentence: string, vocabulary: string[]): string[] {
+  const cleaned = sentence.replace(/[，。！？、,.!?]/g, '')
+  const known = [...new Set(vocabulary.filter(Boolean))].sort((left, right) => right.length - left.length)
+  const parts: string[] = []
+  let position = 0
+  while (position < cleaned.length) {
+    const match = known.find(entry => cleaned.startsWith(entry, position))
+    if (match) {
+      parts.push(match)
+      position += match.length
+    } else {
+      parts.push(cleaned[position])
+      position += 1
+    }
+  }
+  return parts.length >= 3 ? parts : Array.from(cleaned)
+}
+
+function skillFor(system: '2.0' | '3.0', level: number, section: CourseExamSection, index: number): Skill {
+  if (section === 'translation') return index % 2 === 0 ? 'translate-to' : 'translate-from'
+  if (section === 'speaking') return 'speak'
+  if (system === '3.0' && level === 2) return index < 5 ? 'choose' : 'write'
+  if (system === '3.0' && level === 3) return index < 5 ? 'write' : 'sentence'
+  if (system === '3.0' && level === 4) return index < 5 ? 'sentence' : 'essay'
+  if (system === '3.0' && level === 5) return index === 0 ? 'sentence' : 'essay'
+  if (system === '3.0' && level === 6) return index === 0 ? 'summary' : 'essay'
+  if (system === '3.0' && level >= 7) return 'essay'
+  if (system === '2.0' && level === 3) return index < 5 ? 'write' : 'reorder'
+  if (system === '2.0' && level === 4) return index < 10 ? 'reorder' : 'sentence'
+  if (system === '2.0' && level === 5) return index < 8 ? 'reorder' : 'essay'
+  return 'essay'
 }
 
 export function buildCourseExam(input: {
@@ -140,14 +250,25 @@ export function buildCourseExam(input: {
   listeningParts: number[]
   reading: number
   readingParts: number[]
+  writing?: number
+  writingParts?: number[]
+  translation?: number
+  translationParts?: number[]
+  speaking?: number
+  speakingParts?: number[]
   lessons: ExamLesson[]
   locale: Locale
   seed: number
-}): { questions: CourseExamQuestion[]; usedHanzi: string[] } | null {
+  system?: '2.0' | '3.0'
+  level?: number
+  familiarHanzi?: string[]
+}): { questions: CourseExamQuestion[]; usedHanzi: string[]; lessonCount: number; coveredLessons: number } | null {
   const copy = text[input.locale]
-  const items = orderedItems(input.lessons, input.seed)
-  if (items.length < input.listening + input.reading) return null
+  const objectiveCount = input.listening + input.reading
+  const items = orderedItems(input.lessons, input.seed, objectiveCount)
+  if (items.length < objectiveCount) return null
   const levelCharacters = new Set(input.lessons.flatMap(lesson => lesson.words.flatMap(word => [...word.hanzi])))
+  for (const char of input.familiarHanzi ?? []) levelCharacters.add(char)
   const glosses = items.map(item => item.word.gloss)
   const hanzis = items.map(item => item.word.hanzi)
   const pinyins = items.map(item => item.word.pinyin)
@@ -163,15 +284,16 @@ export function buildCourseExam(input: {
   const usedHanzi = new Set<string>()
   const usedLessons = new Set<string>()
   const usedSentences = new Set<string>()
+  const falseClaimUses = new Map<string, number>()
 
   const make = (
-    section: 'listening' | 'reading',
+    section: CourseExamSection,
     part: number,
     item: Item,
     prompt: string,
     options: string[] | null,
     answer: string,
-    extra: { audio?: string; pinyin?: string; lessonTitle?: string } = {},
+    extra: { audio?: string; pinyin?: string; lessonTitle?: string; manualReview?: boolean } = {},
   ): CourseExamQuestion | null => {
     const signature = `${prompt}\n${extra.audio ?? ''}\n${answer}`
     if (!options || options.length < 2 || !options.includes(answer) || new Set(options).size !== options.length) return null
@@ -186,13 +308,28 @@ export function buildCourseExam(input: {
       audio: extra.audio,
       pinyin: extra.pinyin ?? item.word.pinyin,
       explanation: `${lessonTitle} · ${item.word.hanzi} · ${item.word.pinyin} · ${item.word.gloss}`,
+      manualReview: extra.manualReview,
     }
   }
 
   const claimFor = (word: ExamLessonWord, index: number) => {
     const truthful = index % 3 !== 2
-    const other = items.find(candidate => candidate.word.hanzi !== word.hanzi && candidate.word.gloss !== word.gloss)
-    return truthful || !other ? word.gloss : other.word.gloss
+    if (truthful) return word.gloss
+    let best = ''
+    let bestUses = Number.POSITIVE_INFINITY
+    for (const candidate of items) {
+      const gloss = candidate.word.gloss
+      if (!gloss || gloss === word.gloss || candidate.word.hanzi === word.hanzi) continue
+      const uses = falseClaimUses.get(gloss) ?? 0
+      if (uses < bestUses) {
+        best = gloss
+        bestUses = uses
+        if (uses === 0) break
+      }
+    }
+    if (!best) return word.gloss
+    falseClaimUses.set(best, bestUses + 1)
+    return best
   }
 
   const peekSentence = (lessonTitle: string): Spoken | null => (
@@ -277,24 +414,32 @@ export function buildCourseExam(input: {
     build: (part: number, item: Item, index: number, preferRich: boolean) => CourseExamQuestion | null,
   ): CourseExamQuestion[] | null => {
     const pending = [...queue]
+    const deferred: Item[] = []
     const questions: CourseExamQuestion[] = []
-    const fails = new Map<string, number>()
-    const limit = count * (queue.length + 5)
+    let richBlocked = false
+    let currentPart = 0
     let guard = 0
-    while (questions.length < count && pending.length && guard < limit) {
+    const limit = Math.max(count, 1) * (queue.length + 5)
+    while (questions.length < count && (pending.length || deferred.length) && guard < limit) {
       guard += 1
-      const item = pending.shift()
-      if (!item || usedHanzi.has(item.word.hanzi)) continue
       const part = partNumber(questions.length, parts)
-      const attemptKey = `${part}:${item.word.hanzi}`
-      const failedBefore = fails.get(attemptKey) ?? 0
-      const question = build(part, item, questions.length, failedBefore < 1)
-      if (!question) {
-        const failed = failedBefore + 1
-        fails.set(attemptKey, failed)
-        if (failed < 2) pending.push(item)
+      if (part !== currentPart) {
+        currentPart = part
+        richBlocked = false
+        pending.push(...deferred.splice(0))
+      }
+      const item = pending.shift() ?? deferred.shift()
+      if (!item || usedHanzi.has(item.word.hanzi)) continue
+      const question = build(part, item, questions.length, !richBlocked)
+      if (!question && !richBlocked) {
+        deferred.push(item)
+        if (!pending.length) {
+          richBlocked = true
+          pending.push(...deferred.splice(0))
+        }
         continue
       }
+      if (!question) continue
       usedPrompts.add(`${question.prompt}\n${question.audio ?? ''}\n${question.answer}`)
       usedHanzi.add(item.word.hanzi)
       usedLessons.add(item.lessonTitle)
@@ -331,5 +476,129 @@ export function buildCourseExam(input: {
     placedTitles[index] = title
   }
   if (usedLessons.size < Math.min(firstOfLesson.size, questions.length)) return null
-  return { questions, usedHanzi: [...usedHanzi] }
+
+  const system = input.system ?? '2.0'
+  const level = input.level ?? 1
+  const writing = input.writing ?? 0
+  const translation = input.translation ?? 0
+  const speaking = input.speaking ?? 0
+  const writingParts = input.writingParts ?? []
+  const translationParts = input.translationParts ?? []
+  const speakingParts = input.speakingParts ?? []
+  const vocabulary = items.map(item => item.word.hanzi)
+
+  const takeFresh = (): Item | null => {
+    const unused = items.filter(item => !usedHanzi.has(item.word.hanzi))
+    return unused.find(item => !usedLessons.has(item.lessonTitle)) ?? unused[0] ?? null
+  }
+
+  const takeLine = (item: Item): Spoken | null => {
+    const fromWord = exampleSentence(item.word, levelCharacters)
+    if (fromWord && !usedSentences.has(fromWord)) {
+      return {
+        hanzi: fromWord,
+        pinyin: item.word.pinyin,
+        meaning: item.word.exampleGloss?.trim() || item.word.gloss,
+        lessonTitle: item.lessonTitle,
+      }
+    }
+    return peekSentence(item.lessonTitle)
+  }
+
+  const pushOpen = (
+    section: CourseExamSection,
+    part: number,
+    item: Item,
+    prompt: string,
+    answer: string,
+    explanation: string,
+    manualReview = true,
+  ): boolean => {
+    const signature = `${prompt}\n${answer}`
+    if (!prompt.trim() || usedPrompts.has(signature)) return false
+    usedPrompts.add(signature)
+    usedHanzi.add(item.word.hanzi)
+    usedLessons.add(item.lessonTitle)
+    questions.push({
+      section,
+      part,
+      prompt,
+      options: [],
+      answer,
+      pinyin: item.word.pinyin,
+      explanation,
+      manualReview,
+    })
+    return true
+  }
+
+  const buildSkill = (section: CourseExamSection, part: number, index: number, kind: Skill): boolean => {
+    const item = takeFresh()
+    if (!item) return false
+    const { word } = item
+    const seed = input.seed + 9000 + index * 13
+    const line = takeLine(item)
+    const cue = `${word.hanzi} (${word.pinyin})`
+    if (kind === 'choose') {
+      const built = make(section, part, item, copy.chooseHanzi(word.pinyin, word.gloss), uniqueOptions(word.hanzi, hanzis, seed), word.hanzi)
+      if (!built) return false
+      usedPrompts.add(`${built.prompt}\n${built.audio ?? ''}\n${built.answer}`)
+      usedHanzi.add(word.hanzi)
+      usedLessons.add(item.lessonTitle)
+      questions.push(built)
+      return true
+    }
+    if (kind === 'write') {
+      return pushOpen(section, part, item, copy.writeHanzi(word.pinyin, word.gloss), word.hanzi, `${item.lessonTitle} · ${word.hanzi} · ${word.pinyin} · ${word.gloss}`, false)
+    }
+    if ((kind === 'reorder' || kind === 'summary' || kind === 'translate-to' || kind === 'translate-from' || kind === 'speak' || kind === 'essay' || kind === 'sentence') && line) {
+      usedSentences.add(line.hanzi)
+    }
+    if (kind === 'reorder' && line) {
+      const pieces = splitSentence(line.hanzi, vocabulary)
+      const shuffled = shuffle(pieces, seed)
+      if (shuffled.join('') === pieces.join('')) shuffled.reverse()
+      return pushOpen(section, part, item, copy.reorder(shuffled.join(' / ')), line.hanzi, `${line.lessonTitle} · ${line.hanzi} · ${line.pinyin} · ${copy.reorderCheck}`)
+    }
+    if (kind === 'sentence') {
+      return pushOpen(section, part, item, copy.sentence(cue), '', `${item.lessonTitle} · ${word.hanzi} · ${word.pinyin} · ${copy.sentenceCheck}`)
+    }
+    if (kind === 'summary' && line) {
+      return pushOpen(section, part, item, copy.summary(line.hanzi), '', `${line.lessonTitle} · ${word.hanzi} · ${line.pinyin} · ${copy.summaryCheck}`)
+    }
+    if (kind === 'essay') {
+      const support = line?.hanzi ?? word.hanzi
+      return pushOpen(section, part, item, copy.essay(item.lessonTitle, support), '', `${item.lessonTitle} · ${word.hanzi} · ${word.pinyin} · ${copy.essayCheck}`)
+    }
+    if (kind === 'translate-to' && line) {
+      return pushOpen(section, part, item, copy.translateTo(line.meaning), line.hanzi, `${line.lessonTitle} · ${word.hanzi} · ${line.pinyin} · ${copy.translateCheck(line.hanzi)}`)
+    }
+    if (kind === 'translate-from' && line) {
+      return pushOpen(section, part, item, copy.translateFrom(line.hanzi), line.meaning, `${line.lessonTitle} · ${word.hanzi} · ${line.pinyin} · ${copy.translateCheck(line.meaning)}`)
+    }
+    if (kind === 'speak' && line) {
+      return pushOpen(section, part, item, copy.speak(line.meaning), line.hanzi, `${line.lessonTitle} · ${word.hanzi} · ${line.pinyin} · ${copy.speakCheck(line.hanzi, line.pinyin)}`)
+    }
+    return pushOpen(section, part, item, copy.writeHanzi(word.pinyin, word.gloss), word.hanzi, `${item.lessonTitle} · ${word.hanzi} · ${word.pinyin} · ${word.gloss}`, false)
+  }
+
+  const skillBlock = (section: 'writing' | 'translation' | 'speaking', count: number, parts: number[]) => {
+    for (let index = 0; index < count; index += 1) {
+      const kind = skillFor(system, level, section, index)
+      const part = partNumber(index, parts)
+      if (!buildSkill(section, part, questions.length + index, kind)) return false
+    }
+    return true
+  }
+
+  if (writing > 0 && !skillBlock('writing', writing, writingParts)) return null
+  if (translation > 0 && !skillBlock('translation', translation, translationParts)) return null
+  if (speaking > 0 && !skillBlock('speaking', speaking, speakingParts)) return null
+
+  return {
+    questions,
+    usedHanzi: [...usedHanzi],
+    lessonCount: firstOfLesson.size,
+    coveredLessons: usedLessons.size,
+  }
 }
