@@ -25,7 +25,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -37,6 +37,9 @@ jobs:
 
       - name: Test learning and dictionary data
         run: npm run test:learning
+
+      - name: Test course exam papers
+        run: npm run test:exam
 
       - name: Test vocabulary keyset pagination
         run: npm run test:pagination
