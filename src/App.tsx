@@ -2614,7 +2614,7 @@ export default function App() {
           <p className="notice-text">{t('flashcards.notice')}</p>
           <div className="standard-switch personal-flashcards-tabs" role="tablist" aria-label={lang === 'ru' ? 'Режим карточек' : lang === 'uz' ? 'Kartochka rejimi' : 'Flashcard mode'}>
             <button type="button" role="tab" aria-selected={cardsMode === 'lesson'} className={cardsMode === 'lesson' ? 'selected' : ''} onClick={() => setCardsMode('lesson')}>{lang === 'ru' ? 'Карточки уроков' : lang === 'uz' ? 'Dars kartochkalari' : 'Lesson cards'}</button>
-            <button type="button" role="tab" aria-selected={cardsMode === 'personal'} className={cardsMode === 'personal' ? 'selected' : ''} onMouseEnter={() => { void loadPersonalFlashCards() }} onFocus={() => { void loadPersonalFlashCards() }} onClick={() => setCardsMode('personal')}>Personal Flash Cards</button>
+            <button type="button" role="tab" aria-selected={cardsMode === 'personal'} className={cardsMode === 'personal' ? 'selected' : ''} onMouseEnter={() => { void loadPersonalFlashCards() }} onFocus={() => { void loadPersonalFlashCards() }} onClick={() => setCardsMode('personal')}>{lang === 'ru' ? 'Свои карточки' : lang === 'uz' ? 'Shaxsiy kartochkalar' : 'Personal cards'}</button>
           </div>
           {cardsMode === 'personal' ? (
             <ChunkErrorBoundary fallback={<p className="notice-text">{lang === 'ru' ? 'Не удалось загрузить карточки. Обновите страницу.' : lang === 'uz' ? 'Kartochkalarni yuklab bo‘lmadi. Sahifani yangilang.' : 'Cards could not be loaded. Refresh the page.'}</p>}>

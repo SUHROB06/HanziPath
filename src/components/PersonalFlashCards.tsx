@@ -36,7 +36,7 @@ const emptyDraft = (): Draft => ({
 
 const copy: Record<Locale, Record<string, string>> = {
   ru: {
-    title: 'Personal Flash Cards', subtitle: 'Создавай собственные карточки и повторяй их в удобном темпе.',
+    title: 'Свои карточки', subtitle: 'Создавай собственные карточки и повторяй их в удобном темпе.',
     signIn: 'Войди в аккаунт HanziPath, чтобы сохранять личные карточки и синхронизировать их между устройствами.',
     loading: 'Загружаем твои карточки…', deck: 'Набор карточек', newDeck: 'Название набора',
     hanzi: 'Поиск: перевод, пиньинь или иероглиф', pinyin: 'Pinyin', translation: 'Перевод',
@@ -49,7 +49,7 @@ const copy: Record<Locale, Record<string, string>> = {
     deleteConfirm: 'Удалить эту карточку?', emptyDeck: 'Мой набор', suggestions: 'Результаты поиска', suggestionsLoading: 'Ищем в словаре…', noSuggestions: 'Ничего не найдено. Попробуй другой язык или написание.', searchPlaceholder: 'Введи перевод, pinyin или иероглиф…', adding: 'Добавляем карточку…', alreadyAdded: 'Это слово уже есть в выбранном наборе.', added: 'Карточка добавлена в набор.',
   },
   en: {
-    title: 'Personal Flash Cards', subtitle: 'Create your own cards and review them at your pace.',
+    title: 'Personal cards', subtitle: 'Create your own cards and review them at your pace.',
     signIn: 'Sign in to HanziPath to save your personal cards and sync them across devices.',
     loading: 'Loading your cards…', deck: 'Deck', newDeck: 'Deck name',
     hanzi: 'Search: translation, pinyin or Chinese characters', pinyin: 'Pinyin', translation: 'Translation',
@@ -62,7 +62,7 @@ const copy: Record<Locale, Record<string, string>> = {
     deleteConfirm: 'Delete this card?', emptyDeck: 'My deck', suggestions: 'Search results', suggestionsLoading: 'Searching the dictionary…', noSuggestions: 'No results. Try another language or spelling.', searchPlaceholder: 'Enter a translation, pinyin or Chinese character…', adding: 'Adding flashcard…', alreadyAdded: 'This word is already in the selected deck.', added: 'Flashcard added to your deck.',
   },
   uz: {
-    title: 'Personal Flash Cards', subtitle: 'O‘z kartochkalaringizni yarating va qulay vaqtda takrorlang.',
+    title: 'Shaxsiy kartochkalar', subtitle: 'O‘z kartochkalaringizni yarating va qulay vaqtda takrorlang.',
     signIn: 'Shaxsiy kartochkalarni saqlash va qurilmalar orasida sinxronlash uchun HanziPath hisobiga kiring.',
     loading: 'Kartochkalaringiz yuklanmoqda…', deck: 'To‘plam', newDeck: 'To‘plam nomi',
     hanzi: 'Qidiruv: tarjima, pinyin yoki xitoycha ieroglif', pinyin: 'Pinyin', translation: 'Tarjima',
