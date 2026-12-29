@@ -2697,3 +2697,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b34
 .app[data-theme="dark"] .hero-photo-shade {
   background: linear-gradient(90deg, rgba(10, 8, 7, .55) 0%, rgba(10, 8, 7, .18) 48%, rgba(10, 8, 7, .05) 100%);
 }
+
+.stroke-lesson, .writing-test { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.stroke-lesson p, .writing-prompt span { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; text-align: center; }
+.stroke-chars { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.stroke-chars button { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-light); color: var(--ink); font: 700 22px 'Noto Sans SC', sans-serif; }
+.stroke-chars button.selected { border-color: var(--jade); color: var(--jade); }
+.stroke-pad { position: relative; touch-action: none; border: 1px solid var(--line); border-radius: 16px; background:
+  linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
+  linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat,
+  var(--paper-light); }
+.stroke-pad svg { display: block; }
+.stroke-count, .stroke-missing, .stroke-credit { margin: 0; font-size: 11px; color: var(--ink-soft); }
+.stroke-missing { color: var(--jade); }
+.writing-prompt { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.writing-prompt b { font-size: 22px; color: var(--ink); }
+.writing-active { width: min(100%, 460px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.writing-test .exam-history, .writing-test .exam-result { width: 100%; }
+
