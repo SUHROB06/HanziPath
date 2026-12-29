@@ -1,5 +1,5 @@
 
-import { supabase } from '../supabase'
+import { getSupabase } from '../supabase'
 import { fetchAllPages as fetchAllPagesWithKeyset } from './keysetPagination'
 import type {
   Example,
@@ -101,6 +101,7 @@ export async function searchVocabulary(
     locale?: 'en' | 'ru' | 'uz'
   } = {},
 ): Promise<RepositoryResult<VocabularySearchResult[]>> {
+  const supabase = await getSupabase()
   if (!supabase) return failed([], EMPTY_CATALOG_ERROR)
 
   const client = supabase
@@ -235,6 +236,7 @@ export async function getVocabularyCatalog(
 ): Promise<RepositoryResult<Array<VocabularyDetails & {
   level_category?: StandardLevel
 }>>> {
+  const supabase = await getSupabase()
   if (!supabase) return failed([], EMPTY_CATALOG_ERROR)
 
   const client = supabase
@@ -349,6 +351,7 @@ export async function getVocabularyCatalog(
 export async function getVocabularyDetails(
   vocabularyItemId: string,
 ): Promise<RepositoryResult<VocabularyDetails | null>> {
+  const supabase = await getSupabase()
   if (!supabase) return failed(null, EMPTY_CATALOG_ERROR)
 
   if (!vocabularyItemId.trim()) {
@@ -395,6 +398,7 @@ export async function filterVocabularyByStandardAndLevel(
   standardVersionId: string,
   level?: StandardLevel,
 ): Promise<RepositoryResult<VocabularyItem[]>> {
+  const supabase = await getSupabase()
   if (!supabase) return failed([], EMPTY_CATALOG_ERROR)
 
   if (!standardVersionId.trim()) {
@@ -441,6 +445,7 @@ export async function filterVocabularyByStandardAndLevel(
 export async function getStandardVersions(
   standardCode?: StandardCode,
 ): Promise<RepositoryResult<StandardVersion[]>> {
+  const supabase = await getSupabase()
   if (!supabase) return failed([], EMPTY_CATALOG_ERROR)
 
   try {
@@ -486,6 +491,7 @@ export async function getVocabularyCatalogStatus(
     verifiedByLevel: {} as Partial<Record<StandardLevel, number>>,
   }
 
+  const supabase = await getSupabase()
   if (!supabase) return failed(empty, EMPTY_CATALOG_ERROR)
   if (!standardVersionId.trim()) {
     return failed(empty, {
@@ -538,6 +544,7 @@ export async function getVocabularyCounts(
     byLevel: {},
   }
 
+  const supabase = await getSupabase()
   if (!supabase) return failed(emptyCounts, EMPTY_CATALOG_ERROR)
 
   const client = supabase

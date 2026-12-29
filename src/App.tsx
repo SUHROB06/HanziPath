@@ -6,7 +6,7 @@ import {
   GraduationCap, CheckCircle2, LockKeyhole, Settings, Star,
   PanelLeftClose, PanelLeftOpen, Palette, Play, BarChart3, Bookmark, CalendarCheck, Sparkles,
 } from 'lucide-react'
-import { isSupabaseConfigured, supabase } from './supabase'
+import { getSupabase, isSupabaseConfigured } from './supabase'
 import heroImage from './assets/heroImage'
 import {
   GUEST_LOCALE_KEY, isLocale, localeLabels, translate,
@@ -975,6 +975,8 @@ export default function App() {
   const authUserIdRef = useRef<string | null>(null)
   const localeChangeRef = useRef(0)
   const dictionaryLegacyIdsRef = useRef<Map<string, string>>(new Map())
+  const reviewLoadStarted = useRef(false)
+  const pageAlive = useRef(true)
   const wordDialogRef = useRef<HTMLDialogElement>(null)
   const t = (key: TranslationKey) => translate(lang, key)
 
@@ -1034,9 +1036,9 @@ export default function App() {
     try { window.localStorage.setItem('hanzipath.exam.history', JSON.stringify(examHistory)) } catch { /* Exam history remains available for this session. */ }
   }, [examHistory, guestProgressReady, authUser?.id])
 
-  useEffect(() => {
-    let cancelled = false
+  useEffect(() => () => { pageAlive.current = false }, [])
 
+  useEffect(() => {
     const loadReviewDataset = async () => {
       try {
         const [hsk30Response, hsk20Response, translationsResponse, hsk20ExamplesResponse, glossCorrectionsResponse, hsk30ExamplesResponse, hsk20CedictResponse] = await Promise.all([
@@ -1112,7 +1114,7 @@ export default function App() {
           }))
         }
 
-        if (!cancelled && entries.length > 0) {
+        if (pageAlive.current && entries.length > 0) {
           const mergedEntries = mergeDictionaryEntries(
             entries.map((entry, index) => reviewRowToWord(entry, index)),
           )
@@ -1140,13 +1142,32 @@ export default function App() {
           setReviewWords(mergedEntries)
         }
       } catch {
-        if (!cancelled) setReviewWords([])
+        if (pageAlive.current) setReviewWords([])
       }
     }
 
-    void loadReviewDataset()
-    return () => { cancelled = true }
-  }, [])
+    const begin = () => {
+      if (reviewLoadStarted.current) return
+      reviewLoadStarted.current = true
+      void loadReviewDataset()
+    }
+
+    // The homepage does not need the ~23 MB catalogue. Start it when a
+    // section needs the words, otherwise after the first paint.
+    if (section !== 0) {
+      begin()
+      return
+    }
+
+    const timer = window.setTimeout(begin, 2000)
+    const idle = typeof window.requestIdleCallback === 'function'
+      ? window.requestIdleCallback(begin, { timeout: 2000 })
+      : 0
+    return () => {
+      window.clearTimeout(timer)
+      if (idle) window.cancelIdleCallback(idle)
+    }
+  }, [section])
 
   useEffect(() => {
     if (!guestProgressReady || authUser) return
@@ -1238,6 +1259,7 @@ export default function App() {
     const changeAtStart = localeChangeRef.current
 
     const loadProfileLocale = async () => {
+      const supabase = await getSupabase()
       if (!supabase) return
 
       try {
@@ -1278,10 +1300,12 @@ export default function App() {
   }, [])
 
   // Load approved vocabulary for the selected HSK version and level.
+  // Skip it on the homepage: the public catalogue covers lessons until then.
   useEffect(() => {
     let cancelled = false
 
-    if (!supabase) {
+    if (section !== 2 && section !== 6) return
+    if (!isSupabaseConfigured) {
       setDatabaseWords(null)
       setCatalogLoading(false)
       setCatalogError(false)
@@ -1289,6 +1313,8 @@ export default function App() {
     }
 
     const loadCatalog = async () => {
+      const supabase = await getSupabase()
+      if (!supabase || cancelled) return
       setCatalogLoading(true)
       setCatalogError(false)
 
@@ -1367,7 +1393,7 @@ export default function App() {
     return () => {
       cancelled = true
     }
-  }, [system, level])
+  }, [system, level, section])
 
   const changeLanguage = async (next: Locale) => {
     const requestId = ++localeChangeRef.current
@@ -1385,6 +1411,7 @@ export default function App() {
       kind: 'success',
     })
 
+    const supabase = await getSupabase()
     if (!supabase) return
 
     try {
@@ -1418,32 +1445,37 @@ export default function App() {
   }
 
   useEffect(() => {
-    if (!supabase) return
+    if (!isSupabaseConfigured) return
     let mounted = true
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!mounted) return
-      const user = session?.user
-      const nextUserId = user?.id ?? null
-      if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
-      authUserIdRef.current = nextUserId
-      setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
-      setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
-    })
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!mounted) return
-      if (error) setAuthFeedback({ text: error.message, kind: 'error' })
-      const user = data.session?.user
-      const nextUserId = user?.id ?? null
-      if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
-      authUserIdRef.current = nextUserId
-      setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
-      setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
-    }).catch(error => {
-      if (mounted) setAuthFeedback({ text: error instanceof Error ? error.message : String(error), kind: 'error' })
+    let unsubscribe = () => {}
+    void getSupabase().then(supabase => {
+      if (!supabase || !mounted) return
+      const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (!mounted) return
+        const user = session?.user
+        const nextUserId = user?.id ?? null
+        if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
+        authUserIdRef.current = nextUserId
+        setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
+        setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
+      })
+      unsubscribe = () => listener.subscription.unsubscribe()
+      void supabase.auth.getSession().then(({ data, error }) => {
+        if (!mounted) return
+        if (error) setAuthFeedback({ text: error.message, kind: 'error' })
+        const user = data.session?.user
+        const nextUserId = user?.id ?? null
+        if (authUserIdRef.current !== nextUserId) setGuestProgressReady(false)
+        authUserIdRef.current = nextUserId
+        setAuthUser(user ? { id: user.id, email: user.email ?? '', displayName: typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '' } : null)
+        setProfileNameDraft(typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
+      }).catch(error => {
+        if (mounted) setAuthFeedback({ text: error instanceof Error ? error.message : String(error), kind: 'error' })
+      })
     })
     return () => {
       mounted = false
-      listener.subscription.unsubscribe()
+      unsubscribe()
     }
   }, [])
 
@@ -1486,16 +1518,15 @@ export default function App() {
   // The merge is additive for completed work and timestamp-based for card schedules.
   useEffect(() => {
     const userId = authUser?.id
-    if (!supabase || !userId) {
+    if (!isSupabaseConfigured || !userId) {
       setProgressSyncReadyFor(null)
       return
     }
-    const client = supabase
-
     let cancelled = false
     setProgressSyncReadyFor(null)
-
     const loadProgress = async () => {
+      const client = await getSupabase()
+      if (!client) return
       try {
         const { data, error } = await client
           .from('user_learning_progress')
@@ -1561,7 +1592,7 @@ export default function App() {
   // Save only after the account's initial merge has completed, preventing an
   // empty first render from overwriting a returning learner's cloud history.
   useEffect(() => {
-    if (!supabase || !authUser?.id || progressSyncReadyFor !== authUser.id) return
+    if (!isSupabaseConfigured || !authUser?.id || progressSyncReadyFor !== authUser.id) return
 
     let cancelled = false
     const payload: LearningProgressSnapshot = {
@@ -1579,7 +1610,9 @@ export default function App() {
 
     const timeout = window.setTimeout(async () => {
       try {
-        const { error } = await (supabase as any).rpc(
+        const supabase = await getSupabase()
+        if (!supabase) return
+        const { error } = await supabase.rpc(
           'merge_user_learning_progress',
           { p_progress: payload },
         )
@@ -1610,6 +1643,7 @@ export default function App() {
 
   const submitAuth = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const supabase = await getSupabase()
     if (!supabase) {
       setAuthFeedback({ text: lang === 'ru' ? 'Авторизация пока не настроена: проверьте подключение Supabase.' : 'Authentication is not configured. Check the Supabase connection.', kind: 'error' })
       return
@@ -1668,6 +1702,7 @@ export default function App() {
   }
 
   const saveProfileName = async () => {
+    const supabase = await getSupabase()
     if (!supabase || !authUser) return
     const fullName = profileNameDraft.trim()
     if (fullName.length > 60) {
@@ -1690,6 +1725,7 @@ export default function App() {
   }
 
   const signOut = async () => {
+    const supabase = await getSupabase()
     if (!supabase) return
     const { error } = await supabase.auth.signOut()
     if (error) setNotice({ text: error.message, kind: 'error' })
@@ -2239,7 +2275,7 @@ export default function App() {
           </div>
 
           <div className="hero-art" aria-hidden="true">
-            <img className="hero-photo" src={heroImage} alt="" />
+            <img className="hero-photo" src={heroImage} alt="" fetchPriority="high" decoding="async" />
             <div className="hero-photo-shade"/>
             <div className="hero-seal">汉</div>
           </div>
@@ -3040,6 +3076,7 @@ export default function App() {
             </div>
             {authUser
               ? <button className="outline profile-account-action" type="button" onClick={async () => {
+                  const supabase = await getSupabase()
                   if (!supabase) return
                   const { error } = await supabase.auth.signOut()
                   if (error) setNotice({ text: error.message, kind: 'error' })
@@ -3048,8 +3085,8 @@ export default function App() {
                   {lang === 'ru' ? 'Выйти' : lang === 'uz' ? 'Chiqish' : 'Sign out'}
                 </button>
               : <div className="profile-account-actions">
-                  <button className="primary" type="button" disabled={!supabase} onClick={() => { setAuthMode('signin'); setAuthOpen(true) }}>{lang === 'ru' ? 'Войти' : lang === 'uz' ? 'Kirish' : 'Sign in'}</button>
-                  <button className="outline" type="button" disabled={!supabase} onClick={() => { setAuthMode('signup'); setAuthOpen(true) }}>{lang === 'ru' ? 'Создать аккаунт' : lang === 'uz' ? 'Hisob yaratish' : 'Create account'}</button>
+                  <button className="primary" type="button" disabled={!isSupabaseConfigured} onClick={() => { setAuthMode('signin'); setAuthOpen(true) }}>{lang === 'ru' ? 'Войти' : lang === 'uz' ? 'Kirish' : 'Sign in'}</button>
+                  <button className="outline" type="button" disabled={!isSupabaseConfigured} onClick={() => { setAuthMode('signup'); setAuthOpen(true) }}>{lang === 'ru' ? 'Создать аккаунт' : lang === 'uz' ? 'Hisob yaratish' : 'Create account'}</button>
                 </div>}
           </section>
 
@@ -3123,7 +3160,7 @@ export default function App() {
                 ))}
               </select>
             </label>
-            <p>{supabase ? t('profile.languageSaved') : t('profile.languageLocal')}</p>
+            <p>{isSupabaseConfigured ? t('profile.languageSaved') : t('profile.languageLocal')}</p>
           </section>
         </section>
       )}
@@ -3144,7 +3181,7 @@ export default function App() {
             {authMode !== 'signup' && <button type="button" onClick={() => { setAuthMode('signup'); setAuthFeedback(null); setAuthPassword('') }}>{lang === 'ru' ? 'Создать аккаунт' : 'Create an account'}</button>}
             {authMode === 'signin' && <button type="button" onClick={() => { setAuthMode('reset'); setAuthFeedback(null); setAuthPassword('') }}>{lang === 'ru' ? 'Забыли пароль?' : 'Forgot password?'}</button>}
           </div>
-          {!supabase && <p className="auth-error">{lang === 'ru' ? 'Подключение Supabase не настроено.' : 'Supabase is not configured.'}</p>}
+          {!isSupabaseConfigured && <p className="auth-error">{lang === 'ru' ? 'Подключение Supabase не настроено.' : 'Supabase is not configured.'}</p>}
         </section>
       </div>}
 
