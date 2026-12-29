@@ -32,6 +32,15 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {
+            urlPattern: /\/vocabulary-.*\.json$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'vocabulary',
+              expiration: { maxEntries: 12, maxAgeSeconds: 7 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
             handler: 'NetworkFirst',
             options: {

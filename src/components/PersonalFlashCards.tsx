@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Check, Pencil, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react'
-import { supabase } from '../supabase'
+import { getSupabase, isSupabaseConfigured } from '../supabase'
 import type { Locale } from '../i18n'
 import { buildPersonalFlashcardQueue } from '../data/personalFlashcardQueue'
 import { getVocabularyDetails, searchVocabulary } from '../data/vocabularyRepository'
@@ -96,44 +96,51 @@ export default function PersonalFlashCards({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     let cancelled = false
-    if (!supabase) { setLoading(false); return }
-    const client = supabase
-    const loadCards = async (id: string) => {
-      setLoading(true)
-      const { data, error } = await client
-        .from('user_custom_flashcards')
-        .select('id,deck_name,hanzi,pinyin,translation,example,notes,created_at')
-        .eq('user_id', id)
-        .order('created_at', { ascending: false })
-      if (cancelled) return
-      if (error) setNotice(t.error)
-      else setCards((data ?? []) as CustomCard[])
-      setLoading(false)
-    }
-    const { data: authListener } = client.auth.onAuthStateChange((_event, session) => {
-      const id = session?.user?.id ?? null
-      setUserId(id)
-      if (id) void loadCards(id)
-      else {
-        setCards([])
-        setDeck('')
-        setAgainQueue([])
-        setCompletedIds([])
-        setActiveIndex(0)
-        setShowAnswer(false)
+    let unsubscribe = () => {}
+    if (!isSupabaseConfigured) { setLoading(false); return }
+    void getSupabase().then(client => {
+      if (cancelled || !client) {
+        if (!cancelled) setLoading(false)
+        return
+      }
+      const loadCards = async (id: string) => {
+        setLoading(true)
+        const { data, error } = await client
+          .from('user_custom_flashcards')
+          .select('id,deck_name,hanzi,pinyin,translation,example,notes,created_at')
+          .eq('user_id', id)
+          .order('created_at', { ascending: false })
+        if (cancelled) return
+        if (error) setNotice(t.error)
+        else setCards((data ?? []) as CustomCard[])
         setLoading(false)
       }
-    })
-    void client.auth.getUser().then(({ data }) => {
-      if (cancelled) return
-      const id = data.user?.id ?? null
-      setUserId(id)
-      if (id) void loadCards(id)
-      else setLoading(false)
+      const { data: authListener } = client.auth.onAuthStateChange((_event, session) => {
+        const id = session?.user?.id ?? null
+        setUserId(id)
+        if (id) void loadCards(id)
+        else {
+          setCards([])
+          setDeck('')
+          setAgainQueue([])
+          setCompletedIds([])
+          setActiveIndex(0)
+          setShowAnswer(false)
+          setLoading(false)
+        }
+      })
+      unsubscribe = () => authListener.subscription.unsubscribe()
+      void client.auth.getUser().then(({ data }) => {
+        if (cancelled) return
+        const id = data.user?.id ?? null
+        setUserId(id)
+        if (id) void loadCards(id)
+        else setLoading(false)
+      })
     })
     return () => {
       cancelled = true
-      authListener.subscription.unsubscribe()
+      unsubscribe()
     }
   }, [t.error])
 
@@ -214,6 +221,7 @@ export default function PersonalFlashCards({ locale }: { locale: Locale }) {
   }
 
   const addSuggestedCard = async (item: { hanzi: string; pinyin: string; translation: string; example: string }) => {
+    const supabase = await getSupabase()
     if (!userId || !supabase || busy) return
     const deckName = draft.deck_name.trim() || t.emptyDeck
     if (cards.some(card => card.deck_name === deckName && card.hanzi === item.hanzi)) {
@@ -255,6 +263,7 @@ export default function PersonalFlashCards({ locale }: { locale: Locale }) {
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const supabase = await getSupabase()
     if (!editingId || !userId || !supabase || busy) return
     if (!draft.hanzi.trim() || !draft.pinyin.trim() || !draft.translation.trim()) {
       setNotice(t.required)
@@ -304,6 +313,7 @@ export default function PersonalFlashCards({ locale }: { locale: Locale }) {
   }
 
   const deleteCard = async (card: CustomCard) => {
+    const supabase = await getSupabase()
     if (!userId || !supabase || !window.confirm(t.deleteConfirm)) return
     const { error } = await supabase.from('user_custom_flashcards').delete().eq('id', card.id).eq('user_id', userId)
     if (error) setNotice(error.message)
