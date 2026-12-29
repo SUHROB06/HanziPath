@@ -41,6 +41,15 @@ export default defineConfig({
             },
           },
           {
+            urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/npm\/hanzi-writer-data@2\.0\.1\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'hanzi-strokes',
+              expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
             handler: 'NetworkFirst',
             options: {
@@ -60,6 +69,7 @@ export default defineConfig({
           if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) return 'react'
           if (id.includes('node_modules/@supabase')) return 'supabase'
           if (id.includes('node_modules/lucide-react')) return 'icons'
+          if (id.includes('node_modules/hanzi-writer')) return 'hanzi-writer'
           if (
             id.includes('/src/data/curriculum')
             || id.includes('/src/data/hsk30Curriculum')

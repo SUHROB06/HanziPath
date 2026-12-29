@@ -31,8 +31,12 @@ import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictio
 import { uniqueLessonCards } from './data/lessonCards'
 import { isCourseMembershipEligible, splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
+import { hanCharacters } from './components/hanzi'
+import type { WritingAttempt, WritingPrompt } from './components/WritingTest'
 const loadPersonalFlashCards = () => import('./components/PersonalFlashCards')
 const PersonalFlashCards = lazy(loadPersonalFlashCards)
+const StrokeLesson = lazy(() => import('./components/StrokeLesson'))
+const WritingTest = lazy(() => import('./components/WritingTest'))
 
 class ChunkErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -207,6 +211,7 @@ const COMPLETED_LESSONS_KEY = 'hanzipath.completedLessons'
 const REVIEW_SCHEDULE_KEY = 'hanzipath.reviewSchedule'
 const DAILY_REVIEW_COUNT_KEY = 'hanzipath.dailyReviewCount'
 const DAILY_GOAL_WORDS_KEY = 'hanzipath.dailyGoalWords'
+const WRITING_KEY = 'hanzipath.writing'
 
 
 const classroomDialogue = [
@@ -929,6 +934,14 @@ export default function App() {
   const [examSecondsLeft, setExamSecondsLeft] = useState(0)
   const [examStarted, setExamStarted] = useState(false)
   const [examFinished, setExamFinished] = useState(false)
+  const [testView, setTestView] = useState<'exam' | 'writing'>('exam')
+  const [writingStore, setWritingStore] = useState<{ review: WritingPrompt[]; history: WritingAttempt[] }>(() => {
+    const saved = readStored<{ review?: WritingPrompt[]; history?: WritingAttempt[] } | null>(WRITING_KEY, null)
+    return {
+      review: Array.isArray(saved?.review) ? saved.review.filter(item => item && typeof item.id === 'string' && typeof item.hanzi === 'string' && typeof item.pinyin === 'string' && typeof item.gloss === 'string') : [],
+      history: Array.isArray(saved?.history) ? saved.history.filter(item => item && typeof item.date === 'string' && typeof item.score === 'number') : [],
+    }
+  })
   const [examHistory, setExamHistory] = useState<Array<{
     system: CourseSystem
     level: number
@@ -1035,6 +1048,10 @@ export default function App() {
     if (!guestProgressReady || authUser) return
     try { window.localStorage.setItem('hanzipath.exam.history', JSON.stringify(examHistory)) } catch { /* Exam history remains available for this session. */ }
   }, [examHistory, guestProgressReady, authUser?.id])
+
+  useEffect(() => {
+    try { window.localStorage.setItem(WRITING_KEY, JSON.stringify(writingStore)) } catch { /* Writing review stays in memory for this session. */ }
+  }, [writingStore])
 
   useEffect(() => () => { pageAlive.current = false }, [])
 
@@ -1736,6 +1753,26 @@ export default function App() {
   const originalLessonWords = (studyCatalog?.originalLessonWords ?? []) as Word[]
   const examListeningBank = studyCatalog?.examListeningBank ?? []
   const availableWords = databaseWords ?? (reviewWords?.length ? reviewWords : words)
+  const writingPool = useMemo<WritingPrompt[]>(() => {
+    const seen = new Set<string>()
+    const prompts: WritingPrompt[] = []
+    for (const word of availableWords) {
+      const characters = hanCharacters(word.hanzi)
+      if (characters.length === 0 || characters.length > 4) continue
+      const band = examSystem === '2.0' ? Number(word.level20) : Number(word.level30)
+      const included = examSystem === '3.0' && examLevel >= 7
+        ? ['7', '7-9'].includes(String(word.level30 ?? ''))
+        : band > 0 && band <= examLevel
+      if (!included) continue
+      const gloss = localeMeaning(word, lang) || word.en || word.ru
+      if (!gloss) continue
+      const id = wordId(word)
+      if (seen.has(word.hanzi)) continue
+      seen.add(word.hanzi)
+      prompts.push({ id, hanzi: characters.join(''), pinyin: word.pinyin, gloss })
+    }
+    return prompts
+  }, [availableWords, examSystem, examLevel, lang])
   const currentWords = useMemo(() => vocabularyCollection === 'course'
     ? originalLessonWords.filter(word => word.courseSystems?.includes(system))
     : availableWords.filter(word => {
@@ -2924,6 +2961,30 @@ export default function App() {
         <section className="panel learning-page exam-page">
           <div className="panel-head"><div><span className="kicker">{t('exam.kicker')}</span><h2>{t('exam.title')}</h2></div><span className="demo-tag">HSK {examSystem}</span></div>
           <p className="notice-text">{t('exam.intro')}</p>
+          <div className="standard-switch" role="group" aria-label={lang === 'ru' ? 'Раздел теста' : lang === 'uz' ? 'Test bo‘limi' : 'Test section'}>
+            <button type="button" className={`outline ${testView === 'exam' ? 'selected' : ''}`} onClick={() => setTestView('exam')}>{lang === 'ru' ? 'Пробный экзамен' : lang === 'uz' ? 'Sinov imtihoni' : 'Mock exam'}</button>
+            <button type="button" className={`outline ${testView === 'writing' ? 'selected' : ''}`} onClick={() => setTestView('writing')}>{lang === 'ru' ? 'Написание' : lang === 'uz' ? 'Yozish' : 'Writing'}</button>
+          </div>
+          {testView === 'writing' && <Suspense fallback={<p className="notice-text">{lang === 'ru' ? 'Открываем написание…' : lang === 'uz' ? 'Yozuv ochilmoqda…' : 'Opening writing…'}</p>}>
+            <WritingTest
+              pool={writingPool}
+              review={writingStore.review}
+              history={writingStore.history}
+              lang={lang}
+              system={examSystem}
+              level={examLevel}
+              onSystem={value => { setExamSystem(value); setExamLevel(1) }}
+              onLevel={value => setExamLevel(value as CourseLevel)}
+              onFinish={(review, attempt) => {
+                setWritingStore(current => ({
+                  review,
+                  history: attempt ? [attempt, ...current.history].slice(0, 20) : current.history,
+                }))
+                if (attempt) recordActivity()
+              }}
+            />
+          </Suspense>}
+          {testView === 'exam' && <>
           <p className="notice-text exam-provenance-note">
             {examSystem === '3.0' && examLevel >= 7
               ? (lang === 'ru' ? 'Формат соответствует пяти разделам HSK 7–9. Автоматически оцениваются только объективные задания; письмо, перевод и устная речь требуют самостоятельной или преподавательской проверки. Официальный экзамен использует отдельные баллы по пяти навыкам и модель IRT.'
@@ -3052,6 +3113,7 @@ export default function App() {
             </div>
             <div className="study-footer"><span>{examCorrectCount} {t('exam.correct')}</span><button className="primary" onClick={moveExamForward} disabled={!(examAnswers[examIndex] ?? '').trim()}>{examIndex + 1 === examQuestionsState.length ? t('exam.finish') : t('exam.next')}<ChevronRight size={16}/></button></div>
           </div>}
+          </>}
         </section>
       )}
 
@@ -3237,6 +3299,13 @@ export default function App() {
               ? (lang === 'ru' ? 'Убрать из изученных' : lang === 'uz' ? 'O‘rganilganlardan olib tashlash' : 'Mark as not learned')
               : (lang === 'ru' ? 'Отметить как изученное' : lang === 'uz' ? 'O‘rganilgan deb belgilash' : 'Mark as learned')}
           </button>
+
+          {hanCharacters(selectedDictionaryWord.hanzi).length > 0 && <section className="word-detail-section">
+            <h3>{lang === 'ru' ? 'Как писать' : lang === 'uz' ? 'Qanday yoziladi' : 'How to write'}</h3>
+            <Suspense fallback={<p className="word-detail-missing">{lang === 'ru' ? 'Загружаем порядок черт…' : lang === 'uz' ? 'Yozuv tartibi yuklanmoqda…' : 'Loading stroke order…'}</p>}>
+              <StrokeLesson hanzi={selectedDictionaryWord.hanzi} lang={lang}/>
+            </Suspense>
+          </section>}
 
           <section className="word-detail-section">
             <h3>{t('vocab.meanings')}</h3>
