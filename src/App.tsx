@@ -3097,7 +3097,7 @@ export default function App() {
               <input type="text" maxLength={60} autoComplete="name" value={profileNameDraft} onChange={event => setProfileNameDraft(event.target.value)} placeholder={lang === 'ru' ? 'Как к тебе обращаться' : lang === 'uz' ? 'Ismingiz' : 'Your name'} />
             </label>
             <button className="primary" type="button" disabled={profileNameBusy || profileNameDraft.trim() === (authUser.displayName ?? '')} onClick={() => void saveProfileName()}>{profileNameBusy ? (lang === 'ru' ? 'Сохраняем…' : lang === 'uz' ? 'Saqlanmoqda…' : 'Saving…') : (lang === 'ru' ? 'Сохранить имя' : lang === 'uz' ? 'Ismni saqlash' : 'Save name')}</button>
-            <p>{lang === 'ru' ? 'Имя сохраняется в данных аккаунта Supabase и будет доступно после повторного входа.' : lang === 'uz' ? 'Ism Supabase hisobida saqlanadi va qayta kirganda mavjud bo‘ladi.' : 'Your name is saved in your Supabase account and will be available after you sign in again.'}</p>
+            <p>{lang === 'ru' ? 'Имя сохраняется в данных аккаунта Supabase и будет доступно после повторного входа.' : lang === 'uz' ? 'Ism Supabase hisobida saqlanadi va qayta kirganda mavjud bo‘ladi.' : 'Your name is saved in your Supabase account and will be available after you sign in again.'} <a href="/privacy.html">{lang === 'ru' ? 'Политика конфиденциальности' : lang === 'uz' ? 'Maxfiylik siyosati' : 'Privacy policy'}</a></p>
           </section>}
 
           <section className="profile-stats-grid" aria-label={lang === 'ru' ? 'Статистика обучения' : lang === 'uz' ? 'O‘qish statistikasi' : 'Learning statistics'}>
@@ -3284,7 +3284,7 @@ export default function App() {
       </dialog>
 
       <footer>
-        <span>© 2026 HanziPath · 汉字之路</span>
+        <span>© 2026 HanziPath · 汉字之路 · <a href="/privacy.html">{lang === 'ru' ? 'Конфиденциальность' : lang === 'uz' ? 'Maxfiylik' : 'Privacy'}</a></span>
         <span>
           {t('common.database')}:{' '}
           {isSupabaseConfigured
