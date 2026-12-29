@@ -31,6 +31,7 @@ import { mergeDictionaryEntries, normalizeDictionaryPinyin } from './data/dictio
 import { uniqueLessonCards } from './data/lessonCards'
 import { isCourseMembershipEligible, splitLessonWords } from './data/lessonUnits'
 import { examFormat, type ExamFormat } from './data/examFormats'
+import { buildCourseExam, type ExamLesson } from './data/courseExam'
 import { hanCharacters } from './components/hanzi'
 import type { WritingAttempt, WritingPrompt } from './components/WritingTest'
 const loadPersonalFlashCards = () => import('./components/PersonalFlashCards')
@@ -454,7 +455,7 @@ function splitSentence(sentence: string, words: Word[]): string[] {
   return parts.length >= 3 ? parts : Array.from(text)
 }
 
-function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], locale: Locale, lessonTemplates: LessonTemplate[], examListeningBank: StudyCatalog['examListeningBank'], attemptSeed = Date.now()): ExamQuestion[] {
+function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], locale: Locale, lessonTemplates: LessonTemplate[], examListeningBank: StudyCatalog['examListeningBank'], levelLessons: ExamLesson[] = [], attemptSeed = Date.now()): ExamQuestion[] {
   const format = examFormat(system, level)
   const standardValue = (word: Word) => system === '2.0' ? word.level20 : word.level30
   const uniqueWords = (items: Word[]) => [...new Map(items
@@ -468,7 +469,20 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
   const wordPool = system === '3.0' && level >= 7
     ? words.filter(word => ['7', '7-9'].includes(String(word.level30 ?? '')))
     : words.filter(word => Number(standardValue(word)) > 0 && Number(standardValue(word)) <= level)
+  const built = levelLessons.length
+    ? buildCourseExam({
+      listening: format.listening,
+      listeningParts: format.listeningParts,
+      reading: format.reading,
+      readingParts: format.readingParts,
+      lessons: levelLessons,
+      locale,
+      seed: attemptSeed,
+    })
+    : null
+  const usedHanzi = new Set(built?.usedHanzi ?? [])
   const safeWords = shuffleWithSeed(uniqueWords(wordPool), attemptSeed + 31)
+    .filter(word => !usedHanzi.has(word.hanzi))
   const lessonPool = lessonTemplates.filter(lesson => lesson.system === system && (
     system === '3.0' && level >= 7 ? lesson.level >= 7 : lesson.level <= level
   ))
@@ -487,7 +501,7 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
   // choices stay in Chinese instead of mixing Chinese choices with translations.
   const listeningItems = shuffleWithSeed(dialogueItems, attemptSeed + 17)
   const questions: ExamQuestion[] = []
-  if (!lessons.length || !safeWords.length) return questions
+  if (!built && (!lessons.length || !safeWords.length)) return questions
   const writingEnd = format.listening + format.reading + format.writing
   const translationEnd = writingEnd + format.translation
   const total = translationEnd + format.speaking
@@ -496,15 +510,24 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
     shuffleWithSeed([answer, ...[...new Set(distractors.filter(value => value && value !== answer))].slice(0, 3)], seed)
   let listeningIndex = 0
   let nextWordIndex = 0
+  let examCursor = 0
   const usedLessonIds = new Set<string>()
   const usedLessonPhrases = new Set<string>()
-  const takeWord = () => safeWords[nextWordIndex++]
+  const takeWord = () => {
+    const word = safeWords[nextWordIndex]
+    if (word) {
+      nextWordIndex += 1
+      return word
+    }
+    if (!built || safeWords.length === 0) return undefined
+    return safeWords[examCursor % safeWords.length]
+  }
   const takeLesson = () => {
     const lesson = lessons.find(candidate =>
       !usedLessonIds.has(candidate.id) &&
       !usedLessonPhrases.has(candidate.grammar.example.trim()),
     )
-    if (!lesson) return undefined
+    if (!lesson) return built && lessons.length ? lessons[examCursor % lessons.length] : undefined
     usedLessonIds.add(lesson.id)
     usedLessonPhrases.add(lesson.grammar.example.trim())
     for (const example of lesson.grammar.extraExamples ?? []) {
@@ -514,6 +537,13 @@ function examQuestions(system: CourseSystem, level: CourseLevel, words: Word[], 
   }
 
   for (let index = 0; index < total; index += 1) {
+    examCursor = index
+    if (built && index < format.listening + format.reading) {
+      const ready = built.questions[index]
+      if (!ready) return []
+      questions.push(ready)
+      continue
+    }
     const seed = (attemptSeed + (level + 1) * 1009 + index * 97) >>> 0
     if (index < format.listening) {
       const item = listeningItems[listeningIndex]
@@ -1837,6 +1867,30 @@ export default function App() {
     return { lessons: display, assignments: assignmentMap, volumeCounts: volumeSizes }
   }, [lessonAssignments, lessonEntries])
 
+  const examLessonBundles = useMemo<ExamLesson[]>(() => expandedLessonData.lessons
+    .filter(lesson => lesson.system === examSystem && (examSystem === '3.0' && examLevel >= 7 ? lesson.level >= 7 : lesson.level === examLevel))
+    .map(lesson => ({
+      id: lesson.id,
+      title: lesson.title,
+      words: (expandedLessonData.assignments[lesson.id] ?? []).flatMap(word => {
+        const gloss = localeMeaning(word, lang) || word.en || word.ru
+        if (!word.hanzi || !word.pinyin || !gloss) return []
+        const exampleGloss = lang === 'ru' ? word.exampleRu : lang === 'uz' ? word.exampleUz ?? '' : word.exampleEn
+        return [{
+          hanzi: word.hanzi,
+          pinyin: word.pinyin,
+          gloss,
+          example: word.example,
+          exampleGloss,
+        }]
+      }),
+      sentences: (lesson.mergedLessons?.length ? lesson.mergedLessons : [lesson]).flatMap(topic => [
+        { hanzi: topic.grammar.example, pinyin: topic.grammar.pinyin, meaning: topic.grammar.meaning },
+        ...(topic.grammar.extraExamples ?? []).map(example => ({ hanzi: example.hanzi, pinyin: example.pinyin, meaning: example.meaning })),
+      ].filter(sentence => sentence.hanzi.trim() && sentence.pinyin.trim() && sentence.meaning.trim())),
+    }))
+    .filter(lesson => lesson.words.length > 0), [expandedLessonData, examSystem, examLevel, lang])
+
   const dictionaryLessonMembership = useMemo(() => {
     const memberships = new Map<string, Set<string>>()
     for (const [lessonId, assignedWords] of Object.entries(expandedLessonData.assignments)) {
@@ -2163,7 +2217,7 @@ export default function App() {
       })
       return
     }
-    const generated = examQuestions(examSystem, examLevel, sourceWords, lang, lessonTemplates, examListeningBank)
+    const generated = examQuestions(examSystem, examLevel, sourceWords, lang, lessonTemplates, examListeningBank, examLessonBundles)
     if (generated.length === 0) {
       setNotice({
         text: lang === 'ru' ? 'Не удалось сформировать экзамен для этого уровня. Проверь загрузку словаря и уроков.' : lang === 'uz' ? 'Bu daraja uchun imtihon tuzilmadi. Lug‘at va darslar yuklanganini tekshiring.' : 'Could not generate this exam. Check that the vocabulary and lessons have loaded.',
@@ -3044,6 +3098,11 @@ export default function App() {
                 </>
               })()}
             </div>
+            {(Boolean(reviewWords?.length) || Boolean(databaseWords?.length)) && examLessonBundles.length > 0 && <p className="notice-text">{lang === 'ru'
+              ? `Вариант собран из всех ${examLessonBundles.length} уроков этого уровня. Части как на HSK, каждое слово спрашивается один раз.`
+              : lang === 'uz'
+                ? `Variant shu darajadagi barcha ${examLessonBundles.length} darsdan tuzilgan. Qismlar HSK ga o‘xshaydi, har bir so‘z bir marta so‘raladi.`
+                : `This paper uses all ${examLessonBundles.length} lessons of this level. Sections follow the HSK paper, and no word is tested twice.`}</p>}
             <button className="primary exam-start" onClick={startExam} disabled={catalogLoading || (!reviewWords?.length && !databaseWords?.length)}>
               {catalogLoading ? (lang === 'ru' ? 'Загружаем словарь…' : lang === 'uz' ? 'Lug‘at yuklanmoqda…' : 'Loading vocabulary…') : t('exam.start')}
               <ChevronRight size={17}/>

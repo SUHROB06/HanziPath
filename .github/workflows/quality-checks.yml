@@ -38,6 +38,9 @@ jobs:
       - name: Test learning and dictionary data
         run: npm run test:learning
 
+      - name: Test course exam papers
+        run: npm run test:exam
+
       - name: Test vocabulary keyset pagination
         run: npm run test:pagination
 

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test:learning": "node scripts/test-learning.mjs",
+    "test:exam": "node --experimental-strip-types scripts/test-course-exam.ts",
     "build:vocabulary": "python scripts/build-vocabulary-catalog.py",
     "test:vocabulary": "python scripts/test-vocabulary-data.py",
     "test:pagination": "node scripts/test-vocabulary-pagination.mjs",
