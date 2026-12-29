@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HanziPath — Политика конфиденциальности</title>
+  <style>
+    :root{color-scheme:light;--red:#7d1d29;--gold:#b68a43;--ink:#2c211d;--muted:#766b62;--paper:#fbf7ef;--line:#e8dac5}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:850px;margin:0 auto;padding:40px 22px 64px}h1,h2{color:var(--red);line-height:1.25}
+    h1{font-size:30px;margin:0 0 12px}h2{font-size:20px;margin:28px 0 8px}
+    p,li{max-width:78ch}a{color:var(--red);text-underline-offset:3px}
+    .lead{color:var(--muted);margin-bottom:8px}.meta{color:var(--muted);font-size:14px;margin-bottom:28px}
+    nav{display:flex;gap:14px;margin:0 0 8px}nav a{font-size:14px}
+    section{padding:4px 0 8px}
+    footer{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Политика конфиденциальности HanziPath</h1>
+  <p class="lead">HanziPath — учебный сайт китайского языка. Мы не продаём данные и не показываем рекламу.</p>
+  <p class="meta">Дата: 29 декабря 2026. English and Oʻzbekcha versions are below.</p>
+  <nav>
+    <a href="#ru">Русский</a>
+    <a href="#en">English</a>
+    <a href="#uz">Oʻzbekcha</a>
+    <a href="/data-attribution.html">Источники словаря</a>
+  </nav>
+
+  <section id="ru" lang="ru">
+    <h2>Какие данные есть</h2>
+    <p><strong>Гость.</strong> Прогресс хранится только в браузере этого устройства: изученные слова, избранное, пройденные уроки, история тестов, очередь повторения, дни занятий, дневная цель, язык, тема и место в карточках или аудировании. На сервер это не уходит.</p>
+    <p><strong>Аккаунт.</strong> Если вы создаёте аккаунт, Supabase Auth хранит email и пароль. Пароль сохраняется только в виде криптографического хеша, HanziPath его не видит. По желанию можно сохранить отображаемое имя.</p>
+    <p><strong>Облачный прогресс.</strong> После входа на сервер синхронизируются те же учебные данные, что и у гостя, чтобы продолжить с другого устройства.</p>
+    <p><strong>Свои карточки.</strong> У вошедшего пользователя набор, иероглиф, пиньинь, перевод, пример и заметка хранятся в базе и привязаны к его аккаунту.</p>
+    <p>Мы не собираем точную геолокацию, платёжные данные и не подключаем рекламную или стороннюю аналитику.</p>
+
+    <h2>Зачем и кто обрабатывает</h2>
+    <p>Данные нужны только для входа, сохранения прогресса и ваших карточек. Сайт отдаёт Vercel. Аккаунты и учебные записи хранит Supabase. Эти сервисы обрабатывают данные, чтобы сайт работал, и не получают их для рекламы от HanziPath.</p>
+
+    <h2>Срок и удаление</h2>
+    <p>Гостевые данные остаются, пока вы их не сотрёте в настройках сайта браузера. Облачные данные хранятся, пока существует аккаунт. Кнопки удаления аккаунта в интерфейсе пока нет: запрос можно отправить через публичный репозиторий <a href="https://github.com/SUHROB06/HanziPath/issues">GitHub Issues</a>. Укажите email аккаунта. После проверки доступ и связанные учебные записи удаляются.</p>
+
+    <h2>Дети и передача третьим лицам</h2>
+    <p>Сайт не предназначен для сбора данных детей младше 13 лет. Мы не продаём и не передаём персональные данные рекламным сетям. Передача возможна только хостинг- и базы-провайдерам выше либо если этого требует закон.</p>
+  </section>
+
+  <section id="en" lang="en">
+    <h2>Privacy policy</h2>
+    <p><strong>Guests.</strong> Progress stays in this browser: known words, favorites, finished lessons, exam history, review queue, study days, daily goal, language, theme, and your place in cards or listening. It is not sent to a server.</p>
+    <p><strong>Accounts.</strong> Supabase Auth stores the email and password. The password is stored only as a hash; HanziPath cannot read it. A display name is optional.</p>
+    <p><strong>Cloud progress and custom cards.</strong> After sign-in, the same learning data is synced so you can continue on another device. Custom cards (deck, characters, pinyin, translation, example, notes) are stored against that account.</p>
+    <p>HanziPath does not collect precise location or payment data, and it does not use advertising or third-party analytics. The site is hosted on Vercel. Accounts and learning records are stored in Supabase. Data is used only to run sign-in, progress sync, and your cards.</p>
+    <p>Guest data lasts until you clear this site’s data in the browser. Cloud data lasts while the account exists. There is no in-app delete button yet. Request deletion through <a href="https://github.com/SUHROB06/HanziPath/issues">GitHub Issues</a> and include the account email. The site is not directed at children under 13. Personal data is not sold.</p>
+  </section>
+
+  <section id="uz" lang="uz">
+    <h2>Maxfiylik siyosati</h2>
+    <p><strong>Mehmon.</strong> Jarayon faqat shu brauzerda saqlanadi: o‘rganilgan so‘zlar, sevimlilar, tugatilgan darslar, test tarixi, takrorlash navbati, mashg‘ulot kunlari, kunlik maqsad, til, mavzu va kartochka yoki tinglashdagi joy. Serverga yuborilmaydi.</p>
+    <p><strong>Hisob.</strong> Supabase Auth email va parolni saqlaydi. Parol faqat xesh ko‘rinishida saqlanadi, HanziPath uni o‘qiy olmaydi. Ko‘rinadigan ism ixtiyoriy.</p>
+    <p><strong>Bulut va o‘z kartochkalari.</strong> Kirgandan so‘ng o‘sha o‘quv ma’lumotlari boshqa qurilmada davom etish uchun sinxronlanadi. O‘z kartochkalari (to‘plam, iyeroglif, pinyin, tarjima, misol, eslatma) hisobga bog‘lanadi.</p>
+    <p>Aniq joylashuv va to‘lov ma’lumotlari yig‘ilmaydi. Reklama va tashqi analitika yo‘q. Sayt Vercelda, hisoblar va yozuvlar Supabaseda. Mehmon ma’lumotini brauzer sozlamasidan o‘chirish mumkin. Hisobni o‘chirish tugmasi hozircha yo‘q: so‘rovni <a href="https://github.com/SUHROB06/HanziPath/issues">GitHub Issues</a> orqali, hisob emailini yozib yuboring. Sayt 13 yoshgacha bolalarga mo‘ljallanmagan. Shaxsiy ma’lumotlar sotilmaydi.</p>
+  </section>
+
+  <footer>
+    <a href="/">HanziPath</a> · <a href="/data-attribution.html">Источники и лицензии</a>
+  </footer>
+</main>
+</body>
+</html>
